@@ -1063,23 +1063,6 @@
       font-size: 15.5px;
     }
 
-    .modal-link-supported {
-      border: 0;
-      background: transparent;
-      padding: 4px 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #2563eb;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-      transition: color 140ms ease;
-    }
-
-    .modal-link-supported:hover {
-      color: #1d4ed8;
-    }
-
     /* ---------- Footer ---------- */
     .site-footer {
       margin-top: 38px;
@@ -1946,9 +1929,6 @@
           <a class="btn-neon-star modal-btn-star" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
             ⭐ 马上前往 GitHub 点亮 Star
           </a>
-          <button type="button" class="modal-link-supported" id="star-modal-confirm">
-            已支持
-          </button>
         </div>
       </div>
     </div>
@@ -2327,10 +2307,6 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
 
       document.getElementById("open-star-modal-btn").addEventListener("click", openModal);
       document.getElementById("star-modal-close").addEventListener("click", closeModal);
-      document.getElementById("star-modal-confirm").addEventListener("click", closeModal);
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) closeModal();
-      });
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
       });
