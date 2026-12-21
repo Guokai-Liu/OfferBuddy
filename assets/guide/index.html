@@ -1063,6 +1063,233 @@
       font-size: 15.5px;
     }
 
+    /* ---------- Live Star Milestone Progress ---------- */
+    .star-milestone-card {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #f8fbff 0%, #eff6ff 100%);
+    }
+
+    .star-milestone-card.dark {
+      margin: 0 24px 20px;
+      border-color: rgba(56, 189, 248, 0.34);
+      background: rgba(15, 23, 42, 0.72);
+    }
+
+    .star-milestone-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #1e293b;
+    }
+
+    .star-milestone-card.dark .star-milestone-top {
+      color: #e2e8f0;
+    }
+
+    .star-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .star-milestone-card.dark .star-count-pill {
+      background: rgba(250, 204, 21, 0.16);
+      border-color: rgba(250, 204, 21, 0.55);
+      color: #fde047;
+    }
+
+    .star-milestone-goal {
+      font-weight: 600;
+      color: #1d4ed8;
+    }
+
+    .star-milestone-card.dark .star-milestone-goal {
+      color: #7dd3fc;
+    }
+
+    .star-progress-track {
+      margin-top: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+      overflow: hidden;
+    }
+
+    .star-milestone-card.dark .star-progress-track {
+      background: rgba(148, 163, 184, 0.25);
+    }
+
+    .star-progress-fill {
+      height: 100%;
+      width: 18%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #facc15 0%, #fb7185 55%, #38bdf8 100%);
+      transition: width 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .star-milestone-note {
+      margin: 7px 0 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #475569;
+    }
+
+    .star-milestone-card.dark .star-milestone-note {
+      color: #cbd5e1;
+    }
+
+    .modal-mobile-tip {
+      display: none;
+      width: 100%;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid #fcd34d;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .modal-mobile-tip.show {
+      display: block;
+    }
+
+    .modal-btn-copy-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    .modal-btn-copy-link:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    /* ---------- Copy-Success Star Nudge ---------- */
+    .copy-nudge {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      z-index: 90;
+      width: min(500px, calc(100% - 24px));
+      padding: 14px 16px;
+      border: 1.5px solid #0f172a;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0b1120 0%, #172554 100%);
+      color: #f8fafc;
+      box-shadow:
+        0 20px 44px -12px rgba(2, 6, 23, 0.58),
+        0 0 0 1px rgba(250, 204, 21, 0.28);
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+    }
+
+    .copy-nudge.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .copy-nudge-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .copy-nudge-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #fde047;
+    }
+
+    .copy-nudge-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .copy-nudge-close {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .copy-nudge-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .copy-nudge-star {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #facc15 0%, #f59e0b 100%);
+      color: #111827;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .copy-nudge-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border: 1px solid rgba(226, 232, 240, 0.36);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     /* ---------- Footer ---------- */
     .site-footer {
       margin-top: 38px;
@@ -1174,15 +1401,27 @@
     @media (max-width: 640px) {
       .hero { padding: 22px 18px; }
       .cyber-star-content { padding: 20px 18px; }
+      .star-milestone-card.dark { margin: 0 18px 18px; }
       .cyber-star-emblem { width: 52px; height: 52px; font-size: 26px; }
       .window-chrome,
       .window-body,
       .window-footer,
       .window-subbar { padding-inline: 15px; }
       .copy-surface { padding: 15px; }
-      .modal-neon-header,
-      .modal-body,
-      .modal-footer { padding-inline: 16px; }
+      .modal-backdrop { padding: 12px; }
+      .modal-shell { max-height: calc(100dvh - 24px); border-radius: 20px; }
+      .modal-dialog { max-height: calc(100dvh - 30px); border-radius: 17px; }
+      .modal-neon-header { padding: 15px 15px 13px; }
+      .modal-title { font-size: 18px; }
+      .modal-star-icon { width: 40px; height: 40px; font-size: 20px; }
+      .modal-body { padding: 14px 15px 12px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .heart-letter-box { padding: 12px 13px; font-size: 13px; line-height: 1.6; }
+      .wish-line { margin-top: 10px; font-size: 12.5px; line-height: 1.6; }
+      .modal-footer { padding: 12px 15px 14px; gap: 8px; }
+      .modal-btn-star { width: 100%; min-width: 0; padding: 11px 16px; font-size: 14.5px; }
+      .modal-btn-copy-link { width: 100%; }
+      .copy-nudge { bottom: max(12px, env(safe-area-inset-bottom)); padding: 13px 14px; }
+      .copy-nudge-star, .copy-nudge-copy { flex: 1 1 auto; }
     }
 
     /* ---------- Bottom-Right Pixel Code Agent Floating Promo ---------- */
@@ -1742,6 +1981,17 @@
             </a>
           </div>
         </div>
+
+        <div class="star-milestone-card dark" data-star-milestone>
+          <div class="star-milestone-top">
+            <span class="star-count-pill" data-star-count>⭐ 正在同步 Star 数…</span>
+            <span class="star-milestone-goal" data-star-goal>下一档目标：30 Stars 解锁「高频面试追问清单」</span>
+          </div>
+          <div class="star-progress-track" aria-hidden="true">
+            <div class="star-progress-fill" data-star-bar style="width: 55%;"></div>
+          </div>
+          <p class="star-milestone-note" data-star-note>达到目标后将在仓库持续免费更新，顺手点亮一颗 Star 不迷路 ✨</p>
+        </div>
       </div>
     </section>
 
@@ -1919,6 +2169,17 @@
             </div>
           </div>
 
+          <div class="star-milestone-card" data-star-milestone>
+            <div class="star-milestone-top">
+              <span class="star-count-pill" data-star-count>⭐ 正在同步 Star 数…</span>
+              <span class="star-milestone-goal" data-star-goal>目标 30 Stars 解锁「高频面试追问清单」</span>
+            </div>
+            <div class="star-progress-track" aria-hidden="true">
+              <div class="star-progress-fill" data-star-bar style="width: 55%;"></div>
+            </div>
+            <p class="star-milestone-note" data-star-note>每达成一档 Star 目标，持续免费补充求职干货与进阶模板 🚀</p>
+          </div>
+
           <p class="wish-line">
             🎉 真心期待不久后能听到你顺利上岸、斩获心仪大厂 Offer 的好消息！🎉<br />
             ✨祝你面试旗开得胜、前程似锦 ✨
@@ -1926,9 +2187,15 @@
         </div>
 
         <div class="modal-footer">
+          <div class="modal-mobile-tip" id="modal-mobile-tip">
+            📱 当前在 App 内置浏览器/手机端，若跳 GitHub 未登录，可点下方复制链接用系统浏览器或电脑打开点 Star
+          </div>
           <a class="btn-neon-star modal-btn-star" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
             ⭐ 马上前往 GitHub 点亮 Star
           </a>
+          <button type="button" class="modal-btn-copy-link" id="modal-copy-repo-btn">
+            复制仓库链接（浏览器/电脑打开点 Star）
+          </button>
         </div>
       </div>
     </div>
@@ -2112,6 +2379,24 @@
     </button>
   </aside>
 
+  <div class="copy-nudge" id="copy-star-nudge" role="region" aria-label="点亮 Star 支持项目">
+    <div class="copy-nudge-head">
+      <div>
+        <p class="copy-nudge-title">✅ 复制成功！觉得有帮助的话</p>
+        <p class="copy-nudge-desc" id="copy-nudge-desc">顺手点一颗 Star，助力解锁下一档求职干货更新 ⭐</p>
+      </div>
+      <button type="button" class="copy-nudge-close" id="copy-nudge-close" aria-label="关闭提示">×</button>
+    </div>
+    <div class="copy-nudge-actions">
+      <a class="copy-nudge-star" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
+        ⭐ 前往 GitHub 点 Star
+      </a>
+      <button type="button" class="copy-nudge-copy" id="nudge-copy-repo-btn">
+        复制仓库链接
+      </button>
+    </div>
+  </div>
+
   <div class="toast" id="ob-toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -2261,13 +2546,129 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         }
       }
 
+      const REPO_URL = "https://github.com/nickhuuu/OfferBuddy";
+      const STAR_CACHE_KEY = "offerbuddy_star_count_cache_v1";
+      const NUDGE_DISMISS_KEY = "offerbuddy_copy_nudge_dismissed_v1";
+      const MILESTONES = [
+        { target: 30, reward: "「高频面试追问清单」" },
+        { target: 50, reward: "「进阶简历润色提示词 v2」" },
+        { target: 100, reward: "「大厂面经参考模板合集」" },
+        { target: 200, reward: "「更多实战场景与二开模板」" },
+      ];
+
+      function getNextMilestone(stars) {
+        for (const m of MILESTONES) {
+          if (stars < m.target) return m;
+        }
+        const next = Math.ceil((stars + 1) / 100) * 100;
+        return { target: next, reward: "「新一期求职实战模板」" };
+      }
+
+      let currentMilestoneText = "下一档求职干货更新";
+      function renderStarProgress(stars) {
+        const ms = getNextMilestone(stars);
+        const remain = Math.max(0, ms.target - stars);
+        const pct = Math.max(6, Math.min(100, Math.round((stars / ms.target) * 100)));
+        currentMilestoneText = `还差 ${remain} 颗 Star 解锁${ms.reward}`;
+
+        document.querySelectorAll("[data-star-milestone]").forEach((card) => {
+          const countEl = card.querySelector("[data-star-count]");
+          const goalEl = card.querySelector("[data-star-goal]");
+          const barEl = card.querySelector("[data-star-bar]");
+          const noteEl = card.querySelector("[data-star-note]");
+          if (countEl) countEl.textContent = `⭐ 当前 ${stars} Stars`;
+          if (goalEl) goalEl.textContent = `目标 ${ms.target} · 还差 ${remain} 颗`;
+          if (barEl) barEl.style.width = `${pct}%`;
+          if (noteEl) noteEl.textContent = `达成 ${ms.target} Stars 后发布${ms.reward}，顺手点星不迷路 🚀`;
+        });
+
+        const nudgeDesc = document.getElementById("copy-nudge-desc");
+        if (nudgeDesc) {
+          nudgeDesc.textContent = `当前 ${stars}/${ms.target} Stars，顺手点颗 Star，${currentMilestoneText} ✨`;
+        }
+      }
+
+      async function loadLiveStars() {
+        try {
+          const cached = JSON.parse(sessionStorage.getItem(STAR_CACHE_KEY) || "null");
+          if (cached && typeof cached.stars === "number" && Date.now() - cached.ts < 5 * 60 * 1000) {
+            renderStarProgress(cached.stars);
+            return;
+          }
+        } catch (_) { /* ignore */ }
+
+        try {
+          const res = await fetch("https://api.github.com/repos/nickhuuu/OfferBuddy", {
+            headers: { Accept: "application/vnd.github+json" },
+          });
+          if (!res.ok) throw new Error("github api");
+          const data = await res.json();
+          if (typeof data.stargazers_count === "number") {
+            renderStarProgress(data.stargazers_count);
+            try {
+              sessionStorage.setItem(STAR_CACHE_KEY, JSON.stringify({ stars: data.stargazers_count, ts: Date.now() }));
+            } catch (_) { /* ignore */ }
+            return;
+          }
+        } catch (_) {
+          // Keep graceful static milestone fallback when API is rate-limited/unavailable
+          document.querySelectorAll("[data-star-count]").forEach((el) => {
+            el.textContent = "⭐ GitHub 开源项目";
+          });
+        }
+      }
+      loadLiveStars();
+
+      // Detect mobile / in-app browsers (WeChat, Xiaohongshu, Douyin, QQ, Weibo)
+      const ua = navigator.userAgent || "";
+      const isInAppBrowser = /MicroMessenger|xhs|Xiaohongshu|BytedanceWebview|aweme|QQ\/|Weibo/i.test(ua);
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+      const mobileTipEl = document.getElementById("modal-mobile-tip");
+      if (mobileTipEl && (isInAppBrowser || isMobile)) {
+        mobileTipEl.classList.add("show");
+      }
+
+      const copyNudgeEl = document.getElementById("copy-star-nudge");
+      const copyNudgeCloseEl = document.getElementById("copy-nudge-close");
+      let nudgeShownThisVisit = false;
+      try {
+        nudgeShownThisVisit = sessionStorage.getItem(NUDGE_DISMISS_KEY) === "1";
+      } catch (_) { /* ignore */ }
+
+      function showCopyNudge() {
+        if (!copyNudgeEl || nudgeShownThisVisit) return;
+        copyNudgeEl.classList.add("show");
+      }
+
+      if (copyNudgeCloseEl && copyNudgeEl) {
+        copyNudgeCloseEl.addEventListener("click", () => {
+          copyNudgeEl.classList.remove("show");
+          nudgeShownThisVisit = true;
+          try { sessionStorage.setItem(NUDGE_DISMISS_KEY, "1"); } catch (_) { /* ignore */ }
+        });
+      }
+
+      function handleCopyRepoLink(btn) {
+        copyText(REPO_URL, btn, "✓ 已复制 GitHub 仓库链接，可在浏览器或电脑打开点 Star");
+      }
+      const modalCopyRepoBtn = document.getElementById("modal-copy-repo-btn");
+      if (modalCopyRepoBtn) {
+        modalCopyRepoBtn.addEventListener("click", function () { handleCopyRepoLink(this); });
+      }
+      const nudgeCopyRepoBtn = document.getElementById("nudge-copy-repo-btn");
+      if (nudgeCopyRepoBtn) {
+        nudgeCopyRepoBtn.addEventListener("click", function () { handleCopyRepoLink(this); });
+      }
+
       function handleCopyPrompt(btn) {
         copyText(PROJECT_PROMPT, btn, "✓ 已复制 Step 01「使用项目的提示词」，可直接发给 AI 助手");
+        showCopyNudge();
       }
 
       function handleCopyResume(btn) {
         const text = currentResumeMode === "plain" ? RESUME_PLAIN : RESUME_MARKDOWN;
         copyText(text, btn, "✓ 已复制 Step 02「写简历的文案」，可直接粘贴使用");
+        showCopyNudge();
       }
 
       document.getElementById("copy-prompt-btn").addEventListener("click", function () { handleCopyPrompt(this); });
