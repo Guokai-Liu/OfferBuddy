@@ -222,17 +222,17 @@
 
 .lootGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
 .stageChip {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 9px 8px;
+  gap: 5px;
+  padding: 9px 9px;
   border: 2.5px solid #334155;
-  border-radius: 8px;
+  border-radius: 10px;
   box-shadow: 3px 3px 0 #020617;
 }
 
@@ -242,18 +242,36 @@
   color: #ecfdf5;
 }
 
-.stageNext {
-  border-color: #facc15;
-  background: linear-gradient(180deg, #713f12 0%, #451a03 100%);
-  color: #fefce8;
+.stageLocked {
+  border-color: #7f1d1d;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #e2e8f0;
 }
 
-.stageLocked {
-  border-color: #475569;
-  background:
-    repeating-linear-gradient(-45deg, rgba(2, 6, 23, 0.25) 0 5px, transparent 5px 10px),
-    linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-  color: #94a3b8;
+.badgeClaimable,
+.badgeLocked {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 6px 8px;
+  border: 2px solid #09090b;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: center;
+  box-shadow: 0 2px 0 #09090b;
+}
+
+.badgeClaimable {
+  background: linear-gradient(180deg, #bbf7d0 0%, #4ade80 100%);
+  color: #1d4ed8;
+}
+
+.badgeLocked {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+  color: #ffffff;
 }
 
 .stageTop {
