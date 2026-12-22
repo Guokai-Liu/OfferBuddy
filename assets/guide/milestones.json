@@ -29,6 +29,8 @@
       "file": "./gifts/stage02-project-deepdive.pdf",
       "fileName": "OfferBuddy-LV2-81页技术面试项目深挖话术与追问拆解卡.pdf",
       "fileType": "pdf",
+      "previewImage": "./previews/lv2-preview.webp",
+      "previewCaption": "81 页高清 PDF 实拍预览（封面 + 内页拆解卡）",
       "ready": true,
       "active": true,
       "sizeLabel": "200 KB"
@@ -59,6 +61,8 @@
       "fileType": "pdf",
       "previewFile": "./gifts/stage04-ai-prompts.md",
       "previewFileName": "OfferBuddy-LV4-AI面试官与复盘Prompt实战宝典.md",
+      "previewImage": "./previews/lv4-preview.webp",
+      "previewCaption": "34 页典藏版 PDF 实拍预览（封面 + 面试急救速查表）",
       "ready": true,
       "active": true,
       "sizeLabel": "2.6 MB PDF"

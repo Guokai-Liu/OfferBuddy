@@ -2363,6 +2363,242 @@
     .gm-preview th, .gm-preview td { border: 1px solid #e2e8f0; padding: 5px 8px; text-align: left; }
     .gm-preview th { background: #f8fafc; }
 
+    /* ---------- PDF Spread Teaser Previews & Lightbox ---------- */
+    .pdf-teaser-section {
+      margin-top: 20px;
+      padding: 18px 22px 20px;
+      border: 1.5px solid #dbe7fb;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pdf-teaser-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin-bottom: 13px;
+    }
+
+    .pdf-teaser-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .pdf-teaser-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .pdf-teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pdf-teaser-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1.5px solid #dbe7fb;
+      border-radius: 14px;
+      background: #f8fbff;
+      transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .pdf-teaser-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-md);
+    }
+
+    .pdf-teaser-img-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #eef4ff;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .pdf-teaser-img-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1152 / 816;
+      object-fit: cover;
+    }
+
+    .pdf-zoom-chip {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .pdf-teaser-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 13px;
+      border-top: 1px solid #dbe7fb;
+      background: #ffffff;
+    }
+
+    .pdf-teaser-name {
+      font-size: 13px;
+      font-weight: 750;
+      color: #0f172a;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pdf-teaser-tag {
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .gm-teaser-box {
+      margin-top: 12px;
+      border: 1px solid #dbe7fb;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .gm-teaser-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid #eef2f7;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .gm-teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px;
+      background: #f8fbff;
+    }
+
+    .gm-teaser-mini {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #dbe7fb;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #ffffff;
+      padding: 0;
+      cursor: zoom-in;
+      text-align: left;
+    }
+
+    .gm-teaser-mini img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1152 / 816;
+    }
+
+    .gm-teaser-mini span {
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e3a8a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Fullscreen Lightbox for PDF Preview Zoom */
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(7, 10, 23, 0.84);
+      backdrop-filter: blur(6px);
+    }
+
+    .img-lightbox.open {
+      display: flex;
+      animation: fadeIn 140ms ease-out;
+    }
+
+    .img-lightbox-inner {
+      display: flex;
+      flex-direction: column;
+      width: min(980px, 100%);
+      max-height: calc(100dvh - 28px);
+      overflow: hidden;
+      border-radius: 14px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    .img-lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .img-lightbox-body {
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #eef4ff;
+    }
+
+    .img-lightbox-body img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 640px) {
+      .pdf-teaser-section { padding: 14px 14px 16px; border-radius: 16px; }
+      .pdf-teaser-grid { grid-template-columns: 1fr; gap: 12px; }
+      .gm-teaser-grid { grid-template-columns: 1fr; }
+      .pdf-teaser-meta { padding: 9px 11px; }
+      .pdf-teaser-name { font-size: 12.5px; }
+    }
+
     @media (max-width: 640px) {
       .px-status-box { padding: 3px 7px; font-size: 10.5px; }
       .px-node-name { font-size: 11px; }
@@ -2982,6 +3218,47 @@
       </div>
     </section>
 
+    <!-- Stitched 2-Page PDF Preview Showcase (Shows real quality of LV.2 & LV.4 PDFs!) -->
+    <section class="pdf-teaser-section" aria-label="后续精美 PDF 资料预览">
+      <div class="pdf-teaser-head">
+        <h2 class="pdf-teaser-title">精美 PDF 资料实拍预览（封面 + 内页精选）</h2>
+        <p class="pdf-teaser-sub">点击图片可放大查看排版质量，点亮 Star 达标即自动开放下载</p>
+      </div>
+      <div class="pdf-teaser-grid">
+        <article class="pdf-teaser-card">
+          <button
+            type="button"
+            class="pdf-teaser-img-btn"
+            data-zoom-img="./previews/lv2-preview.webp"
+            data-zoom-title="LV.2（50★ 解锁）· 81页技术面试项目深挖话术与追问拆解卡"
+          >
+            <img src="./previews/lv2-preview.webp" alt="LV.2 81页项目深挖话术与追问拆解卡 封面与内页预览" loading="lazy" />
+            <span class="pdf-zoom-chip">点击放大</span>
+          </button>
+          <div class="pdf-teaser-meta">
+            <span class="pdf-teaser-name">LV.2 · 81页项目深挖话术与追问拆解卡</span>
+            <span class="pdf-teaser-tag">50★ 解锁</span>
+          </div>
+        </article>
+
+        <article class="pdf-teaser-card">
+          <button
+            type="button"
+            class="pdf-teaser-img-btn"
+            data-zoom-img="./previews/lv4-preview.webp"
+            data-zoom-title="LV.4（120★ 解锁）· AI 面试官 & 复盘 Prompt 实战宝典"
+          >
+            <img src="./previews/lv4-preview.webp" alt="LV.4 AI面试官与复盘Prompt实战宝典 封面与内页预览" loading="lazy" />
+            <span class="pdf-zoom-chip">点击放大</span>
+          </button>
+          <div class="pdf-teaser-meta">
+            <span class="pdf-teaser-name">LV.4 · AI 面试官 &amp; 复盘 Prompt 实战宝典</span>
+            <span class="pdf-teaser-tag">120★ 解锁</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- Horizontal 3-Step Usage Flow (Left -> Middle -> Right) -->
     <section class="workflow-section" aria-labelledby="workflow-title">
       <div class="section-head">
@@ -3203,6 +3480,19 @@
 
         <div id="gm-burst-slot" style="display:none;margin-top:12px;"></div>
         <div id="gm-detail-slot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen PDF Preview Zoom Lightbox -->
+  <div class="img-lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="资料预览放大">
+    <div class="img-lightbox-inner">
+      <div class="img-lightbox-head">
+        <span id="img-lightbox-title">PDF 实拍预览</span>
+        <button type="button" class="gm-close" id="img-lightbox-close" aria-label="关闭放大预览">×</button>
+      </div>
+      <div class="img-lightbox-body">
+        <img id="img-lightbox-src" src="" alt="资料预览大图" />
       </div>
     </div>
   </div>
@@ -3563,7 +3853,9 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         },
         {
           stage: 2, code: "LV.2", target: 50, title: "项目深挖话术与追问拆解卡", short: "81页深挖拆解卡", tag: "81 页 · PDF",
-          file: "./gifts/stage02-project-deepdive.pdf", fileName: "OfferBuddy-LV2-81页技术面试项目深挖话术与追问拆解卡.pdf", fileType: "pdf", ready: true, active: true, sizeLabel: "200 KB",
+          file: "./gifts/stage02-project-deepdive.pdf", fileName: "OfferBuddy-LV2-81页技术面试项目深挖话术与追问拆解卡.pdf", fileType: "pdf",
+          previewImage: "./previews/lv2-preview.webp", previewCaption: "81 页高清 PDF 实拍预览（封面 + 内页拆解卡）",
+          ready: true, active: true, sizeLabel: "200 KB",
         },
         {
           stage: 3, code: "LV.3", target: 90, title: "23,013+ 真题分类题库精选包", short: "真题分类精选包", tag: "160 题 · MD",
@@ -3572,7 +3864,9 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         {
           stage: 4, code: "LV.4", target: 120, title: "AI 面试官 & 复盘 Prompt 实战宝典", short: "AI复盘Prompt宝典", tag: "PDF + MD",
           file: "./gifts/stage04-ai-prompts.pdf", fileName: "OfferBuddy-LV4-AI面试官与复盘Prompt实战宝典.pdf", fileType: "pdf",
-          previewFile: "./gifts/stage04-ai-prompts.md", previewFileName: "OfferBuddy-LV4-AI面试官与复盘Prompt实战宝典.md", ready: true, active: true, sizeLabel: "2.6 MB PDF",
+          previewFile: "./gifts/stage04-ai-prompts.md", previewFileName: "OfferBuddy-LV4-AI面试官与复盘Prompt实战宝典.md",
+          previewImage: "./previews/lv4-preview.webp", previewCaption: "34 页典藏版 PDF 实拍预览（封面 + 面试急救速查表）",
+          ready: true, active: true, sizeLabel: "2.6 MB PDF",
         },
         {
           stage: 5, code: "LV.5", target: 170, title: "56 大高频业务场景追问速通表", short: "56场景速通", tag: "即将开放",
@@ -3794,6 +4088,36 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         const unlocked = currentStars >= m.target;
         const remain = Math.max(0, m.target - currentStars);
 
+        const teaserHtml = m.previewImage
+          ? `
+            <div class="gm-teaser-box">
+              <div class="gm-teaser-head">
+                <span>${escapeHtml(m.previewCaption || "PDF 实拍预览（封面 + 内页）")}</span>
+                <span style="color:#2563eb;">点击放大</span>
+              </div>
+              <button type="button" class="pdf-teaser-img-btn" data-zoom-img="${m.previewImage}" data-zoom-title="${escapeHtml(m.code + " · " + m.title)}">
+                <img src="${m.previewImage}" alt="${escapeHtml(m.title)} 预览" />
+              </button>
+            </div>
+          `
+          : `
+            <div class="gm-teaser-box">
+              <div class="gm-teaser-head">
+                <span>后面还有精美 PDF 待解锁（点击放大实拍预览）</span>
+              </div>
+              <div class="gm-teaser-grid">
+                <button type="button" class="gm-teaser-mini" data-zoom-img="./previews/lv2-preview.webp" data-zoom-title="LV.2（50★）· 81页项目深挖话术与追问拆解卡">
+                  <img src="./previews/lv2-preview.webp" alt="LV.2 81页项目深挖PDF预览" loading="lazy" />
+                  <span>LV.2 · 81页深挖拆解卡（50★）</span>
+                </button>
+                <button type="button" class="gm-teaser-mini" data-zoom-img="./previews/lv4-preview.webp" data-zoom-title="LV.4（120★）· AI面试官与复盘Prompt实战宝典">
+                  <img src="./previews/lv4-preview.webp" alt="LV.4 AI复盘Prompt宝典PDF预览" loading="lazy" />
+                  <span>LV.4 · Prompt实战宝典（120★）</span>
+                </button>
+              </div>
+            </div>
+          `;
+
         if (unlocked && m.ready) {
           detailSlot.innerHTML = `
             <div class="gm-detail unlocked">
@@ -3809,6 +4133,7 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
                 ${previewSrc ? `<button type="button" class="gm-btn-secondary" id="gm-copy-md">复制全文</button>` : ""}
               </div>
               <div id="gm-preview-slot"></div>
+              ${teaserHtml}
             </div>
           `;
           currentGiftMd = "";
@@ -3857,6 +4182,7 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
                 <a class="btn btn-primary" href="${REPO_URL}" target="_blank" rel="noreferrer">⭐ 去 GitHub 点 Star</a>
                 <button type="button" class="gm-btn-secondary" id="gm-copy-share">📋 复制分享文案加速</button>
               </div>
+              ${teaserHtml}
             </div>
           `;
           const cs = document.getElementById("gm-copy-share");
@@ -3866,6 +4192,7 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
             });
           }
         }
+        bindZoomButtons(detailSlot);
         renderRoutes(currentStars);
       }
 
@@ -4212,9 +4539,42 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         if (e.target === giftModal) closeGiftModal();
       });
 
+      const imgLightbox = document.getElementById("img-lightbox");
+      const imgLightboxSrc = document.getElementById("img-lightbox-src");
+      const imgLightboxTitle = document.getElementById("img-lightbox-title");
+
+      function openZoom(src, title) {
+        if (!imgLightbox || !imgLightboxSrc) return;
+        imgLightboxSrc.src = src;
+        if (imgLightboxTitle) imgLightboxTitle.textContent = title || "PDF 实拍预览";
+        imgLightbox.classList.add("open");
+      }
+
+      function closeZoom() {
+        if (imgLightbox) imgLightbox.classList.remove("open");
+      }
+
+      function bindZoomButtons(root) {
+        (root || document).querySelectorAll("[data-zoom-img]").forEach((btn) => {
+          if (btn.dataset.zoomBound) return;
+          btn.dataset.zoomBound = "1";
+          btn.addEventListener("click", () => openZoom(btn.dataset.zoomImg, btn.dataset.zoomTitle));
+        });
+      }
+      bindZoomButtons(document);
+
+      const zoomCloseBtn = document.getElementById("img-lightbox-close");
+      if (zoomCloseBtn) zoomCloseBtn.addEventListener("click", closeZoom);
+      if (imgLightbox) {
+        imgLightbox.addEventListener("click", (e) => {
+          if (e.target === imgLightbox) closeZoom();
+        });
+      }
+
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          if (giftModal.classList.contains("open")) closeGiftModal();
+          if (imgLightbox && imgLightbox.classList.contains("open")) closeZoom();
+          else if (giftModal.classList.contains("open")) closeGiftModal();
           else if (modal.classList.contains("open")) closeModal();
         }
       });

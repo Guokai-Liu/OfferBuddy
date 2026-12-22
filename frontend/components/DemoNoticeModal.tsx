@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { DEMO_MODE, withBase } from "@/lib/demo";
 import s from "./DemoNoticeModal.module.css";
 
-const SESSION_KEY = "offerbuddy_demo_notice_seen_v2";
 const STAR_CACHE_KEY = "offerbuddy_star_count_cache_v1";
 const GITHUB_URL = "https://github.com/nickhuuu/OfferBuddy";
 
@@ -31,20 +30,9 @@ export default function DemoNoticeModal({
   forceOpen?: boolean;
   onForceClose?: () => void;
 } = {}) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(DEMO_MODE);
   const [milestones, setMilestones] = useState<Milestone[]>(FALLBACK_MILESTONES);
   const [stars, setStars] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (!DEMO_MODE) return;
-    try {
-      if (!sessionStorage.getItem(SESSION_KEY)) {
-        setOpen(true);
-      }
-    } catch {
-      setOpen(true);
-    }
-  }, []);
 
   const visible = DEMO_MODE && (open || forceOpen);
 
@@ -100,11 +88,6 @@ export default function DemoNoticeModal({
   function close() {
     setOpen(false);
     onForceClose?.();
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      /* ignore */
-    }
   }
 
   useEffect(() => {
