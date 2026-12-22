@@ -1063,19 +1063,24 @@
       font-size: 15.5px;
     }
 
-    /* ---------- Live Star Milestone Progress ---------- */
+    /* ---------- Live Star Achievement Track (Game Pass Style) ---------- */
     .star-milestone-card {
-      margin-top: 12px;
-      padding: 11px 13px;
-      border: 1px solid #dbeafe;
-      border-radius: 12px;
+      margin-top: 14px;
+      padding: 15px 16px 14px;
+      border: 1.5px solid #93c5fd;
+      border-radius: 16px;
       background: linear-gradient(180deg, #f8fbff 0%, #eff6ff 100%);
+      box-shadow: 0 8px 20px -14px rgba(37, 99, 235, 0.35);
     }
 
     .star-milestone-card.dark {
-      margin: 0 24px 20px;
-      border-color: rgba(56, 189, 248, 0.34);
-      background: rgba(15, 23, 42, 0.72);
+      margin: 0 24px 22px;
+      padding: 20px 22px 18px;
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(17, 24, 39, 0.96) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 12px 30px -16px rgba(250, 204, 21, 0.3);
     }
 
     .star-milestone-top {
@@ -1083,73 +1088,248 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px 10px;
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: #1e293b;
+      gap: 8px 12px;
+      line-height: 1.4;
+      color: #0f172a;
     }
 
     .star-milestone-card.dark .star-milestone-top {
-      color: #e2e8f0;
+      color: #f8fafc;
     }
 
     .star-count-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 2px 9px;
+      gap: 6px;
+      padding: 5px 13px;
       border-radius: 999px;
-      background: #fef3c7;
-      border: 1px solid #fcd34d;
-      color: #92400e;
-      font-weight: 700;
-      font-size: 12px;
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      border: 1.5px solid #ca8a04;
+      color: #422006;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.01em;
       white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(250, 204, 21, 0.35);
     }
 
     .star-milestone-card.dark .star-count-pill {
-      background: rgba(250, 204, 21, 0.16);
-      border-color: rgba(250, 204, 21, 0.55);
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.25) 0%, rgba(245, 158, 11, 0.22) 100%);
+      border-color: rgba(250, 204, 21, 0.85);
       color: #fde047;
+      font-size: 15.5px;
+      padding: 6px 15px;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.22);
     }
 
     .star-milestone-goal {
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 800;
       color: #1d4ed8;
     }
 
     .star-milestone-card.dark .star-milestone-goal {
+      font-size: 15.5px;
       color: #7dd3fc;
     }
 
+    .star-track-wrap {
+      position: relative;
+      margin: 22px 0 16px;
+      padding: 0 2px;
+    }
+
     .star-progress-track {
-      margin-top: 8px;
-      height: 8px;
+      position: relative;
+      height: 14px;
       border-radius: 999px;
       background: #dbeafe;
+      border: 1px solid #bfdbfe;
       overflow: hidden;
     }
 
     .star-milestone-card.dark .star-progress-track {
-      background: rgba(148, 163, 184, 0.25);
+      height: 16px;
+      background: rgba(148, 163, 184, 0.22);
+      border-color: rgba(148, 163, 184, 0.32);
     }
 
     .star-progress-fill {
+      position: relative;
       height: 100%;
-      width: 18%;
+      width: 14%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #facc15 0%, #fb7185 55%, #38bdf8 100%);
-      transition: width 550ms cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(90deg, #facc15 0%, #fb923c 45%, #ec4899 78%, #38bdf8 100%);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
+      transition: width 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .star-track-nodes {
+      position: absolute;
+      inset: 50% 0 auto 0;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .star-track-node {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 999px;
+      border: 2px solid #94a3b8;
+      background: #ffffff;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+      white-space: nowrap;
+    }
+
+    .star-milestone-card.dark .star-track-node {
+      min-width: 40px;
+      height: 28px;
+      background: #0f172a;
+      border-color: #475569;
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    .star-track-node.unlocked {
+      border-color: #16a34a;
+      background: #22c55e;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.55);
+    }
+
+    .star-track-node.next {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      color: #422006;
+      animation: nodePulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes nodePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.65); }
+      50% { box-shadow: 0 0 0 7px rgba(250, 204, 21, 0); }
+    }
+
+    .star-reward-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .star-reward-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 10px 11px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .star-milestone-card.dark .star-reward-item {
+      padding: 12px 12px 13px;
+      border-color: rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.72);
+    }
+
+    .star-reward-item.unlocked {
+      border-color: #22c55e;
+      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+    }
+
+    .star-milestone-card.dark .star-reward-item.unlocked {
+      border-color: #4ade80;
+      background: linear-gradient(180deg, rgba(20, 83, 45, 0.65) 0%, rgba(22, 101, 52, 0.45) 100%);
+    }
+
+    .star-reward-item.next {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fefce8 0%, #fef3c7 100%);
+      box-shadow: 0 6px 16px -10px rgba(245, 158, 11, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .star-milestone-card.dark .star-reward-item.next {
+      border-color: #facc15;
+      background: linear-gradient(180deg, rgba(113, 63, 18, 0.52) 0%, rgba(69, 26, 3, 0.46) 100%);
+      box-shadow: 0 0 22px -6px rgba(250, 204, 21, 0.45);
+    }
+
+    .star-reward-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .star-milestone-card.dark .star-reward-badge {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      font-size: 11.5px;
+    }
+
+    .star-reward-item.unlocked .star-reward-badge {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .star-reward-item.next .star-reward-badge {
+      background: #f59e0b;
+      color: #111827;
+    }
+
+    .star-reward-target {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .star-milestone-card.dark .star-reward-target {
+      font-size: 17px;
+      color: #fde047;
+    }
+
+    .star-reward-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #334155;
+    }
+
+    .star-milestone-card.dark .star-reward-title {
+      font-size: 14px;
+      color: #f8fafc;
     }
 
     .star-milestone-note {
-      margin: 7px 0 0;
-      font-size: 12px;
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      font-weight: 600;
       line-height: 1.5;
       color: #475569;
+      text-align: center;
     }
 
     .star-milestone-card.dark .star-milestone-note {
+      font-size: 13.5px;
       color: #cbd5e1;
     }
 
@@ -1401,7 +1581,14 @@
     @media (max-width: 640px) {
       .hero { padding: 22px 18px; }
       .cyber-star-content { padding: 20px 18px; }
-      .star-milestone-card.dark { margin: 0 18px 18px; }
+      .star-milestone-card.dark { margin: 0 14px 16px; padding: 15px 14px 14px; }
+      .star-reward-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .star-reward-target { font-size: 15.5px; }
+      .star-milestone-card.dark .star-reward-target { font-size: 16px; }
+      .star-reward-title { font-size: 13px; }
+      .star-milestone-card.dark .star-reward-title { font-size: 13px; }
+      .star-milestone-goal { font-size: 13px; }
+      .star-milestone-card.dark .star-milestone-goal { font-size: 13.5px; }
       .cyber-star-emblem { width: 52px; height: 52px; font-size: 26px; }
       .window-chrome,
       .window-body,
@@ -1985,12 +2172,21 @@
         <div class="star-milestone-card dark" data-star-milestone>
           <div class="star-milestone-top">
             <span class="star-count-pill" data-star-count>⭐ 正在同步 Star 数…</span>
-            <span class="star-milestone-goal" data-star-goal>下一档目标：30 Stars 解锁「高频面试追问清单」</span>
+            <span class="star-milestone-goal" data-star-goal>下一关：30 Stars 解锁「高频面试追问清单」</span>
           </div>
-          <div class="star-progress-track" aria-hidden="true">
-            <div class="star-progress-fill" data-star-bar style="width: 55%;"></div>
+          <div class="star-track-wrap">
+            <div class="star-progress-track" aria-hidden="true">
+              <div class="star-progress-fill" data-star-bar style="width: 14%;"></div>
+            </div>
+            <div class="star-track-nodes" data-star-nodes aria-hidden="true">
+              <span class="star-track-node next" style="left: 25%;">30</span>
+              <span class="star-track-node" style="left: 50%;">50</span>
+              <span class="star-track-node" style="left: 75%;">100</span>
+              <span class="star-track-node" style="left: 97%;">200</span>
+            </div>
           </div>
-          <p class="star-milestone-note" data-star-note>达到目标后将在仓库持续免费更新，顺手点亮一颗 Star 不迷路 ✨</p>
+          <div class="star-reward-grid" data-star-rewards></div>
+          <p class="star-milestone-note" data-star-note>🎮 像打通关一样：每达成一档 Star，立即免费解锁对应求职干货！</p>
         </div>
       </div>
     </section>
@@ -2172,12 +2368,21 @@
           <div class="star-milestone-card" data-star-milestone>
             <div class="star-milestone-top">
               <span class="star-count-pill" data-star-count>⭐ 正在同步 Star 数…</span>
-              <span class="star-milestone-goal" data-star-goal>目标 30 Stars 解锁「高频面试追问清单」</span>
+              <span class="star-milestone-goal" data-star-goal>下一关：30 Stars 解锁「高频面试追问清单」</span>
             </div>
-            <div class="star-progress-track" aria-hidden="true">
-              <div class="star-progress-fill" data-star-bar style="width: 55%;"></div>
+            <div class="star-track-wrap">
+              <div class="star-progress-track" aria-hidden="true">
+                <div class="star-progress-fill" data-star-bar style="width: 14%;"></div>
+              </div>
+              <div class="star-track-nodes" data-star-nodes aria-hidden="true">
+                <span class="star-track-node next" style="left: 25%;">30</span>
+                <span class="star-track-node" style="left: 50%;">50</span>
+                <span class="star-track-node" style="left: 75%;">100</span>
+                <span class="star-track-node" style="left: 97%;">200</span>
+              </div>
             </div>
-            <p class="star-milestone-note" data-star-note>每达成一档 Star 目标，持续免费补充求职干货与进阶模板 🚀</p>
+            <div class="star-reward-grid" data-star-rewards></div>
+            <p class="star-milestone-note" data-star-note>每达成一档 Star，立即免费解锁对应奖励，点星不迷路 🚀</p>
           </div>
 
           <p class="wish-line">
@@ -2550,10 +2755,10 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
       const STAR_CACHE_KEY = "offerbuddy_star_count_cache_v1";
       const NUDGE_DISMISS_KEY = "offerbuddy_copy_nudge_dismissed_v1";
       const MILESTONES = [
-        { target: 30, reward: "「高频面试追问清单」" },
-        { target: 50, reward: "「进阶简历润色提示词 v2」" },
-        { target: 100, reward: "「大厂面经参考模板合集」" },
-        { target: 200, reward: "「更多实战场景与二开模板」" },
+        { target: 30, short: "30", reward: "高频面试追问清单", pos: 25 },
+        { target: 50, short: "50", reward: "进阶简历润色提示词 v2", pos: 50 },
+        { target: 100, short: "100", reward: "大厂面经参考模板合集", pos: 75 },
+        { target: 200, short: "200", reward: "更多实战场景与二开模板", pos: 97 },
       ];
 
       function getNextMilestone(stars) {
@@ -2561,25 +2766,87 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
           if (stars < m.target) return m;
         }
         const next = Math.ceil((stars + 1) / 100) * 100;
-        return { target: next, reward: "「新一期求职实战模板」" };
+        return { target: next, short: String(next), reward: "新一期求职实战模板", pos: 100 };
       }
 
-      let currentMilestoneText = "下一档求职干货更新";
+      // Piece-wise visual fill so evenly-spaced checkpoints (30/50/100/200) look like a game pass track
+      function getVisualProgressPct(stars) {
+        if (stars === null || stars === undefined) return 12;
+        if (stars <= 0) return 0;
+        const stops = [
+          { val: 0, pct: 0 },
+          { val: 30, pct: 25 },
+          { val: 50, pct: 50 },
+          { val: 100, pct: 75 },
+          { val: 200, pct: 100 },
+        ];
+        for (let i = 1; i < stops.length; i++) {
+          if (stars <= stops[i].val) {
+            const prev = stops[i - 1];
+            const cur = stops[i];
+            return Math.round(prev.pct + ((stars - prev.val) / (cur.val - prev.val)) * (cur.pct - prev.pct));
+          }
+        }
+        return 100;
+      }
+
+      function renderRewardTrack(stars) {
+        const nextMs = stars === null ? MILESTONES[0] : getNextMilestone(stars);
+        const nodesHtml = MILESTONES.map((m) => {
+          const unlocked = stars !== null && stars >= m.target;
+          const isNext = !unlocked && m.target === nextMs.target;
+          const cls = unlocked ? "unlocked" : isNext ? "next" : "";
+          const label = unlocked ? "✓" : m.short;
+          return `<span class="star-track-node ${cls}" style="left:${m.pos}%;">${label}</span>`;
+        }).join("");
+
+        const rewardsHtml = MILESTONES.map((m, idx) => {
+          const unlocked = stars !== null && stars >= m.target;
+          const isNext = !unlocked && m.target === nextMs.target;
+          const cls = unlocked ? "unlocked" : isNext ? "next" : "";
+          const badge = unlocked
+            ? "✓ 已解锁"
+            : isNext
+              ? (stars !== null ? `🔥 还差 ${Math.max(0, m.target - stars)} 颗` : "🔥 下一目标")
+              : `🔒 第 ${idx + 1} 关`;
+          return `
+            <div class="star-reward-item ${cls}">
+              <span class="star-reward-badge">${badge}</span>
+              <span class="star-reward-target">${m.target} Stars</span>
+              <span class="star-reward-title">${m.reward}</span>
+            </div>
+          `;
+        }).join("");
+
+        document.querySelectorAll("[data-star-milestone]").forEach((card) => {
+          const nodesEl = card.querySelector("[data-star-nodes]");
+          const rewardsEl = card.querySelector("[data-star-rewards]");
+          if (nodesEl) nodesEl.innerHTML = nodesHtml;
+          if (rewardsEl) rewardsEl.innerHTML = rewardsHtml;
+        });
+      }
+
+      // Render static checkpoint structure immediately before live API returns
+      renderRewardTrack(null);
+
+      let currentMilestoneText = "下一关求职干货奖励";
       function renderStarProgress(stars) {
         const ms = getNextMilestone(stars);
         const remain = Math.max(0, ms.target - stars);
-        const pct = Math.max(6, Math.min(100, Math.round((stars / ms.target) * 100)));
-        currentMilestoneText = `还差 ${remain} 颗 Star 解锁${ms.reward}`;
+        const pct = Math.max(4, Math.min(100, getVisualProgressPct(stars)));
+        currentMilestoneText = `还差 ${remain} 颗 Star 解锁「${ms.reward}」`;
+
+        renderRewardTrack(stars);
 
         document.querySelectorAll("[data-star-milestone]").forEach((card) => {
           const countEl = card.querySelector("[data-star-count]");
           const goalEl = card.querySelector("[data-star-goal]");
           const barEl = card.querySelector("[data-star-bar]");
           const noteEl = card.querySelector("[data-star-note]");
-          if (countEl) countEl.textContent = `⭐ 当前 ${stars} Stars`;
-          if (goalEl) goalEl.textContent = `目标 ${ms.target} · 还差 ${remain} 颗`;
+          if (countEl) countEl.textContent = `🏆 当前 ${stars} Stars`;
+          if (goalEl) goalEl.textContent = `🔥 再差 ${remain} 颗解锁「${ms.reward}」`;
           if (barEl) barEl.style.width = `${pct}%`;
-          if (noteEl) noteEl.textContent = `达成 ${ms.target} Stars 后发布${ms.reward}，顺手点星不迷路 🚀`;
+          if (noteEl) noteEl.textContent = `🎮 每达成一档 Star 立即免费发布对应奖励，顺手点亮一颗一起通关！`;
         });
 
         const nudgeDesc = document.getElementById("copy-nudge-desc");
