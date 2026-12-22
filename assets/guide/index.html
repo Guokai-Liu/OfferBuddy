@@ -1648,7 +1648,663 @@
       .copy-nudge-star, .copy-nudge-copy { flex: 1 1 auto; }
     }
 
-    /* ---------- Pixel Game Achievement Map & Gift Vault ---------- */
+    /* ---------- Clean Unified Gift Route & Modal (OfferBuddy Light Theme) ---------- */
+    .btn-gift-entry {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      background: #dcfce7;
+      color: #1d4ed8;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+    }
+
+    .btn-gift-entry:hover {
+      background: #bbf7d0;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -8px rgba(22, 163, 74, 0.45);
+    }
+
+    .route-card {
+      margin-top: 24px;
+      padding: 20px 22px 18px;
+      border: 1px solid #dbe7fb;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .route-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+
+    .route-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .route-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .route-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .route-head-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .route-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .route-stat-pill.green {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    /* Compact horizontal route track (replaces tall stacked card grids) */
+    .route-track-scroll {
+      overflow-x: auto;
+      padding: 16px 4px 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .route-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(76px, 1fr));
+      gap: 4px;
+      min-width: 300px;
+    }
+
+    .route-rail {
+      position: absolute;
+      left: 12.5%;
+      right: 12.5%;
+      top: 34px;
+      height: 4px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .route-rail-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb 0%, #10b981 100%);
+      transition: width 420ms ease;
+    }
+
+    .route-node {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 3px 4px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #334155;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 140ms ease, transform 140ms ease;
+    }
+
+    .route-node:hover {
+      background: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    .route-node.selected {
+      background: #f0f7ff;
+    }
+
+    .route-node-top {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .route-node.unlocked .route-node-top { color: #166534; }
+    .route-node.selected .route-node-top { color: #1d4ed8; }
+
+    .route-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 800;
+      transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .route-node.unlocked .route-dot {
+      border-color: #22c55e;
+      background: #22c55e;
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.16);
+    }
+
+    .route-node.next .route-dot {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+
+    .route-node.selected .route-dot {
+      transform: scale(1.1);
+    }
+
+    .route-node-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Rounded status pill: 可领取=绿底蓝字, 不可领取=红底白字 */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 750;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .status-pill.claimable {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #1d4ed8;
+    }
+
+    .status-pill.locked {
+      background: #ef4444;
+      border: 1px solid #dc2626;
+      color: #ffffff;
+    }
+
+    .route-future-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    .route-future-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .route-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .gift-inline-strip {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 20px;
+      border: 1px solid #dbe7fb;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f8fbff 0%, #eff6ff 100%);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gift-inline-strip strong {
+      color: #0f172a;
+      font-size: 14.5px;
+    }
+
+    .gift-inline-strip span {
+      display: block;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    /* ---------- Clean Gift Drawer Modal (#gift-map-modal) ---------- */
+    .gd-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(6px);
+    }
+
+    .gd-backdrop.open {
+      display: flex;
+      animation: fadeIn 150ms ease-out;
+    }
+
+    .gd-dialog {
+      display: flex;
+      flex-direction: column;
+      width: min(680px, 100%);
+      max-height: min(88dvh, 720px);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.28);
+      animation: modalPop 180ms ease-out;
+    }
+
+    .gd-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px 13px;
+      border-bottom: 1px solid #eef2f7;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .gd-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .gd-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .gd-close {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .gd-close:hover { background: #e2e8f0; color: #0f172a; }
+
+    .gd-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 18px 16px;
+    }
+
+    .gd-detail-card {
+      margin-top: 10px;
+      padding: 14px 16px;
+      border: 1px solid #dbe7fb;
+      border-radius: 14px;
+      background: #f8fbff;
+    }
+
+    .gd-detail-card.unlocked {
+      border-color: #86efac;
+      background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+    }
+
+    .gd-detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .gd-detail-title {
+      margin: 4px 0 2px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .gd-detail-meta {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .gd-detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .gd-btn-claim {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 7px 16px;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      background: #dcfce7;
+      color: #1d4ed8;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .gd-btn-claim:hover { background: #bbf7d0; }
+
+    .gd-btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 7px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .gd-btn-soft:hover { border-color: #93c5fd; color: #1d4ed8; }
+
+    .gd-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 7px 15px;
+      border: 0;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .gd-btn-primary:hover { background: #1d4ed8; }
+
+    .gd-preview {
+      margin-top: 12px;
+      padding: 13px 15px;
+      max-height: 340px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #ffffff;
+      font-size: 13px;
+      line-height: 1.72;
+      color: #1e293b;
+      overflow-wrap: break-word;
+    }
+
+    .gd-preview h1 { margin: 0 0 8px; font-size: 17px; }
+    .gd-preview h2 { margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; font-size: 14.5px; color: #1e3a8a; }
+    .gd-preview h3 { margin: 11px 0 4px; font-size: 13.5px; }
+    .gd-preview p { margin: 0 0 7px; }
+    .gd-preview blockquote { margin: 6px 0 8px; padding: 6px 10px; border-left: 3px solid #2563eb; background: #eff6ff; border-radius: 0 6px 6px 0; }
+    .gd-preview pre { padding: 10px; border-radius: 8px; background: #0f172a; color: #e2e8f0; overflow-x: auto; font-family: var(--font-mono); font-size: 11.5px; }
+    .gd-preview code { padding: 1px 4px; border-radius: 4px; background: #f1f5f9; font-family: var(--font-mono); font-size: 11.5px; }
+    .gd-preview pre code { background: transparent; padding: 0; color: inherit; }
+    .gd-preview ul { margin: 4px 0 8px; padding-left: 18px; }
+    .gd-preview table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; display: block; overflow-x: auto; }
+    .gd-preview th, .gd-preview td { border: 1px solid #e2e8f0; padding: 5px 8px; text-align: left; }
+    .gd-preview th { background: #f8fafc; }
+
+    /* Clean Share Strip */
+    .gd-share {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: #f0f7ff;
+    }
+
+    .gd-share-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .gd-share-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .gd-share-tabs {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .gd-share-tab {
+      padding: 3px 9px;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .gd-share-tab.active {
+      border-color: #2563eb;
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .gd-share-text {
+      padding: 8px 10px;
+      border: 1px solid #dbe7fb;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .gd-share-foot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    /* Clean light opening modal */
+    .ob-modal-clean {
+      width: min(500px, 100%);
+      max-height: calc(100dvh - 24px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.28);
+      animation: modalPop 180ms ease-out;
+    }
+
+    .ob-modal-clean-top {
+      height: 4px;
+      background: linear-gradient(90deg, #2563eb 0%, #0ea5e9 55%, #10b981 100%);
+      flex-shrink: 0;
+    }
+
+    .ob-modal-clean-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px 8px;
+      flex-shrink: 0;
+    }
+
+    .ob-modal-clean-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .ob-modal-clean-sub {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .ob-modal-clean-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 18px 10px;
+    }
+
+    .ob-modal-clean-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px 16px;
+      border-top: 1px solid #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .ob-modal-clean-foot .gd-btn-primary,
+    .ob-modal-clean-foot .gd-btn-claim {
+      flex: 1 1 140px;
+      min-height: 42px;
+    }
+
+    .ob-modal-hint {
+      width: 100%;
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #64748b;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .route-card { padding: 15px 14px 14px; border-radius: 16px; }
+      .route-title { font-size: 16px; }
+      .gd-backdrop { padding: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+      .gd-dialog { max-height: calc(100dvh - 16px); border-radius: 16px; }
+      .gd-head { padding: 12px 14px 10px; }
+      .gd-body { padding: 8px 14px 14px; }
+      .gd-detail-actions .gd-btn-claim,
+      .gd-detail-actions .gd-btn-soft,
+      .gd-detail-actions .gd-btn-primary { width: 100%; min-height: 42px; }
+      .ob-modal-clean-head { padding: 14px 14px 6px; }
+      .ob-modal-clean-title { font-size: 16px; }
+      .ob-modal-clean-body { padding: 2px 14px 8px; }
+      .ob-modal-clean-foot { padding: 10px 14px 14px; }
+      .ob-modal-clean-foot .gd-btn-primary,
+      .ob-modal-clean-foot .gd-btn-claim { flex: 1 1 100%; min-height: 44px; }
+      .route-node-name { font-size: 11px; }
+      .status-pill { padding: 2px 7px; font-size: 10.5px; }
+    }
     .btn-pixel-gift {
       display: inline-flex;
       align-items: center;
@@ -3280,10 +3936,10 @@
       </a>
 
       <div class="header-actions">
-        <button type="button" class="btn-pixel-gift" data-open-gift-map>
+        <button type="button" class="btn-gift-entry" data-open-gift-map>
           领取资料
         </button>
-        <a class="btn btn-star-header" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
+        <a class="btn btn-primary" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
           ⭐ 点亮 Star
         </a>
       </div>
@@ -3322,63 +3978,43 @@
       </div>
     </section>
 
-    <!-- CYBERPUNK NEON DOT-MATRIX STAR BANNER -->
-    <section class="cyber-star-wrap" aria-label="点亮 Star 支持开源">
-      <div class="cyber-star-board">
-        <div class="cyber-marquee-bar">
-          <span class="led-bulb-group">
-            <span class="led-bulb yellow"></span>
-            <span class="led-bulb cyan"></span>
-            <span class="led-bulb pink"></span>
-            <span>OPEN SOURCE SIGNAL // OFFERBUDDY</span>
-          </span>
-          <span class="cyber-marquee-tag">★ LIGHT UP A STAR ★</span>
+    <!-- Clean Horizontal Star Milestone Route -->
+    <section class="route-card" aria-label="点亮 Star 解锁实用就业资料">
+      <div class="route-card-head">
+        <div class="route-title-wrap">
+          <h2 class="route-title">点亮 Star，领取更多实用就业资料</h2>
+          <p class="route-sub">转发到小红书、抖音或技术交流群，让更多人看到并一起加速解锁</p>
         </div>
-
-        <div class="cyber-star-content">
-          <div class="cyber-star-left">
-            <div class="cyber-star-emblem" aria-hidden="true">★</div>
-            <div>
-              <h2 class="cyber-led-headline">
-                点亮 Star<br>
-                领取更多实用就业资料
-              </h2>
-              <p class="cyber-led-sub">
-                达成目标自动开放 · <strong>绿框可直接下载</strong>
-              </p>
-            </div>
-          </div>
-
-          <div class="cyber-star-actions">
-            <a class="btn-neon-star" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
-              ⭐ 点亮 Star 解锁资料
-            </a>
-            <button type="button" class="btn-pixel-gift" style="padding:13px 18px;font-size:14.5px;" data-open-gift-map>
-              查看并领取资料
-            </button>
-          </div>
+        <div class="route-head-actions">
+          <span class="route-stat-pill" data-star-count>★ --</span>
+          <span class="route-stat-pill green" data-star-unlocked>0 / 4</span>
+          <a class="gd-btn-primary" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
+            ⭐ 点亮 Star
+          </a>
         </div>
+      </div>
 
-        <div class="star-milestone-card dark pixel-mode" data-star-milestone data-track-mode="full">
-          <div class="star-milestone-top">
-            <span class="star-count-pill" data-star-count>★ --</span>
-            <span class="star-milestone-goal" data-star-goal>4 份实用就业资料 · 满星自动开放</span>
-          </div>
-          <div class="star-track-wrap">
-            <div class="star-progress-track" aria-hidden="true">
-              <div class="star-progress-fill" data-star-bar style="width: 25%;"></div>
-            </div>
-            <div class="star-track-nodes" data-star-nodes aria-hidden="true"></div>
-          </div>
-          <div class="star-reward-grid grid-4" data-star-rewards></div>
-          <div class="px-track-action-row">
-            <p class="star-milestone-note" data-star-note>绿色可领取 · 红色待解锁</p>
-            <button type="button" class="btn-pixel-gift" data-open-gift-map>
-              分享加速解锁 · 查看全部
-            </button>
+      <div class="route-track-scroll">
+        <div class="route-track" data-route-track>
+          <div class="route-rail" aria-hidden="true">
+            <div class="route-rail-fill" data-route-fill style="width: 25%;"></div>
           </div>
         </div>
       </div>
+
+      <div class="route-future-strip" data-future-strip></div>
+
+      <div class="route-footer-row">
+        <span data-star-summary>点击上方任意关卡即可查看或下载对应资料</span>
+        <button type="button" class="btn-gift-entry" data-open-gift-map>
+          打开领取与分享
+        </button>
+      </div>
+    </section>
+
+    <!-- Standalone Share Card on main guide page (always visible, no modal needed!) -->
+    <section class="route-card" style="margin-top:16px;padding:16px 20px;" aria-label="分享加速解锁资料">
+      <div class="gd-share" style="margin-top:0;border:0;padding:0;background:transparent;" data-share-widget></div>
     </section>
 
     <!-- Horizontal 3-Step Usage Flow (Left -> Middle -> Right) -->
@@ -3507,33 +4143,15 @@
       </article>
     </section>
 
-    <!-- Bottom Pixel Gift Map Entry -->
-    <section class="gift-vault-section" aria-label="Star 成就礼包地图">
-      <div class="gift-vault-banner">
-        <div class="gift-vault-left">
-          <div class="gift-vault-chest" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="32" height="32" shape-rendering="crispEdges">
-              <rect x="3" y="8" width="18" height="12" fill="#92400e" />
-              <rect x="4" y="9" width="16" height="4" fill="#d97706" />
-              <rect x="4" y="14" width="16" height="5" fill="#b45309" />
-              <rect x="3" y="12" width="18" height="2" fill="#18181b" />
-              <rect x="10" y="11" width="4" height="4" fill="#fde047" />
-              <rect x="11" y="12" width="2" height="2" fill="#78350f" />
-              <rect x="5" y="6" width="14" height="2" fill="#b45309" />
-            </svg>
-          </div>
-          <div>
-            <span class="gift-vault-kicker">免费就业资料库 · 满星解锁</span>
-            <h2 class="gift-vault-title">实用求职资料领取</h2>
-            <p class="gift-vault-desc" id="vault-banner-desc">4 份资料已备好 · 达标自动开放下载</p>
-          </div>
-        </div>
-        <div class="gift-vault-actions">
-          <button type="button" class="btn-pixel-gift gift-vault-open-btn" data-open-gift-map>
-            查看并领取
-          </button>
-        </div>
+    <!-- Bottom Compact Entry -->
+    <section class="gift-inline-strip" aria-label="实用求职资料领取">
+      <div>
+        <strong>实用就业资料进度</strong>
+        <span id="vault-banner-desc">点击查看当前解锁进度，并一键复制分享文案</span>
       </div>
+      <button type="button" class="btn-gift-entry" data-open-gift-map>
+        查看并领取
+      </button>
     </section>
 
     <footer class="site-footer">
@@ -3542,124 +4160,65 @@
     </footer>
   </main>
 
-  <!-- Opening Modal: Ultra-Focused Goal = Claim Unlocked Gift + Light Next Star -->
+  <!-- Clean Opening Modal -->
   <div class="modal-backdrop" id="star-appeal-modal" role="dialog" aria-modal="true" aria-labelledby="star-modal-title">
-    <div class="modal-shell">
-      <div class="modal-dialog">
-        <div class="modal-neon-header">
-          <div class="modal-head-top">
-            <span class="modal-led-pill">
-              <span class="led-bulb yellow"></span>
-              4 份实用就业资料 · 满星开放
-            </span>
-            <button type="button" class="modal-close" id="star-modal-close" aria-label="关闭弹窗">×</button>
-          </div>
+    <div class="ob-modal-clean">
+      <div class="ob-modal-clean-top" aria-hidden="true"></div>
+      <div class="ob-modal-clean-head">
+        <div>
+          <h2 class="ob-modal-clean-title" id="star-modal-title">点亮 Star，领取更多实用就业资料</h2>
+          <p class="ob-modal-clean-sub">转发到小红书、抖音或技术群，让更多人看到并加快解锁</p>
+        </div>
+        <button type="button" class="gd-close" id="star-modal-close" aria-label="关闭弹窗">×</button>
+      </div>
 
-          <div class="modal-title-row">
-            <div class="modal-star-icon" aria-hidden="true">★</div>
-            <div>
-              <h2 class="modal-title" id="star-modal-title">点亮 Star，领取更多实用就业资料</h2>
+      <div class="ob-modal-clean-body">
+        <div class="route-track-scroll">
+          <div class="route-track" data-route-track>
+            <div class="route-rail" aria-hidden="true">
+              <div class="route-rail-fill" data-route-fill style="width: 25%;"></div>
             </div>
           </div>
         </div>
+        <p class="ob-modal-hint" id="opening-modal-hint">点击上方关卡可直接领取或查看进度</p>
+      </div>
 
-        <div class="modal-body">
-          <div class="star-milestone-card pixel-mode" data-star-milestone data-track-mode="compact">
-            <div class="star-milestone-top">
-              <span class="star-count-pill" data-star-count>★ --</span>
-              <span class="star-milestone-goal" data-star-goal>达成目标自动开放</span>
-            </div>
-            <div class="star-track-wrap">
-              <div class="star-progress-track" aria-hidden="true">
-                <div class="star-progress-fill" data-star-bar style="width: 25%;"></div>
-              </div>
-              <div class="star-track-nodes" data-star-nodes aria-hidden="true"></div>
-            </div>
-            <div class="star-reward-grid grid-2x2" data-star-rewards></div>
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <a class="btn-neon-star modal-btn-star" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
-            ⭐ 点亮 Star 解锁更多资料
-          </a>
-          <button type="button" class="btn-pixel-gift" style="width:100%;max-width:280px;" data-open-gift-map>
-            查看并领取已解锁资料
-          </button>
-          <button type="button" class="modal-btn-copy-link" id="modal-copy-repo-btn">
-            复制仓库链接（手机/浏览器打开）
-          </button>
-        </div>
+      <div class="ob-modal-clean-foot">
+        <a class="gd-btn-primary" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
+          ⭐ 去 GitHub 点 Star
+        </a>
+        <button type="button" class="gd-btn-claim" data-open-gift-map>
+          查看并领取资料
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Pixel Achievement Map & Gift Vault Modal -->
-  <div class="px-modal-backdrop" id="gift-map-modal" role="dialog" aria-modal="true" aria-labelledby="gift-map-title">
-    <div class="px-modal-window">
-      <div class="px-modal-head">
-        <div class="px-modal-head-row">
-          <div class="px-modal-title-group">
-            <span aria-hidden="true" style="font-size:24px;">🏆</span>
-            <div>
-              <h2 class="px-modal-title" id="gift-map-title">实用就业资料解锁进度</h2>
-              <p class="px-modal-sub">绿色可领取 · 红色待解锁</p>
+  <!-- Clean Horizontal Gift Progress & Claim Modal -->
+  <div class="gd-backdrop" id="gift-map-modal" role="dialog" aria-modal="true" aria-labelledby="gift-map-title">
+    <div class="gd-dialog">
+      <div class="gd-head">
+        <h2 class="gd-title" id="gift-map-title">实用就业资料进度</h2>
+        <div class="gd-head-right">
+          <span class="route-stat-pill" id="gd-hud-stars">★ --</span>
+          <span class="route-stat-pill green" id="gd-hud-unlocked">0 / 4</span>
+          <button type="button" class="gd-close" id="gift-map-close" aria-label="关闭资料窗口">×</button>
+        </div>
+      </div>
+
+      <div class="gd-body" id="gd-modal-body">
+        <div class="route-track-scroll">
+          <div class="route-track" data-route-track data-modal-route>
+            <div class="route-rail" aria-hidden="true">
+              <div class="route-rail-fill" data-route-fill style="width: 25%;"></div>
             </div>
           </div>
-          <button type="button" class="px-modal-close" id="gift-map-close" aria-label="关闭资料进度">×</button>
-        </div>
-        <div class="px-hud-bar">
-          <span class="px-hud-pill" id="px-hud-stars">★ --</span>
-          <span class="px-hud-pill green" id="px-hud-unlocked">0 / 4</span>
-          <div class="px-hud-meter" aria-hidden="true">
-            <div class="px-hud-fill" id="px-hud-fill" style="width: 25%;"></div>
-          </div>
-          <span style="font-size:11.5px;color:#fde047;font-weight:900;" id="px-hud-next">同步中…</span>
-        </div>
-      </div>
-
-      <div class="px-modal-body" id="px-modal-body">
-        <div id="px-map-view">
-          <div class="px-map-grid grid-4" id="px-map-grid"></div>
-
-          <details class="px-future-details">
-            <summary>
-              <span>🔒 后续关卡 LV.5–LV.8（170★ ~ 400★）</span>
-              <span>点击预览 ▾</span>
-            </summary>
-            <div class="px-future-list" id="px-future-list"></div>
-          </details>
-
-          <div class="px-share-box" data-share-widget></div>
         </div>
 
-        <div id="px-burst-view" style="display:none;">
-          <div class="px-claim-burst">
-            <div class="px-burst-particles" id="px-burst-particles"></div>
-            <div class="px-burst-chest">🎁</div>
-            <h3 class="px-burst-title" id="px-burst-title">领取成功！</h3>
-            <p class="px-burst-sub" id="px-burst-sub">正在打开你的奖励…</p>
-          </div>
-        </div>
+        <div class="route-future-strip" data-future-strip></div>
 
-        <div id="px-reader-view" style="display:none;">
-          <div class="px-reader-bar">
-            <button type="button" class="px-reader-btn" id="px-back-to-map">← 返回地图</button>
-            <span style="font-size:11.5px;color:#86efac;font-weight:900;" id="px-reader-status">✓ 已解锁</span>
-          </div>
-          <div id="px-reward-hero-slot"></div>
-          <div id="px-reader-content-wrap">
-            <div class="px-reader-content" id="px-reader-content"></div>
-          </div>
-          <div class="px-share-box" data-share-widget></div>
-        </div>
-      </div>
-
-      <div class="px-modal-foot">
-        <span class="px-modal-foot-note">实时同步 GitHub Stars</span>
-        <a class="px-reader-btn gold" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
-          ⭐ 去 GitHub 点 Star
-        </a>
+        <div id="gd-detail-slot"></div>
+        <div class="gd-share" data-share-widget></div>
       </div>
     </div>
   </div>
@@ -4199,15 +4758,10 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
       }
 
       const giftModal = document.getElementById("gift-map-modal");
-      const mapView = document.getElementById("px-map-view");
-      const burstView = document.getElementById("px-burst-view");
-      const readerView = document.getElementById("px-reader-view");
-      const readerContent = document.getElementById("px-reader-content");
-      const readerContentWrap = document.getElementById("px-reader-content-wrap");
-      const rewardHeroSlot = document.getElementById("px-reward-hero-slot");
-      const readerStatusEl = document.getElementById("px-reader-status");
+      const detailSlot = document.getElementById("gd-detail-slot");
       let shareChannel = "xhs";
-      let burstTimer = null;
+      let selectedStage = 1;
+      let pendingPreviewStage = null;
 
       function getActiveMilestones() {
         const list = MILESTONES.filter((m) => m.active !== false);
@@ -4224,30 +4778,29 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         const nextMs = active.find((m) => cur < m.target) || active[active.length - 1];
         const remain = Math.max(0, nextMs.target - cur);
         if (channel === "dy") {
-          return `开源 AI 面试项目 OfferBuddy：点亮 Star 就能免费领更多实用就业资料！目前 ${cur}★ 已开放 LV.1 八股速查手册，再差 ${remain}★ 就能解锁「${nextMs.short}」，需要的同学一起点一下 👉 ${REPO_URL}`;
+          return `开源 AI 面试项目 OfferBuddy：当前 ${cur}★ 已开放 LV.1 八股手册，再差 ${remain}★ 解锁「${nextMs.short}」，点个 Star 大家一起免费领资料 👉 ${REPO_URL}`;
         }
         if (channel === "group") {
-          return `分享一个实用的开源 AI 模拟面试项目 OfferBuddy。目前 ${cur}★ 已开放 LV.1 高频八股手册，再差 ${remain}★ 就能解锁「${nextMs.short}」（后面还有 160 题真题精选和 AI 复盘 Prompt 宝典）。有空顺手点颗 Star，大家一起免费领资料：${REPO_URL}`;
+          return `分享一个开源 AI 面试项目 OfferBuddy，目前 ${cur}★ 已开放 LV.1 高频八股手册，再差 ${remain}★ 解锁「${nextMs.short}」（后续还有 160 题真题包与 AI 复盘 Prompt 宝典）。有空顺手点颗 Star：${REPO_URL}`;
         }
-        return `整理了一个很实用的开源 AI 面试项目 OfferBuddy！\n现在 ${cur}★ 已开放 LV.1 高频八股手册，再差 ${remain}★ 就解锁「${nextMs.short}」。\n点亮 Star 免费领取更多实用就业资料，也帮更多正在找工作的同学看到：\n${GUIDE_URL}`;
+        return `整理了一个很实用的开源 AI 面试项目 OfferBuddy\n目前 ${cur}★ 已开放 LV.1 八股速查手册，再差 ${remain}★ 解锁「${nextMs.short}」\n转发给找工作的同学一起点 Star，加快解锁实用资料：\n${GUIDE_URL}`;
       }
 
       function renderShareWidgets() {
         const text = getShareText(shareChannel);
         document.querySelectorAll("[data-share-widget]").forEach((box) => {
           box.innerHTML = `
-            <div class="px-share-head">
-              <span class="px-share-title">分享给求职同学，一起加速解锁下一份资料</span>
-              <div class="px-share-tabs">
-                <button type="button" class="px-share-tab ${shareChannel === "xhs" ? "active" : ""}" data-ch="xhs">小红书</button>
-                <button type="button" class="px-share-tab ${shareChannel === "dy" ? "active" : ""}" data-ch="dy">抖音评论区</button>
-                <button type="button" class="px-share-tab ${shareChannel === "group" ? "active" : ""}" data-ch="group">技术交流群</button>
+            <div class="gd-share-head">
+              <span class="gd-share-label">分享加速解锁</span>
+              <div class="gd-share-tabs">
+                <button type="button" class="gd-share-tab ${shareChannel === "xhs" ? "active" : ""}" data-ch="xhs">小红书</button>
+                <button type="button" class="gd-share-tab ${shareChannel === "dy" ? "active" : ""}" data-ch="dy">抖音</button>
+                <button type="button" class="gd-share-tab ${shareChannel === "group" ? "active" : ""}" data-ch="group">技术群</button>
               </div>
             </div>
-            <div class="px-share-preview">${escapeHtml(text)}</div>
-            <div class="px-share-actions">
-              <span class="px-share-hint">发到评论区或群里，帮更多人免费领到资料</span>
-              <button type="button" class="px-reader-btn gold" data-copy-share>复制分享文案</button>
+            <div class="gd-share-text">${escapeHtml(text)}</div>
+            <div class="gd-share-foot">
+              <button type="button" class="gd-btn-primary" data-copy-share>复制分享文案</button>
             </div>
           `;
           box.querySelectorAll("[data-ch]").forEach((t) => {
@@ -4259,292 +4812,257 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
           const cpBtn = box.querySelector("[data-copy-share]");
           if (cpBtn) {
             cpBtn.addEventListener("click", function () {
-              copyText(getShareText(shareChannel), this, "✓ 已复制分享文案，去帮助更多同学吧");
+              copyText(getShareText(shareChannel), this, "✓ 已复制分享文案");
             });
           }
         });
       }
 
-      function showMapView() {
-        clearTimeout(burstTimer);
-        if (mapView) mapView.style.display = "";
-        if (burstView) burstView.style.display = "none";
-        if (readerView) readerView.style.display = "none";
-        renderShareWidgets();
+      function getProgressPct(stars) {
+        const active = getActiveMilestones();
+        if (stars === null || stars === undefined || stars <= 0) return 0;
+        const count = active.length;
+        if (count <= 1) return stars >= active[0].target ? 100 : 0;
+        for (let i = 0; i < count; i++) {
+          if (stars <= active[i].target) {
+            if (i === 0) return Math.round((stars / active[0].target) * (100 / count) * 0.5);
+            const prev = active[i - 1].target;
+            const seg = 100 / (count - 1);
+            return Math.round((i - 1) * seg + ((stars - prev) / (active[i].target - prev)) * seg);
+          }
+        }
+        return 100;
       }
 
-      function openGiftModal() {
-        showMapView();
-        renderGiftMap(currentStars);
+      function renderAllRoutes(stars) {
+        const active = getActiveMilestones();
+        const future = getFutureMilestones();
+        const nextMs = stars === null ? active[0] : (active.find((m) => stars < m.target) || active[active.length - 1]);
+        const pct = Math.max(stars === null ? 10 : 4, Math.min(100, getProgressPct(stars)));
+
+        document.querySelectorAll("[data-route-fill]").forEach((el) => {
+          el.style.width = `${pct}%`;
+        });
+
+        document.querySelectorAll("[data-route-track]").forEach((track) => {
+          track.querySelectorAll(".route-node").forEach((n) => n.remove());
+          active.forEach((m) => {
+            const unlocked = stars !== null && stars >= m.target;
+            const isNext = !unlocked && m.target === nextMs.target;
+            const isSelected = m.stage === selectedStage;
+            const remain = stars !== null ? Math.max(0, m.target - stars) : m.target;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `route-node ${unlocked ? "unlocked" : isNext ? "next" : ""} ${isSelected ? "selected" : ""}`;
+            const dot = unlocked ? "✓" : (isNext ? "★" : "·");
+            const pill = unlocked
+              ? `<span class="status-pill claimable">可领取</span>`
+              : `<span class="status-pill locked">差 ${remain}★</span>`;
+            btn.innerHTML = `
+              <span class="route-node-top">${m.code} · ${m.target}★</span>
+              <span class="route-dot">${dot}</span>
+              <span class="route-node-name">${m.short}</span>
+              ${pill}
+            `;
+            btn.addEventListener("click", () => {
+              selectedStage = m.stage;
+              const openModalEl = document.getElementById("star-appeal-modal");
+              if (openModalEl && openModalEl.classList.contains("open")) {
+                closeModal();
+              }
+              openGiftModal(m.stage);
+            });
+            track.appendChild(btn);
+          });
+        });
+
+        document.querySelectorAll("[data-future-strip]").forEach((strip) => {
+          if (!future.length) { strip.style.display = "none"; return; }
+          strip.style.display = "";
+          strip.innerHTML = `<span style="font-weight:700;color:#475569;">后续档位</span>` +
+            future.map((m) => `<span class="route-future-item">${m.code} ${m.target}★ · ${m.short}</span>`).join("");
+        });
+      }
+
+      async function renderDetailPanel(stageNum) {
+        if (!detailSlot) return;
+        const active = getActiveMilestones();
+        const m = active.find((x) => x.stage === stageNum) || active[0];
+        if (!m) return;
+        selectedStage = m.stage;
+        const unlocked = currentStars !== null && currentStars >= m.target;
+        const remain = currentStars !== null ? Math.max(0, m.target - currentStars) : m.target;
+        const isPdf = m.fileType === "pdf";
+        const previewSrc = isPdf ? m.previewFile : m.file;
+
+        if (currentStars === null) {
+          detailSlot.innerHTML = `
+            <div class="gd-detail-card">
+              <div class="gd-detail-title">${escapeHtml(m.code)} · ${escapeHtml(m.title)}</div>
+              <div class="gd-detail-meta">正在同步实时 Star 进度…</div>
+            </div>
+          `;
+          return;
+        }
+        if (unlocked && m.ready) {
+          detailSlot.innerHTML = `
+            <div class="gd-detail-card unlocked">
+              <div class="gd-detail-top">
+                <div>
+                  <span class="status-pill claimable">可领取</span>
+                  <div class="gd-detail-title">${escapeHtml(m.code)} · ${escapeHtml(m.title)}</div>
+                  <div class="gd-detail-meta">${escapeHtml(m.tag)} · ${escapeHtml(m.sizeLabel)}</div>
+                </div>
+              </div>
+              <div class="gd-detail-actions">
+                <a class="gd-btn-claim" href="${m.file}" download="${escapeHtml(m.fileName || "offerbuddy-gift")}">
+                  ⬇ 下载${isPdf ? " PDF" : " Markdown"}
+                </a>
+                ${isPdf ? `<a class="gd-btn-soft" href="${m.file}" target="_blank" rel="noreferrer">打开 PDF</a>` : ""}
+                ${previewSrc ? `<button type="button" class="gd-btn-soft" id="gd-toggle-preview">在线预览</button>` : ""}
+                ${previewSrc ? `<button type="button" class="gd-btn-soft" id="gd-copy-md">复制全文</button>` : ""}
+              </div>
+              <div id="gd-preview-slot"></div>
+            </div>
+          `;
+          currentGiftText = "";
+          if (previewSrc) {
+            const pSlot = document.getElementById("gd-preview-slot");
+            const pBtn = document.getElementById("gd-toggle-preview");
+            const cBtn = document.getElementById("gd-copy-md");
+            const loadMd = async () => {
+              if (currentGiftText) return currentGiftText;
+              const res = await fetch(previewSrc);
+              if (!res.ok) throw new Error("load failed");
+              currentGiftText = await res.text();
+              return currentGiftText;
+            };
+            if (pBtn && pSlot) {
+              pBtn.addEventListener("click", async () => {
+                if (pSlot.innerHTML) { pSlot.innerHTML = ""; pBtn.textContent = "在线预览"; return; }
+                pSlot.innerHTML = `<div class="gd-preview">加载中…</div>`;
+                pBtn.textContent = "收起预览";
+                try {
+                  const md = await loadMd();
+                  pSlot.innerHTML = `<div class="gd-preview">${renderSimpleMarkdown(md)}</div>`;
+                } catch (_) {
+                  pSlot.innerHTML = `<div class="gd-preview">请直接点击「下载」查看。</div>`;
+                }
+              });
+            }
+            if (cBtn) {
+              cBtn.addEventListener("click", async function () {
+                try {
+                  const md = await loadMd();
+                  copyText(md, this, "✓ 已复制全文");
+                } catch (_) {
+                  showToast("请直接点击下载查看");
+                }
+              });
+            }
+          }
+        } else {
+          detailSlot.innerHTML = `
+            <div class="gd-detail-card">
+              <div class="gd-detail-top">
+                <div>
+                  <span class="status-pill locked">不可领取 · 还差 ${remain}★</span>
+                  <div class="gd-detail-title">${escapeHtml(m.code)} · ${escapeHtml(m.title)}</div>
+                  <div class="gd-detail-meta">目标 ${m.target} Stars · ${escapeHtml(m.tag)}</div>
+                </div>
+              </div>
+              <div class="gd-detail-actions">
+                <a class="gd-btn-primary" href="${REPO_URL}" target="_blank" rel="noreferrer">⭐ 去 GitHub 点 Star</a>
+                <button type="button" class="gd-btn-soft" id="gd-quick-share">复制分享文案</button>
+              </div>
+            </div>
+          `;
+          const qs = document.getElementById("gd-quick-share");
+          if (qs) {
+            qs.addEventListener("click", function () {
+              copyText(getShareText(shareChannel), this, "✓ 已复制分享文案");
+            });
+          }
+        }
+        renderAllRoutes(currentStars);
+      }
+
+      function openGiftModal(stageToSelect) {
+        const active = getActiveMilestones();
+        if (typeof stageToSelect === "number" && active.some((m) => m.stage === stageToSelect)) {
+          selectedStage = stageToSelect;
+        } else {
+          const unlocked = currentStars === null ? null : active.find((m) => currentStars >= m.target);
+          selectedStage = unlocked ? unlocked.stage : active[0].stage;
+        }
+        pendingPreviewStage = selectedStage;
+        renderAllRoutes(currentStars);
+        renderDetailPanel(selectedStage);
+        renderShareWidgets();
         giftModal.classList.add("open");
         document.body.style.overflow = "hidden";
       }
 
       function closeGiftModal() {
-        clearTimeout(burstTimer);
         giftModal.classList.remove("open");
         if (!document.getElementById("star-appeal-modal").classList.contains("open")) {
           document.body.style.overflow = "";
         }
       }
 
-      function playClaimBurst(m, onDone) {
-        mapView.style.display = "none";
-        readerView.style.display = "none";
-        burstView.style.display = "";
-        document.getElementById("px-burst-title").textContent = `🎉 ${m.code} 领取成功！`;
-        document.getElementById("px-burst-sub").textContent = `解锁「${m.short}」`;
-        const holder = document.getElementById("px-burst-particles");
-        holder.innerHTML = "";
-        const colors = ["#fde047", "#4ade80", "#38bdf8", "#f472b6", "#fb923c", "#ffffff"];
-        for (let i = 0; i < 20; i++) {
-          const dot = document.createElement("span");
-          dot.className = "px-particle";
-          const angle = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.25;
-          const dist = 70 + Math.random() * 120;
-          dot.style.background = colors[i % colors.length];
-          dot.style.setProperty("--dx", `${Math.round(Math.cos(angle) * dist)}px`);
-          dot.style.setProperty("--dy", `${Math.round(Math.sin(angle) * dist)}px`);
-          dot.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 320)}deg`);
-          holder.appendChild(dot);
-        }
-        clearTimeout(burstTimer);
-        burstTimer = setTimeout(onDone, 900);
-      }
-
-      async function openGiftReader(m) {
-        if (!m.ready) {
-          showToast(`✓ ${m.code} 已达标，作者正在上架中`);
-          return;
-        }
-        burstView.style.display = "none";
-        mapView.style.display = "none";
-        readerView.style.display = "";
-        if (readerStatusEl) readerStatusEl.textContent = `✓ ${m.code} · 可领取`;
-
-        const isPdf = m.fileType === "pdf";
-        const previewSrc = isPdf ? m.previewFile : m.file;
-        rewardHeroSlot.innerHTML = `
-          <div class="px-reward-hero">
-            <div>
-              <span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#1d4ed8;color:#fff;font-size:11px;font-weight:900;">${m.code} · 恭喜获得</span>
-              <div class="px-reward-hero-title">${escapeHtml(m.title)}</div>
-              <div class="px-reward-hero-meta">${escapeHtml(m.tag)} · ${escapeHtml(m.sizeLabel)}</div>
-            </div>
-            <div class="px-reward-hero-actions">
-              <a class="px-btn-claim-big" href="${m.file}" download="${escapeHtml(m.fileName || "offerbuddy-gift")}">
-                ⬇ 立即下载${isPdf ? " PDF" : " .md"}
-              </a>
-              ${isPdf ? `<a class="px-reader-btn" href="${m.file}" target="_blank" rel="noreferrer">🔗 在线打开 PDF</a>` : ""}
-              ${previewSrc ? `<button type="button" class="px-reader-btn" id="px-copy-gift-hero">📋 复制文本版</button>` : ""}
-            </div>
-          </div>
-        `;
-        renderShareWidgets();
-
-        currentGiftText = "";
-        if (previewSrc) {
-          readerContentWrap.style.display = "";
-          readerContent.innerHTML = `<p style="text-align:center;padding:20px;color:#475569;">⏳ 正在加载在线预览…</p>`;
-          try {
-            const res = await fetch(previewSrc);
-            if (!res.ok) throw new Error("load failed");
-            const md = await res.text();
-            currentGiftText = md;
-            readerContent.innerHTML = renderSimpleMarkdown(md);
-          } catch (_) {
-            readerContent.innerHTML = `<p style="color:#475569;text-align:center;">请直接点击上方绿色按钮下载或在线打开。</p>`;
-          }
-          const copyHero = document.getElementById("px-copy-gift-hero");
-          if (copyHero) {
-            copyHero.addEventListener("click", function () {
-              if (!currentGiftText) { showToast("内容还在加载，稍后再试"); return; }
-              copyText(currentGiftText, this, "✓ 已复制全文 Markdown");
-            });
-          }
-        } else {
-          readerContentWrap.style.display = "";
-          readerContent.innerHTML = `
-            <div class="px-pdf-preview-box">
-              <p style="font-size:15px;font-weight:800;margin:0 0 8px;">📄 81 页高清 PDF 已就绪</p>
-              <p style="font-size:13px;color:#475569;margin:0;">点击上方绿色 <strong>「立即下载 PDF」</strong> 保存到本地，或点 <strong>「在线打开 PDF」</strong> 直接阅读。</p>
-            </div>
-          `;
-        }
-        document.getElementById("px-modal-body").scrollTop = 0;
-      }
-
-      function handleStageClick(m, btnEl) {
-        const stars = currentStars === null ? -1 : currentStars;
-        const unlocked = stars >= m.target;
-        if (unlocked && m.ready) {
-          if (!giftModal.classList.contains("open")) {
-            giftModal.classList.add("open");
-            document.body.style.overflow = "hidden";
-          }
-          playClaimBurst(m, () => openGiftReader(m));
-        } else if (unlocked) {
-          showToast(`✓ ${m.code} 已达标，资料整理上架中`);
-        } else {
-          if (btnEl) {
-            btnEl.classList.remove("locked-shake");
-            void btnEl.offsetWidth;
-            btnEl.classList.add("locked-shake");
-          }
-          const remain = currentStars === null ? m.target : Math.max(1, m.target - currentStars);
-          showToast(`不可领取：${m.code} 还差 ${remain}★，点亮 Star 或分享即可加速解锁`);
-        }
-      }
-
       function renderRewardTrack(stars) {
-        const active = getActiveMilestones();
-        const nextMs = stars === null ? active[0] : (active.find((m) => stars < m.target) || active[active.length - 1]);
-        const count = active.length;
-
-        document.querySelectorAll("[data-star-milestone]").forEach((card) => {
-          const isCompact = card.dataset.trackMode === "compact";
-          const nodesEl = card.querySelector("[data-star-nodes]");
-          const rewardsEl = card.querySelector("[data-star-rewards]");
-
-          if (nodesEl) {
-            nodesEl.innerHTML = active.map((m, i) => {
-              const unlocked = stars !== null && stars >= m.target;
-              const isNext = !unlocked && m.target === nextMs.target;
-              const cls = unlocked ? "unlocked" : isNext ? "next" : "";
-              const left = Math.round(((i + 0.5) / count) * 100);
-              return `<span class="star-track-node ${cls}" style="left:${left}%;min-width:28px;height:21px;font-size:10px;padding:0 5px;">${unlocked ? "✓" : m.target}</span>`;
-            }).join("");
-          }
-
-          if (rewardsEl) {
-            rewardsEl.innerHTML = "";
-            active.forEach((m) => {
-              const unlocked = stars !== null && stars >= m.target;
-              const isNext = !unlocked && m.target === nextMs.target;
-              const btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = `px-stage-btn ${isCompact ? "light" : ""} ${unlocked ? "unlocked" : isNext ? "next" : ""}`;
-              const icon = unlocked
-                ? pixelUnlockSvg(isCompact ? "#15803d" : "#4ade80")
-                : pixelLockSvg(isNext ? (isCompact ? "#b45309" : "#facc15") : (isCompact ? "#475569" : "#94a3b8"));
-              const remain = stars !== null ? Math.max(0, m.target - stars) : m.target;
-              const badgeHtml = unlocked
-                ? `<span class="loot-badge claimable">可领取</span>`
-                : `<span class="loot-badge locked">不可领取 · -${remain}★</span>`;
-              btn.innerHTML = `
-                <div class="px-stage-head">
-                  <span class="px-stage-code">${m.code}</span>
-                  ${icon}
-                </div>
-                <span class="px-stage-stars">${m.target}★</span>
-                <span class="px-stage-title">${m.short}</span>
-                ${badgeHtml}
-              `;
-              btn.addEventListener("click", () => handleStageClick(m, btn));
-              rewardsEl.appendChild(btn);
-            });
-          }
-        });
+        renderAllRoutes(stars);
       }
 
       function renderGiftMap(stars) {
-        const grid = document.getElementById("px-map-grid");
-        const futureList = document.getElementById("px-future-list");
-        const hudStars = document.getElementById("px-hud-stars");
-        const hudUnlocked = document.getElementById("px-hud-unlocked");
-        const hudFill = document.getElementById("px-hud-fill");
-        const hudNext = document.getElementById("px-hud-next");
-        if (!grid) return;
-
+        const hudStars = document.getElementById("gd-hud-stars");
+        const hudUnlocked = document.getElementById("gd-hud-unlocked");
         const active = getActiveMilestones();
         const unlockedCount = stars === null ? 0 : active.filter((m) => stars >= m.target).length;
-        const nextMs = stars === null ? active[0] : (active.find((m) => stars < m.target) || active[active.length - 1]);
-        const remain = stars === null ? null : Math.max(0, nextMs.target - stars);
-        const maxTarget = active[active.length - 1].target;
-        const pct = stars === null ? 22 : Math.max(8, Math.min(100, Math.round((stars / maxTarget) * 100)));
-
         if (hudStars) hudStars.textContent = stars === null ? "★ --" : `★ ${stars}`;
-        if (hudUnlocked) hudUnlocked.textContent = `已解锁 ${unlockedCount} / ${active.length}`;
-        if (hudFill) hudFill.style.width = `${pct}%`;
-        if (hudNext) {
-          hudNext.textContent = remain === null
-            ? "同步中…"
-            : remain === 0
-              ? "前 4 关已全部开放"
-              : `距 ${nextMs.code} 还差 ${remain}★`;
-        }
-
-        grid.innerHTML = "";
-        active.forEach((m) => {
-          const unlocked = stars !== null && stars >= m.target;
-          const isNext = !unlocked && m.target === nextMs.target;
-          const rem = stars !== null ? Math.max(0, m.target - stars) : m.target;
-          const card = document.createElement("button");
-          card.type = "button";
-          card.className = `px-map-card ${unlocked ? "unlocked" : isNext ? "next" : ""}`;
-          const stampIcon = unlocked
-            ? pixelUnlockSvg("#052e16")
-            : pixelLockSvg(isNext ? "#18181b" : "#94a3b8", isNext ? "#fde047" : "#0f172a");
-          const badgeHtml = unlocked
-            ? `<span class="loot-badge claimable">可领取 · 点击下载</span>`
-            : `<span class="loot-badge locked">不可领取 · 还差 ${rem}★</span>`;
-          card.innerHTML = `
-            <div class="px-map-top">
-              <span class="px-map-lv">${m.code} · ${m.tag}</span>
-              <span class="px-map-lock-stamp">${stampIcon}</span>
-            </div>
-            <div class="px-map-target">${m.target} Stars</div>
-            <div class="px-map-title">${m.title}</div>
-            ${badgeHtml}
-          `;
-          card.addEventListener("click", () => handleStageClick(m, card));
-          grid.appendChild(card);
-        });
-
-        if (futureList) {
-          futureList.innerHTML = getFutureMilestones()
-            .map((m) => `<div class="px-future-chip"><span>${m.code} · ${m.short}</span><span>${m.target}★</span></div>`)
-            .join("");
+        if (hudUnlocked) hudUnlocked.textContent = `${unlockedCount} / ${active.length} 可领`;
+        renderAllRoutes(stars);
+        if (giftModal && giftModal.classList.contains("open")) {
+          renderDetailPanel(pendingPreviewStage || selectedStage);
         }
         renderShareWidgets();
       }
 
-      renderRewardTrack(null);
-      renderGiftMap(null);
+      renderAllRoutes(null);
+      renderShareWidgets();
 
-      let currentMilestoneText = "解锁更多求职礼包";
+      let currentMilestoneText = "解锁更多实用就业资料";
       function renderStarProgress(stars) {
         currentStars = stars;
         const active = getActiveMilestones();
         const ms = active.find((m) => stars < m.target) || active[active.length - 1];
         const remain = Math.max(0, ms.target - stars);
-        const pct = Math.max(8, Math.min(100, Math.round((stars / active[active.length - 1].target) * 100)));
         const unlockedCount = active.filter((m) => stars >= m.target).length;
-        currentMilestoneText = `再差 ${remain} 颗解锁「${ms.short}」`;
+        currentMilestoneText = `再差 ${remain}★ 解锁「${ms.short}」`;
 
-        renderRewardTrack(stars);
-        renderGiftMap(stars);
-
-        document.querySelectorAll("[data-star-milestone]").forEach((card) => {
-          const countEl = card.querySelector("[data-star-count]");
-          const goalEl = card.querySelector("[data-star-goal]");
-          const barEl = card.querySelector("[data-star-bar]");
-          const noteEl = card.querySelector("[data-star-note]");
-          if (countEl) countEl.textContent = `★ ${stars}`;
-          if (goalEl) goalEl.textContent = `已解锁 ${unlockedCount}/${active.length} · 下一关 -${remain}★`;
-          if (barEl) barEl.style.width = `${pct}%`;
-          if (noteEl) noteEl.textContent = `绿色可领取 · 红色还差 ${remain}★`;
+        document.querySelectorAll("[data-star-count]").forEach((el) => {
+          el.textContent = `★ ${stars}`;
+        });
+        document.querySelectorAll("[data-star-unlocked]").forEach((el) => {
+          el.textContent = `${unlockedCount} / ${active.length} 可领`;
+        });
+        document.querySelectorAll("[data-star-summary]").forEach((el) => {
+          el.textContent = remain > 0
+            ? `已解锁 ${unlockedCount} 份 · 再差 ${remain}★ 解锁 ${ms.short}`
+            : `前 ${active.length} 份资料已全部开放，点击上方节点领取`;
         });
 
         const vaultDesc = document.getElementById("vault-banner-desc");
         if (vaultDesc) {
-          vaultDesc.textContent = `★ ${stars} · 已解锁 ${unlockedCount}/${active.length} 关 · 下一关 ${ms.short} -${remain}★`;
+          vaultDesc.textContent = `当前 ${stars}★ · 已开放 ${unlockedCount}/${active.length} 份 · 下一份 ${ms.short} 还差 ${remain}★`;
         }
 
         const nudgeDesc = document.getElementById("copy-nudge-desc");
         if (nudgeDesc) {
-          nudgeDesc.textContent = `当前 ${stars}★（已解锁 ${unlockedCount} 关），顺手点颗 Star，${currentMilestoneText}`;
+          nudgeDesc.textContent = `当前 ${stars}★，顺手点颗 Star，${currentMilestoneText}`;
         }
+
+        renderGiftMap(stars);
       }
 
       async function loadMilestonesConfig() {
@@ -4695,7 +5213,8 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
       giftModal.addEventListener("click", (e) => {
         if (e.target === giftModal) closeGiftModal();
       });
-      document.getElementById("px-back-to-map").addEventListener("click", showMapView);
+      const backBtn = document.getElementById("px-back-to-map");
+      if (backBtn) backBtn.addEventListener("click", closeGiftModal);
 
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
@@ -4704,8 +5223,11 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         }
       });
 
-      // Open gift map directly if URL hash requests it; otherwise open Star appeal modal on load
-      if (window.location.hash === "#gift-map") {
+      // Support #gift-map and direct #gift-1 / #gift-2 / #gift-3 / #gift-4 deep links!
+      const giftMatch = window.location.hash.match(/^#gift-(\d+)$/);
+      if (giftMatch) {
+        openGiftModal(Number(giftMatch[1]));
+      } else if (window.location.hash === "#gift-map") {
         openGiftModal();
       } else {
         openModal();

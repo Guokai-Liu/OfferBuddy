@@ -19,35 +19,11 @@ type Milestone = {
 };
 
 const FALLBACK_MILESTONES: Milestone[] = [
-  { stage: 1, code: "LV.1", target: 25, short: "八股速查手册", ready: true, active: true },
-  { stage: 2, code: "LV.2", target: 50, short: "81页深挖拆解卡", ready: true, active: true },
-  { stage: 3, code: "LV.3", target: 90, short: "真题分类精选包", ready: true, active: true },
-  { stage: 4, code: "LV.4", target: 120, short: "AI复盘Prompt宝典", ready: true, active: true },
+  { stage: 1, code: "LV.1", target: 25, short: "八股手册", ready: true, active: true },
+  { stage: 2, code: "LV.2", target: 50, short: "81页拆解", ready: true, active: true },
+  { stage: 3, code: "LV.3", target: 90, short: "真题精选", ready: true, active: true },
+  { stage: 4, code: "LV.4", target: 120, short: "Prompt宝典", ready: true, active: true },
 ];
-
-function PixelLock({ color }: { color: string }) {
-  return (
-    <svg viewBox="0 0 16 16" className={s.pxIcon} shapeRendering="crispEdges" aria-hidden="true">
-      <rect x="5" y="2" width="6" height="2" fill={color} />
-      <rect x="4" y="4" width="2" height="3" fill={color} />
-      <rect x="10" y="4" width="2" height="3" fill={color} />
-      <rect x="3" y="7" width="10" height="7" fill={color} />
-      <rect x="7" y="9" width="2" height="3" fill="#09090b" />
-    </svg>
-  );
-}
-
-function PixelCheck({ color }: { color: string }) {
-  return (
-    <svg viewBox="0 0 16 16" className={s.pxIcon} shapeRendering="crispEdges" aria-hidden="true">
-      <rect x="2" y="2" width="12" height="12" fill={color} />
-      <rect x="4" y="8" width="2" height="2" fill="#052e16" />
-      <rect x="6" y="10" width="2" height="2" fill="#052e16" />
-      <rect x="8" y="8" width="2" height="2" fill="#052e16" />
-      <rect x="10" y="6" width="2" height="2" fill="#052e16" />
-    </svg>
-  );
-}
 
 export default function DemoNoticeModal({
   forceOpen = false,
@@ -59,6 +35,7 @@ export default function DemoNoticeModal({
   const [open, setOpen] = useState(false);
   const [milestones, setMilestones] = useState<Milestone[]>(FALLBACK_MILESTONES);
   const [stars, setStars] = useState<number | null>(null);
+  const [tip, setTip] = useState("");
 
   useEffect(() => {
     if (!DEMO_MODE) return;
@@ -151,12 +128,30 @@ export default function DemoNoticeModal({
 
   const activeList = milestones.filter((m) => m.active !== false);
   const displayList = activeList.length ? activeList : milestones.slice(0, 4);
-  const unlockedCount = stars === null ? 0 : displayList.filter((m) => stars >= m.target).length;
+  const unlockedList = stars === null ? [] : displayList.filter((m) => stars >= m.target);
+  const unlockedCount = unlockedList.length;
+  const firstClaimable = unlockedList[0] ?? displayList[0];
   const nextMs = stars === null ? displayList[0] : displayList.find((m) => stars < m.target);
-  const remain = stars !== null && nextMs ? Math.max(0, nextMs.target - stars) : null;
-  const maxTarget = displayList[displayList.length - 1]?.target ?? 120;
-  const pct =
-    stars === null ? 24 : Math.max(8, Math.min(100, Math.round((stars / maxTarget) * 100)));
+
+  let railPct = 10;
+  if (stars !== null && displayList.length > 1) {
+    if (stars >= displayList[displayList.length - 1].target) {
+      railPct = 100;
+    } else {
+      for (let i = 0; i < displayList.length; i++) {
+        if (stars <= displayList[i].target) {
+          if (i === 0) {
+            railPct = Math.round((stars / displayList[0].target) * 18);
+          } else {
+            const prev = displayList[i - 1].target;
+            const seg = 100 / (displayList.length - 1);
+            railPct = Math.round((i - 1) * seg + ((stars - prev) / (displayList[i].target - prev)) * seg);
+          }
+          break;
+        }
+      }
+    }
+  }
 
   return (
     <div
@@ -167,92 +162,93 @@ export default function DemoNoticeModal({
       onClick={close}
     >
       <div className={`animate-fade-up ${s.modal}`} onClick={(e) => e.stopPropagation()}>
-        <div className={s.hazardStripe} aria-hidden="true" />
+        <div className={s.topAccent} aria-hidden="true" />
 
         <div className={s.header}>
-          <div className={s.rivetRow}>
-            <span className={s.wipTag}>
-              <span className={s.wipDot} />
-              在线预览 · 4 份求职资料已就绪
-            </span>
-            <button type="button" onClick={close} className={s.closeIcon} aria-label="关闭弹窗">
-              ×
-            </button>
+          <div className={s.headerText}>
+            <h2 id="demo-notice-title" className={s.title}>
+              点亮 Star，领取更多实用就业资料
+            </h2>
+            <p className={s.sub}>
+              转发到小红书、抖音或技术群，让更多人看到并加快解锁
+            </p>
           </div>
-
-          <div className={s.ledBoard}>
-            <span className={s.warnBadge} aria-hidden="true">★</span>
-            <div className={s.ledTitleWrap}>
-              <h2 id="demo-notice-title" className={s.ledTitle}>
-                点亮 Star，领取更多实用就业资料
-              </h2>
-              <div className={s.ledSub}>达成目标自动开放 · 免费下载</div>
-            </div>
-          </div>
+          <button type="button" onClick={close} className={s.closeIcon} aria-label="关闭弹窗">
+            ×
+          </button>
         </div>
 
         <div className={s.body}>
-          <div className={s.lootPanel}>
-            <div className={s.lootHud}>
-              <span className={s.lootPill}>{stars === null ? "★ --" : `★ ${stars}`}</span>
-              <span className={s.lootCount}>
-                {unlockedCount}/{displayList.length} 可领
-              </span>
-              {remain !== null && nextMs ? (
-                <span className={s.lootNext}>距 {nextMs.code} -{remain}★</span>
-              ) : null}
-            </div>
+          <div className={s.statsRow}>
+            <span className={s.statBlue}>{stars === null ? "★ --" : `★ ${stars}`}</span>
+            <span className={s.statGreen}>{unlockedCount} / {displayList.length} 可领</span>
+          </div>
 
-            <div className={s.lootBar} aria-hidden="true">
-              <div className={s.lootFill} style={{ width: `${pct}%` }} />
-            </div>
+          <div className={s.trackScroll}>
+            <div className={s.track}>
+              <div className={s.rail} aria-hidden="true">
+                <div className={s.railFill} style={{ width: `${Math.max(4, Math.min(100, railPct))}%` }} />
+              </div>
 
-            <div className={s.lootGrid}>
               {displayList.map((m) => {
                 const unlocked = stars !== null && stars >= m.target;
+                const isNext = !unlocked && nextMs?.stage === m.stage;
                 const rem = stars === null ? m.target : Math.max(0, m.target - stars);
+
+                if (unlocked) {
+                  return (
+                    <a
+                      key={m.stage}
+                      href={withBase(`/guide/#gift-${m.stage}`)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`${s.node} ${s.nodeUnlocked}`}
+                      title={`直接领取 ${m.code}`}
+                    >
+                      <span className={s.nodeTop}>{m.code} · {m.target}★</span>
+                      <span className={s.dot}>✓</span>
+                      <span className={s.nodeName}>{m.short}</span>
+                      <span className={s.pillClaim}>可领取</span>
+                    </a>
+                  );
+                }
+
                 return (
-                  <div
+                  <button
                     key={m.stage}
-                    className={`${s.stageChip} ${unlocked ? s.stageUnlocked : s.stageLocked}`}
+                    type="button"
+                    className={`${s.node} ${isNext ? s.nodeNext : ""}`}
+                    onClick={() => setTip(`${m.code} 还差 ${rem}★，点 Star 或分享到小红书/技术群可加快解锁`)}
                   >
-                    <div className={s.stageTop}>
-                      <span className={s.stageCode}>{m.code} · {m.target}★</span>
-                      {unlocked ? (
-                        <PixelCheck color="#4ade80" />
-                      ) : (
-                        <PixelLock color="#fca5a5" />
-                      )}
-                    </div>
-                    <div className={s.stageName}>{m.short}</div>
-                    <div className={unlocked ? s.badgeClaimable : s.badgeLocked}>
-                      {unlocked ? "可领取" : `不可领取 -${rem}★`}
-                    </div>
-                  </div>
+                    <span className={s.nodeTop}>{m.code} · {m.target}★</span>
+                    <span className={s.dot}>{isNext ? "★" : "·"}</span>
+                    <span className={s.nodeName}>{m.short}</span>
+                    <span className={s.pillLock}>差 {rem}★</span>
+                  </button>
                 );
               })}
             </div>
           </div>
 
+          {tip ? <p className={s.tipText}>{tip}</p> : null}
+
           <div className={s.actions}>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={s.btnStar}>
-              ⭐ 点亮 Star 解锁资料
+              ⭐ 去 GitHub 点 Star
             </a>
             <a
-              href={withBase("/guide/#gift-map")}
+              href={withBase(`/guide/#gift-${firstClaimable.stage}`)}
               target="_blank"
               rel="noreferrer"
-              className={s.btnGuide}
+              className={s.btnClaim}
             >
-              领取已解锁资料 →
+              直接领取 {firstClaimable.code}
             </a>
             <button type="button" onClick={close} className={s.btnEnter}>
-              先体验 Demo
+              先体验 Demo（仅前端交互预览）
             </button>
           </div>
         </div>
-
-        <div className={s.hazardStripe} aria-hidden="true" />
       </div>
     </div>
   );
