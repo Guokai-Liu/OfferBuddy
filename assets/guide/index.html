@@ -1648,36 +1648,79 @@
       .copy-nudge-star, .copy-nudge-copy { flex: 1 1 auto; }
     }
 
-    /* ---------- Soft Retro Pixel Route, Claim Modal & Standalone Share Card ---------- */
+    /* ---------- S-Curve 8-Stage Pixel Snake Route ---------- */
     .px-route-scroll {
       overflow-x: auto;
-      padding: 12px 2px 4px;
+      padding: 10px 18px 4px 2px;
       -webkit-overflow-scrolling: touch;
     }
 
-    .px-route-track {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(76px, 1fr));
-      gap: 6px;
-      min-width: 308px;
+    .px-snake {
+      display: flex;
+      flex-direction: column;
+      min-width: 300px;
     }
 
-    .px-route-rail {
+    .px-snake-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .px-snake-row.row-bottom {
+      margin-top: 14px;
+    }
+
+    /* Row 1 rail: from LV.1 center (12.5%) straight out to right U-turn */
+    .px-snake-row.row-top .px-route-rail {
       position: absolute;
       left: 12.5%;
-      right: 12.5%;
-      top: 34px;
+      right: -2px;
+      top: 33px;
       height: 6px;
-      border-radius: 4px;
+      border-radius: 4px 0 0 4px;
       background: rgba(148, 163, 184, 0.28);
       overflow: hidden;
       pointer-events: none;
     }
 
-    .px-route-track.light .px-route-rail {
+    /* Row 2 rail: from LV.8 center (12.5%) straight out to right U-turn */
+    .px-snake-row.row-bottom .px-route-rail {
+      position: absolute;
+      left: 12.5%;
+      right: -2px;
+      top: 27px;
+      height: 5px;
+      border-radius: 4px 0 0 4px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .px-snake.light .px-route-rail {
       background: #e2e8f0;
-      border: 1px solid #cbd5e1;
+    }
+
+    /* Exact pixel-aligned Right U-turn S-Curve connecting Row 1 rail (y=36) to Row 2 rail (y=H1+14+30) */
+    .px-s-uturn {
+      position: absolute;
+      top: 34px;
+      right: -16px;
+      width: 18px;
+      height: calc(100% + 10px);
+      border: 4px solid rgba(148, 163, 184, 0.34);
+      border-left: 0;
+      border-radius: 0 18px 18px 0;
+      pointer-events: none;
+    }
+
+    .px-snake.light .px-s-uturn {
+      border-color: #cbd5e1;
+    }
+
+    .px-s-uturn.active {
+      border-color: #4ade80;
     }
 
     .px-route-fill {
@@ -1693,6 +1736,10 @@
       transition: width 460ms ease;
     }
 
+    .px-route-fill.rtl {
+      margin-left: auto;
+    }
+
     .px-route-node {
       position: relative;
       z-index: 1;
@@ -1700,7 +1747,7 @@
       flex-direction: column;
       align-items: center;
       gap: 5px;
-      padding: 3px 3px 5px;
+      padding: 0 2px 4px;
       border: 0;
       border-radius: 10px;
       background: transparent;
@@ -1711,18 +1758,26 @@
       transition: transform 130ms ease, background-color 130ms ease;
     }
 
+    /* Row 2 nodes: slightly smaller & tighter so 8 stages stay compact */
+    .px-route-node.compact {
+      gap: 4px;
+      opacity: 0.92;
+    }
+
     .px-route-node:hover {
       background: rgba(255, 255, 255, 0.06);
       transform: translateY(-2px);
+      opacity: 1;
     }
 
-    .px-route-track.light .px-route-node {
+    .px-snake.light .px-route-node {
       color: #334155;
     }
 
-    .px-route-track.light .px-route-node:hover,
-    .px-route-track.light .px-route-node.selected {
+    .px-snake.light .px-route-node:hover,
+    .px-snake.light .px-route-node.selected {
       background: #f1f5f9;
+      opacity: 1;
     }
 
     .px-route-node.locked-shake {
@@ -1737,16 +1792,24 @@
     }
 
     .px-node-top {
+      height: 16px;
+      line-height: 16px;
       font-size: 11px;
       font-weight: 800;
       color: #94a3b8;
       white-space: nowrap;
     }
 
+    .px-route-node.compact .px-node-top {
+      height: 14px;
+      line-height: 14px;
+      font-size: 10px;
+    }
+
     .px-route-node.unlocked .px-node-top { color: #86efac; }
-    .px-route-track.light .px-route-node.unlocked .px-node-top { color: #166534; }
+    .px-snake.light .px-route-node.unlocked .px-node-top { color: #166534; }
     .px-route-node.next .px-node-top { color: #fde047; }
-    .px-route-track.light .px-route-node.next .px-node-top { color: #b45309; }
+    .px-snake.light .px-route-node.next .px-node-top { color: #b45309; }
 
     .px-node-badge {
       display: inline-flex;
@@ -1760,7 +1823,13 @@
       box-shadow: 2px 2px 0 rgba(2, 6, 23, 0.7);
     }
 
-    .px-route-track.light .px-node-badge {
+    .px-route-node.compact .px-node-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+    }
+
+    .px-snake.light .px-node-badge {
       border-color: #94a3b8;
       background: #f8fafc;
       box-shadow: 2px 2px 0 #cbd5e1;
@@ -1784,6 +1853,11 @@
       shape-rendering: crispEdges;
     }
 
+    .px-route-node.compact .px-node-icon {
+      width: 13px;
+      height: 13px;
+    }
+
     .px-node-name {
       font-family: var(--font-sans);
       font-size: 11.5px;
@@ -1795,8 +1869,17 @@
       white-space: nowrap;
     }
 
-    .px-route-track.light .px-node-name {
+    .px-route-node.compact .px-node-name {
+      font-size: 10.5px;
+      color: #cbd5e1;
+    }
+
+    .px-snake.light .px-node-name {
       color: #0f172a;
+    }
+
+    .px-snake.light .px-route-node.compact .px-node-name {
+      color: #475569;
     }
 
     /* Big clear rounded-rectangle status box: 可领取(绿底蓝字) / 不可领取(红底白字) */
@@ -1812,6 +1895,12 @@
       line-height: 1.25;
       white-space: nowrap;
       box-shadow: 0 2px 0 rgba(15, 23, 42, 0.35);
+    }
+
+    .px-route-node.compact .px-status-box {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
     }
 
     .px-status-box.claimable {
@@ -1837,30 +1926,10 @@
       border-top: 1px dashed rgba(148, 163, 184, 0.3);
     }
 
-    .px-future-inline {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      color: #94a3b8;
-    }
-
-    .px-future-tag {
-      padding: 2px 7px;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      border-radius: 6px;
-      background: rgba(15, 23, 42, 0.45);
+    .px-banner-tip {
+      font-size: 12px;
+      font-weight: 600;
       color: #cbd5e1;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .px-future-inline.light .px-future-tag {
-      border-color: #cbd5e1;
-      background: #f8fafc;
-      color: #475569;
     }
 
     .px-open-map-btn {
@@ -2874,15 +2943,11 @@
           </div>
 
           <div class="px-route-scroll">
-            <div class="px-route-track" data-route-track="dark">
-              <div class="px-route-rail" aria-hidden="true">
-                <div class="px-route-fill" data-route-fill style="width: 24%;"></div>
-              </div>
-            </div>
+            <div class="px-snake" data-snake-route="dark"></div>
           </div>
 
           <div class="px-banner-foot">
-            <div class="px-future-inline" data-future-strip></div>
+            <span class="px-banner-tip">共 8 关丰厚求职资料，满星自动解锁 · 点击任意关卡查看</span>
             <button type="button" class="px-open-map-btn" data-open-gift-map>
               🗺️ 资料进度地图
             </button>
@@ -3133,14 +3198,8 @@
 
       <div class="gm-body" id="gm-body">
         <div class="px-route-scroll">
-          <div class="px-route-track light" data-route-track="light">
-            <div class="px-route-rail" aria-hidden="true">
-              <div class="px-route-fill" data-route-fill style="width: 24%;"></div>
-            </div>
-          </div>
+          <div class="px-snake light" data-snake-route="light"></div>
         </div>
-
-        <div class="px-future-inline light" data-future-strip style="margin-top:6px;"></div>
 
         <div id="gm-burst-slot" style="display:none;margin-top:12px;"></div>
         <div id="gm-detail-slot"></div>
@@ -3726,8 +3785,7 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
 
       function renderDetailPanel(stageNum) {
         if (!detailSlot) return;
-        const active = getActiveMilestones();
-        const m = active.find((x) => x.stage === stageNum) || active[0];
+        const m = MILESTONES.find((x) => x.stage === stageNum) || MILESTONES[0];
         if (!m) return;
         selectedStage = m.stage;
         const isPdf = m.fileType === "pdf";
@@ -3822,14 +3880,13 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
       }
 
       function openGiftModal(stageNum, celebrate) {
-        const active = getActiveMilestones();
-        if (typeof stageNum === "number" && active.some((m) => m.stage === stageNum)) {
+        if (typeof stageNum === "number" && MILESTONES.some((m) => m.stage === stageNum)) {
           selectedStage = stageNum;
         } else {
-          const firstOpen = currentStars === null ? null : active.find((m) => currentStars >= m.target);
-          selectedStage = firstOpen ? firstOpen.stage : active[0].stage;
+          const firstOpen = currentStars === null ? null : MILESTONES.find((m) => currentStars >= m.target);
+          selectedStage = firstOpen ? firstOpen.stage : MILESTONES[0].stage;
         }
-        const m = active.find((x) => x.stage === selectedStage) || active[0];
+        const m = MILESTONES.find((x) => x.stage === selectedStage) || MILESTONES[0];
         clearTimeout(burstTimer);
         if (burstSlot) burstSlot.style.display = "none";
         if (detailSlot) detailSlot.style.display = "";
@@ -3853,66 +3910,102 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         }
       }
 
+      function getRowProgressPct(rowItems, prevEnd, stars) {
+        if (stars === null || stars === undefined || stars <= prevEnd) return 0;
+        const lastTarget = rowItems[rowItems.length - 1].target;
+        if (stars >= lastTarget) return 100;
+        const n = rowItems.length;
+        for (let i = 0; i < n; i++) {
+          if (stars <= rowItems[i].target) {
+            const p = i === 0 ? prevEnd : rowItems[i - 1].target;
+            const seg = 100 / n;
+            return Math.round(i * seg + ((stars - p) / (rowItems[i].target - p)) * seg);
+          }
+        }
+        return 100;
+      }
+
       function renderRoutes(stars) {
-        const active = getActiveMilestones();
-        const future = getFutureMilestones();
-        const nextMs = stars === null ? active[0] : (active.find((m) => stars < m.target) || active[active.length - 1]);
-        const pct = Math.max(stars === null ? 16 : 6, Math.min(100, getProgressPct(stars)));
+        const row1 = MILESTONES.slice(0, 4);
+        const row2Asc = MILESTONES.slice(4, 8);
+        // S-curve: Row 2 runs Right -> Left (LV.5 on right under LV.4, snaking left to LV.8!)
+        const row2Visual = row2Asc.slice().reverse();
+        const nextMs = stars === null ? MILESTONES[0] : (MILESTONES.find((m) => stars < m.target) || MILESTONES[MILESTONES.length - 1]);
+
+        const row1Pct = Math.max(stars === null ? 16 : 4, Math.min(100, getRowProgressPct(row1, 0, stars)));
+        const row1Max = row1[row1.length - 1]?.target || 120;
+        const row2Pct = row2Asc.length ? Math.max(0, Math.min(100, getRowProgressPct(row2Asc, row1Max, stars))) : 0;
 
         document.querySelectorAll("[data-route-fill]").forEach((el) => {
-          el.style.width = `${pct}%`;
+          el.style.width = `${row1Pct}%`;
         });
 
-        // Update slim dots in opening modal
         const slimDots = document.getElementById("modal-slim-dots");
         if (slimDots) {
-          slimDots.innerHTML = active.map((m, idx) => {
+          slimDots.innerHTML = row1.map((m, idx) => {
             const done = stars !== null && stars >= m.target;
-            const left = Math.round(((idx + 0.5) / active.length) * 100);
+            const left = Math.round(((idx + 0.5) / row1.length) * 100);
             return `<span class="modal-slim-dot ${done ? "done" : ""}" style="left:${left}%;"></span>`;
           }).join("");
         }
 
-        document.querySelectorAll("[data-route-track]").forEach((track) => {
-          const isLight = track.dataset.routeTrack === "light";
-          track.querySelectorAll(".px-route-node").forEach((n) => n.remove());
-          active.forEach((m) => {
-            const unlocked = stars !== null && stars >= m.target;
-            const isNext = !unlocked && m.target === nextMs.target;
-            const remain = stars !== null ? Math.max(0, m.target - stars) : m.target;
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = `px-route-node ${unlocked ? "unlocked" : isNext ? "next" : ""} ${m.stage === selectedStage ? "selected" : ""}`;
-            const icon = unlocked
-              ? pixelChestOpenSvg()
-              : pixelLockSvg(isNext ? "#0f172a" : (isLight ? "#64748b" : "#94a3b8"), isNext ? "#fde047" : (isLight ? "#f8fafc" : "#0f172a"));
-            const box = unlocked
-              ? `<span class="px-status-box claimable">可领取</span>`
-              : `<span class="px-status-box locked">差 ${remain}★</span>`;
-            btn.innerHTML = `
-              <span class="px-node-top">${m.code} · ${m.target}★</span>
-              <span class="px-node-badge">${icon}</span>
-              <span class="px-node-name">${m.short}</span>
-              ${box}
-            `;
-            btn.addEventListener("click", () => {
-              if (!unlocked) {
-                btn.classList.remove("locked-shake");
-                void btn.offsetWidth;
-                btn.classList.add("locked-shake");
-              }
-              if (modal && modal.classList.contains("open")) closeModal();
-              openGiftModal(m.stage, unlocked);
-            });
-            track.appendChild(btn);
+        function buildNode(m, isLight, isCompact) {
+          const unlocked = stars !== null && stars >= m.target;
+          const isNext = !unlocked && m.target === nextMs.target;
+          const remain = stars !== null ? Math.max(0, m.target - stars) : m.target;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `px-route-node ${isCompact ? "compact" : ""} ${unlocked ? "unlocked" : isNext ? "next" : ""} ${m.stage === selectedStage ? "selected" : ""}`;
+          const icon = unlocked
+            ? pixelChestOpenSvg()
+            : pixelLockSvg(isNext ? "#0f172a" : (isLight ? "#64748b" : "#94a3b8"), isNext ? "#fde047" : (isLight ? "#f8fafc" : "#0f172a"));
+          const box = unlocked
+            ? `<span class="px-status-box claimable">可领取</span>`
+            : `<span class="px-status-box locked">${isCompact ? `${m.target}★` : `差 ${remain}★`}</span>`;
+          btn.innerHTML = `
+            <span class="px-node-top">${m.code} · ${m.target}★</span>
+            <span class="px-node-badge">${icon}</span>
+            <span class="px-node-name">${m.short}</span>
+            ${box}
+          `;
+          btn.addEventListener("click", () => {
+            if (!unlocked) {
+              btn.classList.remove("locked-shake");
+              void btn.offsetWidth;
+              btn.classList.add("locked-shake");
+            }
+            if (modal && modal.classList.contains("open")) closeModal();
+            openGiftModal(m.stage, unlocked);
           });
-        });
+          return btn;
+        }
 
-        document.querySelectorAll("[data-future-strip]").forEach((strip) => {
-          if (!future.length) { strip.style.display = "none"; return; }
-          strip.style.display = "";
-          strip.innerHTML = `<span>后续档位：</span>` +
-            future.map((m) => `<span class="px-future-tag">${m.code} ${m.target}★</span>`).join("");
+        document.querySelectorAll("[data-snake-route]").forEach((snake) => {
+          const isLight = snake.dataset.snakeRoute === "light";
+          snake.innerHTML = "";
+
+          const topRow = document.createElement("div");
+          topRow.className = "px-snake-row row-top";
+          topRow.innerHTML = `
+            <div class="px-route-rail" aria-hidden="true">
+              <div class="px-route-fill" style="width:${row1Pct}%;"></div>
+            </div>
+            ${row2Visual.length ? `<div class="px-s-uturn ${stars !== null && stars >= row1Max ? "active" : ""}" aria-hidden="true"></div>` : ""}
+          `;
+          row1.forEach((m) => topRow.appendChild(buildNode(m, isLight, false)));
+          snake.appendChild(topRow);
+
+          if (row2Visual.length) {
+            const bottomRow = document.createElement("div");
+            bottomRow.className = "px-snake-row row-bottom";
+            bottomRow.innerHTML = `
+              <div class="px-route-rail" aria-hidden="true">
+                <div class="px-route-fill rtl" style="width:${row2Pct}%;"></div>
+              </div>
+            `;
+            row2Visual.forEach((m) => bottomRow.appendChild(buildNode(m, isLight, true)));
+            snake.appendChild(bottomRow);
+          }
         });
       }
 
@@ -3958,7 +4051,7 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         }
 
         if (giftModal && giftModal.classList.contains("open")) {
-          const targetM = active.find((x) => x.stage === selectedStage) || active[0];
+          const targetM = MILESTONES.find((x) => x.stage === selectedStage) || MILESTONES[0];
           if (pendingCelebrate && targetM && stars >= targetM.target && targetM.ready) {
             pendingCelebrate = false;
             playClaimBurst(targetM, () => renderDetailPanel(targetM.stage));

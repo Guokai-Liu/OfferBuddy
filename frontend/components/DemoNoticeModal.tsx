@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { DEMO_MODE, withBase } from "@/lib/demo";
 import s from "./DemoNoticeModal.module.css";
 
-const SESSION_KEY = "offerbuddy_demo_notice_seen_v1";
+const SESSION_KEY = "offerbuddy_demo_notice_seen_v2";
 const STAR_CACHE_KEY = "offerbuddy_star_count_cache_v1";
 const GITHUB_URL = "https://github.com/nickhuuu/OfferBuddy";
 
@@ -215,8 +215,11 @@ export default function DemoNoticeModal({
               <span className={s.starStripMeta}>
                 {remain !== null && nextMs
                   ? `下一关 ${nextMs.short} 还差 ${remain}★`
-                  : "查看全部资料与写简历指南 →"}
+                  : "进入礼品地图查看全部资料 →"}
               </span>
+            </div>
+            <div className={s.starStripSub}>
+              点击进入礼品地图：免费领取已解锁资料，也可转发分享加速解锁后续关卡 →
             </div>
           </a>
 
@@ -230,12 +233,12 @@ export default function DemoNoticeModal({
               ⭐ 点亮 Star
             </a>
             <a
-              href={withBase("/guide/")}
+              href={withBase("/guide/#gift-map")}
               target="_blank"
               rel="noreferrer"
               className={s.btnGuide}
             >
-              如何写到简历 →
+              🎁 领资料 &amp; 写简历 →
             </a>
             <button type="button" onClick={close} className={s.btnClose}>
               我知道了，先体验

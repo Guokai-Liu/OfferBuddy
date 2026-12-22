@@ -137,6 +137,15 @@ function DemoBanner({ onOpenNotice }: { onOpenNotice: () => void }) {
             );
           })}
           <a
+            href={withBase("/guide/#gift-map")}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 rounded-md border border-green-400 bg-green-200 px-2.5 py-1 text-[11.5px] font-bold text-blue-700 shadow-xs transition hover:bg-green-300"
+          >
+            <span aria-hidden="true">🎁</span>
+            领求职资料
+          </a>
+          <a
             href={withBase("/guide/")}
             target="_blank"
             rel="noreferrer"
