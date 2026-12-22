@@ -3022,7 +3022,7 @@
       <div class="share-card-head">
         <div>
           <h2 class="share-card-title">分享给求职同学，一起加速解锁资料</h2>
-          <p class="share-card-sub" id="share-card-sub">转发到小红书、抖音评论区或技术交流群，让更多人看到并点 Star，加快后续资料解锁</p>
+          <p class="share-card-sub" id="share-card-sub">小红书/抖音版已去掉外链防限流吞评，复制后可按自己习惯微调</p>
         </div>
         <div class="share-tabs" role="tablist" aria-label="分享平台">
           <button type="button" class="share-tab active" data-share-ch="xhs">小红书</button>
@@ -3651,12 +3651,18 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         const nextMs = active.find((m) => cur < m.target) || active[active.length - 1];
         const remain = Math.max(0, nextMs.target - cur);
         if (channel === "dy") {
-          return `开源 AI 面试练手项目 OfferBuddy：点亮 Star 免费领更多实用就业资料！当前 ${cur}★ 已开放 LV.1 八股手册，再差 ${remain}★ 解锁「${nextMs.short}」，有需要的同学一起点个 Star 加速解锁 👉 ${REPO_URL}`;
+          return remain > 0
+            ? `最近翻到一个叫 OfferBuddy 的开源 AI 面试项目，能拿自己简历练追问，还附了八股文档，GitHub 搜 nickhuuu/OfferBuddy 就能找到。看差 ${remain} 个 star 开下一份「${nextMs.short}」，路过有需要的可以顺手点个`
+            : `最近在用一个叫 OfferBuddy 的开源 AI 面试项目，能拿自己简历练项目追问，主页里也整理了八股和面试复盘资料，GitHub 搜 nickhuuu/OfferBuddy 就能看到`;
         }
         if (channel === "group") {
-          return `分享一个开源 AI 面试项目 OfferBuddy：目前 ${cur}★ 已开放 LV.1 高频八股速查手册，再差 ${remain}★ 解锁「${nextMs.short}」（后面还有 160 题真题包与 AI 复盘 Prompt 宝典）。有空顺手点颗 Star，帮更多同学免费领资料：${REPO_URL}`;
+          return remain > 0
+            ? `分享个最近在看的开源 AI 面试项目 OfferBuddy，能传简历练项目深挖，主页里已经能下第一份八股速查了。\n现在 ${cur} 个 star，差 ${remain} 个解锁下一份「${nextMs.short}」，觉得有帮助的话可以顺手点个 star：${REPO_URL}`
+            : `分享个开源 AI 面试项目 OfferBuddy，能传简历练项目深挖，主页里几份面试和八股资料都已经开放下载了：${REPO_URL}`;
         }
-        return `整理了一个很实用的开源 AI 面试项目 OfferBuddy！\n当前 ${cur}★ 已开放 LV.1 高频八股手册，再差 ${remain}★ 解锁「${nextMs.short}」\n转发给正在找工作的同学一起点亮 Star，加快解锁更多实用就业资料：\n${GUIDE_URL}`;
+        return remain > 0
+          ? `最近准备面试在 GitHub 翻到一个开源的 AI 模拟面试项目，叫 OfferBuddy，可以传自己简历练项目追问。\n顺手在项目主页下了第一份八股速查，内容挺实在的。看作者放了个 star 进度，现在 ${cur} 个 star，再凑 ${remain} 个就能看下一份「${nextMs.short}」了，有需要的去 GitHub 搜 nickhuuu/OfferBuddy 看看，顺手点个 star 就能早点看到。`
+          : `最近准备面试在 GitHub 翻到一个开源的 AI 模拟面试项目，叫 OfferBuddy，可以传自己简历练项目追问。\n项目主页里还整理了八股速查、深挖话术和复盘资料，有需要的直接去 GitHub 搜 nickhuuu/OfferBuddy 就能找到。`;
       }
 
       function renderShareCard() {
@@ -3943,7 +3949,7 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
 
         const shareSub = document.getElementById("share-card-sub");
         if (shareSub && remain > 0) {
-          shareSub.textContent = `当前 ${stars}★ · 转发到小红书、抖音或技术群，再攒 ${remain}★ 就能解锁「${ms.short}」`;
+          shareSub.textContent = `当前 ${stars}★，再差 ${remain}★ 解锁「${ms.short}」· 小红书/抖音版已去外链防吞评`;
         }
 
         const nudgeDesc = document.getElementById("copy-nudge-desc");
