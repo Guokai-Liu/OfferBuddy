@@ -14,15 +14,14 @@ type Milestone = {
   code: string;
   target: number;
   short: string;
-  ready?: boolean;
   active?: boolean;
 };
 
 const FALLBACK_MILESTONES: Milestone[] = [
-  { stage: 1, code: "LV.1", target: 25, short: "八股手册", ready: true, active: true },
-  { stage: 2, code: "LV.2", target: 50, short: "81页拆解", ready: true, active: true },
-  { stage: 3, code: "LV.3", target: 90, short: "真题精选", ready: true, active: true },
-  { stage: 4, code: "LV.4", target: 120, short: "Prompt宝典", ready: true, active: true },
+  { stage: 1, code: "LV.1", target: 25, short: "八股速查手册", active: true },
+  { stage: 2, code: "LV.2", target: 50, short: "81页深挖拆解卡", active: true },
+  { stage: 3, code: "LV.3", target: 90, short: "真题分类精选包", active: true },
+  { stage: 4, code: "LV.4", target: 120, short: "AI复盘Prompt宝典", active: true },
 ];
 
 export default function DemoNoticeModal({
@@ -35,7 +34,6 @@ export default function DemoNoticeModal({
   const [open, setOpen] = useState(false);
   const [milestones, setMilestones] = useState<Milestone[]>(FALLBACK_MILESTONES);
   const [stars, setStars] = useState<number | null>(null);
-  const [tip, setTip] = useState("");
 
   useEffect(() => {
     if (!DEMO_MODE) return;
@@ -129,29 +127,12 @@ export default function DemoNoticeModal({
   const activeList = milestones.filter((m) => m.active !== false);
   const displayList = activeList.length ? activeList : milestones.slice(0, 4);
   const unlockedList = stars === null ? [] : displayList.filter((m) => stars >= m.target);
-  const unlockedCount = unlockedList.length;
-  const firstClaimable = unlockedList[0] ?? displayList[0];
   const nextMs = stars === null ? displayList[0] : displayList.find((m) => stars < m.target);
-
-  let railPct = 10;
-  if (stars !== null && displayList.length > 1) {
-    if (stars >= displayList[displayList.length - 1].target) {
-      railPct = 100;
-    } else {
-      for (let i = 0; i < displayList.length; i++) {
-        if (stars <= displayList[i].target) {
-          if (i === 0) {
-            railPct = Math.round((stars / displayList[0].target) * 18);
-          } else {
-            const prev = displayList[i - 1].target;
-            const seg = 100 / (displayList.length - 1);
-            railPct = Math.round((i - 1) * seg + ((stars - prev) / (displayList[i].target - prev)) * seg);
-          }
-          break;
-        }
-      }
-    }
-  }
+  const remain = stars !== null && nextMs ? Math.max(0, nextMs.target - stars) : null;
+  const maxTarget = displayList[displayList.length - 1]?.target ?? 120;
+  const fillPct =
+    stars === null ? 22 : Math.max(6, Math.min(100, Math.round((stars / maxTarget) * 100)));
+  const firstClaimStage = unlockedList[0]?.stage;
 
   return (
     <div
@@ -162,93 +143,107 @@ export default function DemoNoticeModal({
       onClick={close}
     >
       <div className={`animate-fade-up ${s.modal}`} onClick={(e) => e.stopPropagation()}>
-        <div className={s.topAccent} aria-hidden="true" />
+        <div className={s.hazardStripe} aria-hidden="true" />
 
         <div className={s.header}>
-          <div className={s.headerText}>
-            <h2 id="demo-notice-title" className={s.title}>
-              点亮 Star，领取更多实用就业资料
-            </h2>
-            <p className={s.sub}>
-              转发到小红书、抖音或技术群，让更多人看到并加快解锁
-            </p>
+          <div className={s.rivetRow} aria-hidden="true">
+            <span className={s.rivet} />
+            <span className={s.wipTag}>
+              <span className={s.wipDot} />
+              UNDER CONSTRUCTION · PREVIEW
+            </span>
+            <span className={s.rivet} />
           </div>
-          <button type="button" onClick={close} className={s.closeIcon} aria-label="关闭弹窗">
-            ×
-          </button>
+
+          <div className={s.ledBoard}>
+            <span className={s.warnBadge} aria-hidden="true">
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.4">
+                <path d="M12 3.2 21.5 19.5a1 1 0 0 1-.86 1.5H3.36a1 1 0 0 1-.86-1.5L12 3.2Z" strokeLinejoin="round" />
+                <path d="M12 9.5v4.8" strokeLinecap="round" />
+                <circle cx="12" cy="17.2" r="1.15" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <div className={s.ledTitleWrap}>
+              <h2 id="demo-notice-title" className={s.ledTitle}>
+                功能预览模式
+              </h2>
+              <div className={s.ledSub}>CAUTION // FRONTEND INTERACTION ONLY</div>
+            </div>
+          </div>
         </div>
 
         <div className={s.body}>
-          <div className={s.statsRow}>
-            <span className={s.statBlue}>{stars === null ? "★ --" : `★ ${stars}`}</span>
-            <span className={s.statGreen}>{unlockedCount} / {displayList.length} 可领</span>
-          </div>
+          <p className={s.message}>
+            当前仅展示前端交互，后端算力服务尚未开启，部分功能可能不可用。完整版部署请见 GitHub。
+          </p>
+          <p className={s.messageWarn}>预览效果不代表最终品质！</p>
 
-          <div className={s.trackScroll}>
-            <div className={s.track}>
-              <div className={s.rail} aria-hidden="true">
-                <div className={s.railFill} style={{ width: `${Math.max(4, Math.min(100, railPct))}%` }} />
-              </div>
+          <a
+            href={withBase(firstClaimStage ? `/guide/#gift-${firstClaimStage}` : "/guide/#gift-map")}
+            target="_blank"
+            rel="noreferrer"
+            className={s.starStrip}
+          >
+            <div className={s.starStripTop}>
+              <span className={s.starStripTitle}>⭐ 点亮 Star，领取更多实用就业资料</span>
+              <span className={s.starStripCount}>{stars === null ? "★ --" : `★ ${stars}`}</span>
+            </div>
 
-              {displayList.map((m) => {
+            <div className={s.starMiniTrack} aria-hidden="true">
+              <div className={s.starMiniFill} style={{ width: `${fillPct}%` }} />
+              {displayList.map((m, idx) => {
                 const unlocked = stars !== null && stars >= m.target;
-                const isNext = !unlocked && nextMs?.stage === m.stage;
-                const rem = stars === null ? m.target : Math.max(0, m.target - stars);
-
-                if (unlocked) {
-                  return (
-                    <a
-                      key={m.stage}
-                      href={withBase(`/guide/#gift-${m.stage}`)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`${s.node} ${s.nodeUnlocked}`}
-                      title={`直接领取 ${m.code}`}
-                    >
-                      <span className={s.nodeTop}>{m.code} · {m.target}★</span>
-                      <span className={s.dot}>✓</span>
-                      <span className={s.nodeName}>{m.short}</span>
-                      <span className={s.pillClaim}>可领取</span>
-                    </a>
-                  );
-                }
-
+                const left = Math.round(((idx + 0.5) / displayList.length) * 100);
                 return (
-                  <button
+                  <span
                     key={m.stage}
-                    type="button"
-                    className={`${s.node} ${isNext ? s.nodeNext : ""}`}
-                    onClick={() => setTip(`${m.code} 还差 ${rem}★，点 Star 或分享到小红书/技术群可加快解锁`)}
-                  >
-                    <span className={s.nodeTop}>{m.code} · {m.target}★</span>
-                    <span className={s.dot}>{isNext ? "★" : "·"}</span>
-                    <span className={s.nodeName}>{m.short}</span>
-                    <span className={s.pillLock}>差 {rem}★</span>
-                  </button>
+                    className={`${s.starMiniDot} ${unlocked ? s.starMiniDotDone : ""}`}
+                    style={{ left: `${left}%` }}
+                  />
                 );
               })}
             </div>
-          </div>
 
-          {tip ? <p className={s.tipText}>{tip}</p> : null}
+            <div className={s.starStripFoot}>
+              {unlockedList.length > 0 ? (
+                <span className={s.badgeOpen}>
+                  {unlockedList[0].code} 可领取 →
+                </span>
+              ) : (
+                <span className={s.starStripMeta}>前 4 关实用求职资料已就绪</span>
+              )}
+              <span className={s.starStripMeta}>
+                {remain !== null && nextMs
+                  ? `下一关 ${nextMs.short} 还差 ${remain}★`
+                  : "查看全部资料与写简历指南 →"}
+              </span>
+            </div>
+          </a>
 
           <div className={s.actions}>
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={s.btnStar}>
-              ⭐ 去 GitHub 点 Star
-            </a>
             <a
-              href={withBase(`/guide/#gift-${firstClaimable.stage}`)}
+              href={GITHUB_URL}
               target="_blank"
               rel="noreferrer"
-              className={s.btnClaim}
+              className={s.btnPrimary}
             >
-              直接领取 {firstClaimable.code}
+              ⭐ 点亮 Star
             </a>
-            <button type="button" onClick={close} className={s.btnEnter}>
-              先体验 Demo（仅前端交互预览）
+            <a
+              href={withBase("/guide/")}
+              target="_blank"
+              rel="noreferrer"
+              className={s.btnGuide}
+            >
+              如何写到简历 →
+            </a>
+            <button type="button" onClick={close} className={s.btnClose}>
+              我知道了，先体验
             </button>
           </div>
         </div>
+
+        <div className={s.hazardStripe} aria-hidden="true" />
       </div>
     </div>
   );
