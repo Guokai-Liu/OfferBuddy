@@ -3705,23 +3705,13 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
       }
 
       function getShareText(channel) {
-        const active = getActiveMilestones();
-        const cur = currentStars === null ? 26 : currentStars;
-        const nextMs = active.find((m) => cur < m.target) || active[active.length - 1];
-        const remain = Math.max(0, nextMs.target - cur);
         if (channel === "dy") {
-          return remain > 0
-            ? `最近翻到一个叫 OfferBuddy 的开源 AI 面试项目，能拿自己简历练追问，还附了八股文档，GitHub 搜 nickhuuu/OfferBuddy 就能找到。看差 ${remain} 个 star 开下一份「${nextMs.short}」，路过有需要的可以顺手点个`
-            : `最近在用一个叫 OfferBuddy 的开源 AI 面试项目，能拿自己简历练项目追问，主页里也整理了八股和面试复盘资料，GitHub 搜 nickhuuu/OfferBuddy 就能看到`;
+          return "GitHub 搜 OfferBuddy，开源 AI 面试项目比很多付费的都强，点够 star 作者送求职资料";
         }
         if (channel === "group") {
-          return remain > 0
-            ? `分享个最近在看的开源 AI 面试项目 OfferBuddy，能传简历练项目深挖，主页里已经能下第一份八股速查了。\n现在 ${cur} 个 star，差 ${remain} 个解锁下一份「${nextMs.short}」，觉得有帮助的话可以顺手点个 star：${REPO_URL}`
-            : `分享个开源 AI 面试项目 OfferBuddy，能传简历练项目深挖，主页里几份面试和八股资料都已经开放下载了：${REPO_URL}`;
+          return `推荐个开源 AI 模拟面试项目 OfferBuddy，比很多付费的质量都高，点够 star 作者分享更多求职资料 ${REPO_URL}`;
         }
-        return remain > 0
-          ? `最近准备面试在 GitHub 翻到一个开源的 AI 模拟面试项目，叫 OfferBuddy，可以传自己简历练项目追问。\n顺手在项目主页下了第一份八股速查，内容挺实在的。看作者放了个 star 进度，现在 ${cur} 个 star，再凑 ${remain} 个就能看下一份「${nextMs.short}」了，有需要的去 GitHub 搜 nickhuuu/OfferBuddy 看看，顺手点个 star 就能早点看到。`
-          : `最近准备面试在 GitHub 翻到一个开源的 AI 模拟面试项目，叫 OfferBuddy，可以传自己简历练项目追问。\n项目主页里还整理了八股速查、深挖话术和复盘资料，有需要的直接去 GitHub 搜 nickhuuu/OfferBuddy 就能找到。`;
+        return "GitHub 有一个开源的 AI 模拟面试项目 OfferBuddy，比很多付费购买的项目质量都高，点够 star 数作者会分享更多求职资料";
       }
 
       function renderShareCard() {
