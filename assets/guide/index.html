@@ -1002,19 +1002,36 @@
     }
 
     .modal-body {
-      padding: 22px 24px 18px;
+      padding: 18px 24px 14px;
       overflow-y: auto;
     }
 
+    .modal-greeting {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #0f172a;
+    }
+
+    .modal-greeting strong {
+      color: #1e3a8a;
+    }
+
+    .modal-body .star-milestone-card {
+      margin-top: 0;
+    }
+
     .heart-letter-box {
-      padding: 18px 20px;
-      border-radius: 16px;
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
       border: 1.5px solid #dbe7fb;
       background: linear-gradient(180deg, #f8fbff 0%, #f3f7ff 100%);
       display: grid;
-      gap: 12px;
-      font-size: 14.5px;
-      line-height: 1.85;
+      gap: 9px;
+      font-size: 13.5px;
+      line-height: 1.65;
       color: #1e293b;
     }
 
@@ -1027,22 +1044,22 @@
     }
 
     .star-plea-highlight {
-      padding: 13px 16px;
-      border-radius: 13px;
+      padding: 10px 13px;
+      border-radius: 11px;
       border: 1.5px solid #fcd34d;
       background: linear-gradient(135deg, #fffdf4 0%, #fef9c3 100%);
       color: #78350f;
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 700;
-      line-height: 1.75;
+      line-height: 1.6;
     }
 
     .wish-line {
-      margin: 14px 0 0;
+      margin: 10px 0 0;
       text-align: center;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 650;
-      line-height: 1.85;
+      line-height: 1.6;
       color: #2563eb;
     }
 
@@ -1595,18 +1612,38 @@
       .window-footer,
       .window-subbar { padding-inline: 15px; }
       .copy-surface { padding: 15px; }
-      .modal-backdrop { padding: 12px; }
-      .modal-shell { max-height: calc(100dvh - 24px); border-radius: 20px; }
-      .modal-dialog { max-height: calc(100dvh - 30px); border-radius: 17px; }
-      .modal-neon-header { padding: 15px 15px 13px; }
-      .modal-title { font-size: 18px; }
-      .modal-star-icon { width: 40px; height: 40px; font-size: 20px; }
-      .modal-body { padding: 14px 15px 12px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-      .heart-letter-box { padding: 12px 13px; font-size: 13px; line-height: 1.6; }
-      .wish-line { margin-top: 10px; font-size: 12.5px; line-height: 1.6; }
-      .modal-footer { padding: 12px 15px 14px; gap: 8px; }
-      .modal-btn-star { width: 100%; min-width: 0; padding: 11px 16px; font-size: 14.5px; }
-      .modal-btn-copy-link { width: 100%; }
+      .modal-backdrop { padding: 10px; }
+      .modal-shell { max-height: calc(100dvh - 20px); border-radius: 20px; }
+      .modal-dialog { max-height: calc(100dvh - 26px); border-radius: 17px; }
+      .modal-neon-header { padding: 12px 14px 10px; }
+      .modal-head-top { margin-bottom: 8px; }
+      .modal-led-pill { font-size: 10px; padding: 3px 9px; letter-spacing: 0.08em; }
+      .modal-close { width: 30px; height: 30px; font-size: 18px; }
+      .modal-title { font-size: 17px; }
+      .modal-subtitle { font-size: 12px; margin-top: 2px; }
+      .modal-star-icon { width: 38px; height: 38px; font-size: 19px; border-radius: 12px; }
+      .modal-body { padding: 12px 14px 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .modal-greeting { margin-bottom: 8px; font-size: 14.5px; }
+      .modal-body .star-milestone-card { padding: 11px 11px 10px; border-radius: 13px; }
+      .modal-body .star-milestone-top { gap: 5px 8px; }
+      .modal-body .star-count-pill { font-size: 12px; padding: 3px 10px; }
+      .modal-body .star-milestone-goal { font-size: 12px; }
+      .modal-body .star-track-wrap { margin: 16px 8px 12px; padding: 0; }
+      .modal-body .star-progress-track { height: 11px; }
+      .modal-body .star-track-node { min-width: 30px; height: 22px; font-size: 10px; }
+      .modal-body .star-reward-grid { gap: 6px; margin-top: 6px; }
+      .modal-body .star-reward-item { padding: 7px 8px 8px; gap: 2px; border-radius: 10px; }
+      .modal-body .star-reward-badge { font-size: 10px; padding: 1px 6px; }
+      .modal-body .star-reward-target { font-size: 13.5px; }
+      .modal-body .star-reward-title { font-size: 11.5px; line-height: 1.3; }
+      .modal-body .star-milestone-note { margin-top: 7px; font-size: 11.5px; line-height: 1.4; }
+      .heart-letter-box { margin-top: 10px; padding: 10px 12px; gap: 7px; font-size: 12.5px; line-height: 1.55; }
+      .star-plea-highlight { padding: 8px 10px; font-size: 12.5px; line-height: 1.5; }
+      .wish-line { margin-top: 8px; font-size: 12px; line-height: 1.45; }
+      .modal-footer { padding: 10px 14px 12px; gap: 7px; }
+      .modal-mobile-tip { padding: 5px 9px; font-size: 11px; line-height: 1.35; }
+      .modal-btn-star { width: 100%; min-width: 0; padding: 10px 16px; font-size: 14px; }
+      .modal-btn-copy-link { width: 100%; padding: 6px 12px; font-size: 12px; }
       .copy-nudge { bottom: max(12px, env(safe-area-inset-bottom)); padding: 13px 14px; }
       .copy-nudge-star, .copy-nudge-copy { flex: 1 1 auto; }
     }
@@ -2172,21 +2209,21 @@
         <div class="star-milestone-card dark" data-star-milestone>
           <div class="star-milestone-top">
             <span class="star-count-pill" data-star-count>⭐ 正在同步 Star 数…</span>
-            <span class="star-milestone-goal" data-star-goal>下一关：30 Stars 解锁「高频面试追问清单」</span>
+            <span class="star-milestone-goal" data-star-goal>下一关：25 Stars 立即解锁「高频八股精选速查手册」</span>
           </div>
           <div class="star-track-wrap">
             <div class="star-progress-track" aria-hidden="true">
-              <div class="star-progress-fill" data-star-bar style="width: 14%;"></div>
+              <div class="star-progress-fill" data-star-bar style="width: 20%;"></div>
             </div>
             <div class="star-track-nodes" data-star-nodes aria-hidden="true">
-              <span class="star-track-node next" style="left: 25%;">30</span>
-              <span class="star-track-node" style="left: 50%;">50</span>
-              <span class="star-track-node" style="left: 75%;">100</span>
-              <span class="star-track-node" style="left: 97%;">200</span>
+              <span class="star-track-node next" style="left: 26%;">25</span>
+              <span class="star-track-node" style="left: 52%;">60</span>
+              <span class="star-track-node" style="left: 74%;">80</span>
+              <span class="star-track-node" style="left: 96%;">150</span>
             </div>
           </div>
           <div class="star-reward-grid" data-star-rewards></div>
-          <p class="star-milestone-note" data-star-note>🎮 像打通关一样：每达成一档 Star，立即免费解锁对应求职干货！</p>
+          <p class="star-milestone-note" data-star-note>🎮 达成即发<strong>现成文档</strong>，开箱即用！快/难交替解锁，顺手点颗 Star 马上领第一本 ↓</p>
         </div>
       </div>
     </section>
@@ -2346,48 +2383,41 @@
         </div>
 
         <div class="modal-body">
-          <div class="heart-letter-box">
-            <p>
-              你好呀，欢迎来到 <strong>OfferBuddy</strong> 👋
-            </p>
-            <p>
-              这个项目前前后后倾注了我们<strong>数月的心血</strong>与<strong>无数深夜的反复打磨</strong>。<br>
-              整个系统的工程体量与实现难度都非常高。
-
-            </p>
-            <p>
-              如今我们选择把这份完整成果<strong>免费开源</strong>，并专门整理了 <strong>二开提示词</strong> 与 <strong>简历参考文案</strong>，只希望能在你备战校招、社招的路上真正帮上忙 🚀
-            </p>
-
-            <div class="star-plea-highlight">
-              ⭐如果 OfferBuddy 对你的学习、项目改造或求职面试有一点点启发和帮助<br>
-              <strong>恳请你花 2 秒钟点进 GitHub 仓库为我们点亮一颗 ⭐Star⭐！</strong><br>这颗小小的星星对开源作者来说意义非凡，是我们继续更新和维护下去的最大鼓励 ❤️
-            </div>
-          </div>
+          <p class="modal-greeting">
+            你好呀，欢迎来到 <strong>OfferBuddy</strong> 👋
+          </p>
 
           <div class="star-milestone-card" data-star-milestone>
             <div class="star-milestone-top">
               <span class="star-count-pill" data-star-count>⭐ 正在同步 Star 数…</span>
-              <span class="star-milestone-goal" data-star-goal>下一关：30 Stars 解锁「高频面试追问清单」</span>
+              <span class="star-milestone-goal" data-star-goal>下一关：25 Stars 立即解锁「高频八股精选速查手册」</span>
             </div>
             <div class="star-track-wrap">
               <div class="star-progress-track" aria-hidden="true">
-                <div class="star-progress-fill" data-star-bar style="width: 14%;"></div>
+                <div class="star-progress-fill" data-star-bar style="width: 20%;"></div>
               </div>
               <div class="star-track-nodes" data-star-nodes aria-hidden="true">
-                <span class="star-track-node next" style="left: 25%;">30</span>
-                <span class="star-track-node" style="left: 50%;">50</span>
-                <span class="star-track-node" style="left: 75%;">100</span>
-                <span class="star-track-node" style="left: 97%;">200</span>
+                <span class="star-track-node next" style="left: 26%;">25</span>
+                <span class="star-track-node" style="left: 52%;">60</span>
+                <span class="star-track-node" style="left: 74%;">80</span>
+                <span class="star-track-node" style="left: 96%;">150</span>
               </div>
             </div>
             <div class="star-reward-grid" data-star-rewards></div>
-            <p class="star-milestone-note" data-star-note>每达成一档 Star，立即免费解锁对应奖励，点星不迷路 🚀</p>
+            <p class="star-milestone-note" data-star-note>🎮 达成即发<strong>现成文档</strong>，开箱即用，顺手点颗 Star 马上领第一本 🚀</p>
+          </div>
+
+          <div class="heart-letter-box">
+            <p>
+              倾注<strong>数月心血</strong>打磨的开源成果，已附赠<strong>二开提示词</strong>与<strong>简历参考文案</strong>，希望能帮你顺利上岸 🚀
+            </p>
+            <div class="star-plea-highlight">
+              ⭐ 如果对你有帮助，恳请花 2 秒点亮一颗 <strong>Star</strong>，这是我们持续维护的最大鼓励 ❤️
+            </div>
           </div>
 
           <p class="wish-line">
-            🎉 真心期待不久后能听到你顺利上岸、斩获心仪大厂 Offer 的好消息！🎉<br />
-            ✨祝你面试旗开得胜、前程似锦 ✨
+            🎉 祝你面试旗开得胜、顺利斩获心仪 Offer！✨
           </p>
         </div>
 
@@ -2755,30 +2785,30 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
       const STAR_CACHE_KEY = "offerbuddy_star_count_cache_v1";
       const NUDGE_DISMISS_KEY = "offerbuddy_copy_nudge_dismissed_v1";
       const MILESTONES = [
-        { target: 30, short: "30", reward: "高频面试追问清单", pos: 25 },
-        { target: 50, short: "50", reward: "进阶简历润色提示词 v2", pos: 50 },
-        { target: 100, short: "100", reward: "大厂面经参考模板合集", pos: 75 },
-        { target: 200, short: "200", reward: "更多实战场景与二开模板", pos: 97 },
+        { target: 25, short: "25", reward: "高频八股精选速查手册", tag: "⚡ 轻松拿", pos: 26 },
+        { target: 60, short: "60", reward: "23,000+ 真题分类题库包", tag: "📦 大合集", pos: 52 },
+        { target: 80, short: "80", reward: "56 大高频场景追问速通表", tag: "⚡ 再 +20", pos: 74 },
+        { target: 150, short: "150", reward: "离线知识图谱 + 复盘模板", tag: "👑 终极版", pos: 96 },
       ];
 
       function getNextMilestone(stars) {
         for (const m of MILESTONES) {
           if (stars < m.target) return m;
         }
-        const next = Math.ceil((stars + 1) / 100) * 100;
-        return { target: next, short: String(next), reward: "新一期求职实战模板", pos: 100 };
+        const next = Math.ceil((stars + 1) / 50) * 50;
+        return { target: next, short: String(next), reward: "新一期现成求职资料包", tag: "🎁 加餐", pos: 100 };
       }
 
-      // Piece-wise visual fill so evenly-spaced checkpoints (30/50/100/200) look like a game pass track
+      // Piece-wise visual fill for alternating easy-hard-easy-hard game pass pacing (25/60/80/150)
       function getVisualProgressPct(stars) {
-        if (stars === null || stars === undefined) return 12;
+        if (stars === null || stars === undefined) return 20;
         if (stars <= 0) return 0;
         const stops = [
           { val: 0, pct: 0 },
-          { val: 30, pct: 25 },
-          { val: 50, pct: 50 },
-          { val: 100, pct: 75 },
-          { val: 200, pct: 100 },
+          { val: 25, pct: 26 },
+          { val: 60, pct: 52 },
+          { val: 80, pct: 74 },
+          { val: 150, pct: 96 },
         ];
         for (let i = 1; i < stops.length; i++) {
           if (stars <= stops[i].val) {
@@ -2800,15 +2830,15 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
           return `<span class="star-track-node ${cls}" style="left:${m.pos}%;">${label}</span>`;
         }).join("");
 
-        const rewardsHtml = MILESTONES.map((m, idx) => {
+        const rewardsHtml = MILESTONES.map((m) => {
           const unlocked = stars !== null && stars >= m.target;
           const isNext = !unlocked && m.target === nextMs.target;
           const cls = unlocked ? "unlocked" : isNext ? "next" : "";
           const badge = unlocked
             ? "✓ 已解锁"
             : isNext
-              ? (stars !== null ? `🔥 还差 ${Math.max(0, m.target - stars)} 颗` : "🔥 下一目标")
-              : `🔒 第 ${idx + 1} 关`;
+              ? (stars !== null ? `🔥 还差 ${Math.max(0, m.target - stars)} 颗` : m.tag)
+              : `🔒 ${m.tag}`;
           return `
             <div class="star-reward-item ${cls}">
               <span class="star-reward-badge">${badge}</span>
@@ -2829,11 +2859,11 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
       // Render static checkpoint structure immediately before live API returns
       renderRewardTrack(null);
 
-      let currentMilestoneText = "下一关求职干货奖励";
+      let currentMilestoneText = "现成求职资料包";
       function renderStarProgress(stars) {
         const ms = getNextMilestone(stars);
         const remain = Math.max(0, ms.target - stars);
-        const pct = Math.max(4, Math.min(100, getVisualProgressPct(stars)));
+        const pct = Math.max(6, Math.min(100, getVisualProgressPct(stars)));
         currentMilestoneText = `还差 ${remain} 颗 Star 解锁「${ms.reward}」`;
 
         renderRewardTrack(stars);
@@ -2844,9 +2874,9 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
           const barEl = card.querySelector("[data-star-bar]");
           const noteEl = card.querySelector("[data-star-note]");
           if (countEl) countEl.textContent = `🏆 当前 ${stars} Stars`;
-          if (goalEl) goalEl.textContent = `🔥 再差 ${remain} 颗解锁「${ms.reward}」`;
+          if (goalEl) goalEl.textContent = `🔥 再差 ${remain} 颗，直接发「${ms.reward}」`;
           if (barEl) barEl.style.width = `${pct}%`;
-          if (noteEl) noteEl.textContent = `🎮 每达成一档 Star 立即免费发布对应奖励，顺手点亮一颗一起通关！`;
+          if (noteEl) noteEl.textContent = `🎮 达成即发现成文档/题库，开箱即用，顺手点亮一颗马上解锁！`;
         });
 
         const nudgeDesc = document.getElementById("copy-nudge-desc");
