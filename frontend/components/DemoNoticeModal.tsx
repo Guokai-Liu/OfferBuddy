@@ -18,9 +18,9 @@ type Milestone = {
 
 const FALLBACK_MILESTONES: Milestone[] = [
   { stage: 1, code: "LV.1", target: 25, short: "八股速查手册", active: true },
-  { stage: 2, code: "LV.2", target: 50, short: "81页深挖拆解卡", active: true },
-  { stage: 3, code: "LV.3", target: 90, short: "真题分类精选包", active: true },
-  { stage: 4, code: "LV.4", target: 120, short: "AI复盘Prompt宝典", active: true },
+  { stage: 2, code: "LV.2", target: 60, short: "81页深挖拆解卡", active: true },
+  { stage: 3, code: "LV.3", target: 110, short: "真题分类精选包", active: true },
+  { stage: 4, code: "LV.4", target: 150, short: "AI复盘Prompt宝典", active: true },
 ];
 
 export default function DemoNoticeModal({
@@ -112,7 +112,7 @@ export default function DemoNoticeModal({
   const unlockedList = stars === null ? [] : displayList.filter((m) => stars >= m.target);
   const nextMs = stars === null ? displayList[0] : displayList.find((m) => stars < m.target);
   const remain = stars !== null && nextMs ? Math.max(0, nextMs.target - stars) : null;
-  const maxTarget = displayList[displayList.length - 1]?.target ?? 120;
+  const maxTarget = displayList[displayList.length - 1]?.target ?? 150;
   const fillPct =
     stars === null ? 22 : Math.max(6, Math.min(100, Math.round((stars / maxTarget) * 100)));
   const firstClaimStage = unlockedList[0]?.stage;

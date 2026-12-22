@@ -309,6 +309,216 @@
       color: #1d4ed8;
     }
 
+    /* ---------- Pain-Point Hook Box (Why Resume Projects Fail Screening) ---------- */
+    .truth-hook-section {
+      position: relative;
+      margin-top: 22px;
+      padding: 24px 28px;
+      border-radius: 22px;
+      border: 1.5px solid #c7d9fb;
+      background:
+        radial-gradient(30rem 14rem at 96% 0%, rgba(251, 146, 60, 0.11), transparent 62%),
+        radial-gradient(28rem 14rem at 4% 100%, rgba(37, 99, 235, 0.09), transparent 62%),
+        #ffffff;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .truth-hook-section::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #f97316 0%, #ef4444 38%, #2563eb 72%, #10b981 100%);
+    }
+
+    .truth-hook-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      color: #c2410c;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .truth-hook-title {
+      margin: 11px 0 0;
+      font-size: clamp(19px, 2.35vw, 24px);
+      font-weight: 850;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .truth-hook-lead {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: #334155;
+    }
+
+    .truth-hook-lead strong {
+      color: #0f172a;
+    }
+
+    .truth-compare-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .truth-col {
+      padding: 15px 17px;
+      border-radius: 15px;
+      border: 1.5px solid var(--line);
+    }
+
+    .truth-col.bad {
+      border-color: #fecdd3;
+      background: linear-gradient(180deg, #fff8f8 0%, #fff1f2 100%);
+    }
+
+    .truth-col.good {
+      border-color: #93c5fd;
+      background: linear-gradient(180deg, #f5faff 0%, #eef6ff 100%);
+    }
+
+    .truth-col-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .truth-col.bad .truth-col-head {
+      color: #be123c;
+    }
+
+    .truth-col.good .truth-col-head {
+      color: #1d4ed8;
+    }
+
+    .truth-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 13.5px;
+      line-height: 1.66;
+      color: #334155;
+    }
+
+    .truth-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .truth-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 900;
+    }
+
+    .truth-col.bad .truth-list li::before {
+      color: #e11d48;
+    }
+
+    .truth-col.good .truth-list li::before {
+      color: #2563eb;
+    }
+
+    .truth-list strong {
+      color: #0f172a;
+    }
+
+    .truth-foot {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+    }
+
+    .truth-foot-text {
+      flex: 1 1 420px;
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .truth-foot-text strong {
+      color: #1d4ed8;
+    }
+
+    .truth-foot-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .share-card-section.share-highlight {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16), var(--shadow-md);
+    }
+
+    .share-mobilize-steps {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: #334155;
+    }
+
+    .share-mobilize-steps span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .share-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 760px) {
+      .truth-hook-section {
+        padding: 18px 16px;
+      }
+      .truth-compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* ---------- CYBERPUNK NEON DOT-MATRIX STAR BANNER ---------- */
     .cyber-star-wrap {
       position: relative;
@@ -1651,7 +1861,7 @@
     /* ---------- S-Curve 8-Stage Pixel Snake Route ---------- */
     .px-route-scroll {
       overflow-x: auto;
-      padding: 10px 18px 4px 2px;
+      padding: 10px 18px 6px 4px;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -1858,6 +2068,101 @@
       height: 13px;
     }
 
+    /* Special Gift Tier Nodes: LV.5 Small Gift Box & LV.8 Mega Gift Box */
+    .px-route-node.gift-small {
+      opacity: 1;
+    }
+
+    .px-route-node.gift-small .px-node-top {
+      color: #fcd34d;
+    }
+
+    .px-snake.light .px-route-node.gift-small .px-node-top {
+      color: #c2410c;
+    }
+
+    .px-route-node.gift-small .px-node-badge {
+      width: 28px;
+      height: 28px;
+      margin: -2px 0;
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #431407 0%, #7c2d12 100%);
+      box-shadow: 2px 2px 0 rgba(2, 6, 23, 0.75), 0 0 11px rgba(251, 146, 60, 0.48);
+    }
+
+    .px-snake.light .px-route-node.gift-small .px-node-badge {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      box-shadow: 2px 2px 0 #fed7aa, 0 0 9px rgba(245, 158, 11, 0.25);
+    }
+
+    .px-route-node.gift-small .px-node-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .px-route-node.gift-small .px-node-name {
+      color: #fef3c7;
+    }
+
+    .px-snake.light .px-route-node.gift-small .px-node-name {
+      color: #9a3412;
+    }
+
+    .px-route-node.gift-mega {
+      opacity: 1;
+    }
+
+    .px-route-node.gift-mega .px-node-top {
+      color: #fde047;
+      text-shadow: 0 0 8px rgba(250, 204, 21, 0.45);
+    }
+
+    .px-snake.light .px-route-node.gift-mega .px-node-top {
+      color: #be123c;
+      text-shadow: none;
+    }
+
+    .px-route-node.gift-mega .px-node-badge {
+      width: 34px;
+      height: 32px;
+      margin: -3px 0 -5px;
+      border-color: #fde047;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #500724 0%, #9f1239 58%, #be123c 100%);
+      box-shadow: 2px 2px 0 rgba(2, 6, 23, 0.8), 0 0 14px rgba(250, 204, 21, 0.58), 0 0 22px rgba(244, 63, 94, 0.42);
+      animation: megaGiftPulse 2.4s ease-in-out infinite;
+    }
+
+    .px-snake.light .px-route-node.gift-mega .px-node-badge {
+      border-color: #e11d48;
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 55%, #fef3c7 100%);
+      box-shadow: 2px 2px 0 #fda4af, 0 0 12px rgba(225, 29, 72, 0.26);
+    }
+
+    .px-route-node.gift-mega .px-node-icon {
+      width: 23px;
+      height: 23px;
+    }
+
+    .px-route-node.gift-mega .px-node-name {
+      color: #fde047;
+      font-weight: 800;
+    }
+
+    .px-snake.light .px-route-node.gift-mega .px-node-name {
+      color: #be123c;
+    }
+
+    @keyframes megaGiftPulse {
+      0%, 100% {
+        box-shadow: 2px 2px 0 rgba(2, 6, 23, 0.8), 0 0 12px rgba(250, 204, 21, 0.5), 0 0 18px rgba(244, 63, 94, 0.35);
+      }
+      50% {
+        box-shadow: 2px 2px 0 rgba(2, 6, 23, 0.8), 0 0 18px rgba(250, 204, 21, 0.82), 0 0 28px rgba(244, 63, 94, 0.6);
+      }
+    }
+
     .px-node-name {
       font-family: var(--font-sans);
       font-size: 11.5px;
@@ -1913,6 +2218,18 @@
       background: #ef4444;
       border: 1.5px solid #dc2626;
       color: #ffffff;
+    }
+
+    .px-status-box.gift-small {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #9a3412;
+    }
+
+    .px-status-box.gift-mega {
+      background: linear-gradient(135deg, #fde047 0%, #fb7185 100%);
+      border: 1.5px solid #fef08a;
+      color: #0f172a;
     }
 
     .px-banner-foot {
@@ -2288,6 +2605,17 @@
       font-size: 12px;
       font-weight: 600;
       color: #64748b;
+    }
+
+    .gm-detail-desc {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px dashed #cbd5e1;
+      background: #ffffff;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #334155;
     }
 
     .gm-detail-actions {
@@ -3133,6 +3461,63 @@
       </div>
     </section>
 
+    <!-- Pain-Point Hook Box: Why Resume Projects Fail Screening & Why OfferBuddy Stands Out -->
+    <section class="truth-hook-section" id="why-offerbuddy" aria-labelledby="truth-hook-title">
+      <span class="truth-hook-eyebrow">💡 面试官视角 · 找工作前一定要看明白</span>
+      <h2 class="truth-hook-title" id="truth-hook-title">
+        为什么明明简历上放满了项目，但是就是通不过初筛或面试？
+      </h2>
+      <p class="truth-hook-lead">
+        真不是你不够努力，而是面试官每天刷几百份简历，早就对同质化项目免疫了——<strong>简历里塞满没含金量的项目，不仅加不了分，反而会拉低整份简历的技术可信度。</strong>
+      </p>
+
+      <div class="truth-compare-grid">
+        <div class="truth-col bad">
+          <h3 class="truth-col-head">❌ 为什么花钱买的项目和传统小 Demo 很难过关？</h3>
+          <ul class="truth-list">
+            <li>
+              <strong>花钱买的打包/培训项目严重撞车：</strong>动辄几百上千份简历写着一模一样的项目，面试官一眼识破，稍微深挖两句架构取舍和线上异常就露馅。
+            </li>
+            <li>
+              <strong>传统的翻译器 / 套壳聊天 / 增删改查 Demo 太单薄：</strong>停留在调接口、写基础页面的练习级别，既脱离真实业务场景，也没有复杂工程链路可讲。
+            </li>
+            <li>
+              <strong>缺少可落地的工程闭环：</strong>没有状态持久化、容错兜底、沙箱隔离和可观测指标，面试官很难判断你能不能直接扛真实生产需求。
+            </li>
+          </ul>
+        </div>
+
+        <div class="truth-col good">
+          <h3 class="truth-col-head">✅ 为什么 OfferBuddy 在面试过程中更亮眼、更靠谱？</h3>
+          <ul class="truth-list">
+            <li>
+              <strong>企业级架构深度，绝非玩具 Demo：</strong>完整整合 Multi-Agent 动态追问、23,000+ 真题 GraphRAG 三图引擎、Docker 判题沙箱与 MCP 实战复盘，技术含金量一眼拉满。
+            </li>
+            <li>
+              <strong>贴近真实业务场景，且真正可以落地：</strong>从简历解析、流式追问、断点续练到线上 Trace 追踪全链路可运行，不是停留在文档里的空架子。
+            </li>
+            <li>
+              <strong>比花钱买的项目和传统翻译器更扛深挖：</strong>开源透明、自己亲手跑通并做轻量二开后，进初筛更吸睛，进面试场被连环追问时也能讲清每一个设计取舍。
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="truth-foot">
+        <p class="truth-foot-text">
+          📣 觉得戳中了痛点？<strong>好项目别只自己收藏</strong>——欢迎发一条小红书，或在求职帖评论区分享给更多正在找工作的同学，让大家少踩烂大街项目的坑，也一起点亮 Star 加速解锁全套求职资料！
+        </p>
+        <div class="truth-foot-actions">
+          <button type="button" class="btn btn-primary" id="jump-share-btn">
+            📣 复制小红书 / 评论区安利文案 ↓
+          </button>
+          <a class="btn btn-star-header" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
+            ⭐ 点亮 Star 支持
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- CYBERPUNK NEON DOT-MATRIX STAR BANNER -->
     <section class="cyber-star-wrap" aria-label="点亮 Star 支持开源">
       <div class="cyber-star-board">
@@ -3196,21 +3581,27 @@
     <section class="share-card-section" id="share-boost" aria-label="分享加速解锁就业资料">
       <div class="share-card-head">
         <div>
-          <h2 class="share-card-title">分享给求职同学，一起加速解锁资料</h2>
-          <p class="share-card-sub" id="share-card-sub">小红书/抖音版已去掉外链防限流吞评，复制后可按自己习惯微调</p>
+          <h2 class="share-card-title">📣 去小红书发帖 / 评论区分享，推荐给更多找工作的同学</h2>
+          <p class="share-card-sub" id="share-card-sub">帮更多求职同学避开花钱买的项目和传统翻译器 Demo，换上企业级能落地的开源好项目 · 小红书/评论区版已去外链防吞评</p>
         </div>
         <div class="share-tabs" role="tablist" aria-label="分享平台">
-          <button type="button" class="share-tab active" data-share-ch="xhs">小红书</button>
-          <button type="button" class="share-tab" data-share-ch="dy">抖音评论区</button>
-          <button type="button" class="share-tab" data-share-ch="group">技术交流群</button>
+          <button type="button" class="share-tab active" data-share-ch="xhs">小红书发帖</button>
+          <button type="button" class="share-tab" data-share-ch="dy">小红书/抖音评论区</button>
+          <button type="button" class="share-tab" data-share-ch="group">技术求职群</button>
         </div>
+      </div>
+
+      <div class="share-mobilize-steps" aria-hidden="true">
+        <span><i class="share-step-num">1</i>选场景一键复制</span>
+        <span><i class="share-step-num">2</i>发小红书笔记或求职帖评论区安利</span>
+        <span><i class="share-step-num">3</i>一起冲高 Star 解锁大礼包资料</span>
       </div>
 
       <div class="share-preview-box" id="share-preview-text"></div>
 
       <div class="share-card-actions">
         <button type="button" class="btn btn-primary" id="copy-share-btn">
-          📋 一键复制分享文案
+          📋 一键复制安利文案
         </button>
         <button type="button" class="px-open-map-btn" data-claim-now>
           🎁 点击领取已解锁资料
@@ -3230,14 +3621,14 @@
             type="button"
             class="pdf-teaser-img-btn"
             data-zoom-img="./previews/lv2-preview.webp"
-            data-zoom-title="LV.2（50★ 解锁）· 81页技术面试项目深挖话术与追问拆解卡"
+            data-zoom-title="LV.2（60★ 解锁）· 81页技术面试项目深挖话术与追问拆解卡"
           >
             <img src="./previews/lv2-preview.webp" alt="LV.2 81页项目深挖话术与追问拆解卡 封面与内页预览" loading="lazy" />
             <span class="pdf-zoom-chip">点击放大</span>
           </button>
           <div class="pdf-teaser-meta">
             <span class="pdf-teaser-name">LV.2 · 81页项目深挖话术与追问拆解卡</span>
-            <span class="pdf-teaser-tag">50★ 解锁</span>
+            <span class="pdf-teaser-tag">60★ 解锁</span>
           </div>
         </article>
 
@@ -3246,14 +3637,14 @@
             type="button"
             class="pdf-teaser-img-btn"
             data-zoom-img="./previews/lv4-preview.webp"
-            data-zoom-title="LV.4（120★ 解锁）· AI 面试官 & 复盘 Prompt 实战宝典"
+            data-zoom-title="LV.4（150★ 解锁）· AI 面试官 & 复盘 Prompt 实战宝典"
           >
             <img src="./previews/lv4-preview.webp" alt="LV.4 AI面试官与复盘Prompt实战宝典 封面与内页预览" loading="lazy" />
             <span class="pdf-zoom-chip">点击放大</span>
           </button>
           <div class="pdf-teaser-meta">
             <span class="pdf-teaser-name">LV.4 · AI 面试官 &amp; 复盘 Prompt 实战宝典</span>
-            <span class="pdf-teaser-tag">120★ 解锁</span>
+            <span class="pdf-teaser-tag">150★ 解锁</span>
           </div>
         </article>
       </div>
@@ -3852,37 +4243,41 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
           file: "./gifts/stage01-bagu-cheatsheet.md", fileName: "OfferBuddy-LV1-高频八股精选速查手册.md", fileType: "md", ready: true, active: true, sizeLabel: "41 KB",
         },
         {
-          stage: 2, code: "LV.2", target: 50, title: "项目深挖话术与追问拆解卡", short: "81页深挖拆解卡", tag: "81 页 · PDF",
+          stage: 2, code: "LV.2", target: 60, title: "项目深挖话术与追问拆解卡", short: "81页深挖拆解卡", tag: "81 页 · PDF",
           file: "./gifts/stage02-project-deepdive.pdf", fileName: "OfferBuddy-LV2-81页技术面试项目深挖话术与追问拆解卡.pdf", fileType: "pdf",
           previewImage: "./previews/lv2-preview.webp", previewCaption: "81 页高清 PDF 实拍预览（封面 + 内页拆解卡）",
           ready: true, active: true, sizeLabel: "200 KB",
         },
         {
-          stage: 3, code: "LV.3", target: 90, title: "23,013+ 真题分类题库精选包", short: "真题分类精选包", tag: "160 题 · MD",
+          stage: 3, code: "LV.3", target: 110, title: "23,013+ 真题分类题库精选包", short: "真题分类精选包", tag: "160 题 · MD",
           file: "./gifts/stage03-question-pack.md", fileName: "OfferBuddy-LV3-真题分类题库精选包.md", fileType: "md", ready: true, active: true, sizeLabel: "77 KB",
         },
         {
-          stage: 4, code: "LV.4", target: 120, title: "AI 面试官 & 复盘 Prompt 实战宝典", short: "AI复盘Prompt宝典", tag: "PDF + MD",
+          stage: 4, code: "LV.4", target: 150, title: "AI 面试官 & 复盘 Prompt 实战宝典", short: "AI复盘Prompt宝典", tag: "PDF + MD",
           file: "./gifts/stage04-ai-prompts.pdf", fileName: "OfferBuddy-LV4-AI面试官与复盘Prompt实战宝典.pdf", fileType: "pdf",
           previewFile: "./gifts/stage04-ai-prompts.md", previewFileName: "OfferBuddy-LV4-AI面试官与复盘Prompt实战宝典.md",
           previewImage: "./previews/lv4-preview.webp", previewCaption: "34 页典藏版 PDF 实拍预览（封面 + 面试急救速查表）",
           ready: true, active: true, sizeLabel: "2.6 MB PDF",
         },
         {
-          stage: 5, code: "LV.5", target: 170, title: "56 大高频业务场景追问速通表", short: "56场景速通", tag: "即将开放",
-          file: "./gifts/stage05-56-scenes.md", fileName: "OfferBuddy-LV5-56大业务场景追问速通表.md", fileType: "md", ready: true, active: false, sizeLabel: "56 KB",
+          stage: 5, code: "LV.5", target: 250, giftTier: "small", title: "大厂真实高频面经精编 & 面试官评分内参白皮书", short: "大厂面经白皮书", tag: "小礼包 · 重磅文档",
+          desc: "精选一线大厂 AI / 后端真实高频面经，附面试官真实打分维度、高分回答模板与避坑逐字拆解，阶段性小礼包福利。",
+          file: "./gifts/stage05-bigtech-interview-insider.pdf", fileName: "OfferBuddy-LV5-大厂真实高频面经与面试官评分内参白皮书.pdf", fileType: "pdf", ready: false, active: false, sizeLabel: "重磅筹备中",
         },
         {
-          stage: 6, code: "LV.6", target: 220, title: "分方向简历二开与量化改写模板", short: "简历二开模板", tag: "筹备中",
-          file: "./gifts/stage06-resume-templates.md", fileName: "OfferBuddy-LV6-分方向简历二开改写模板.md", fileType: "md", ready: false, active: false, sizeLabel: "筹备中",
+          stage: 6, code: "LV.6", target: 320, title: "高频系统设计 & 线上故障排障实战手册", short: "系统设计手册", tag: "筹备中",
+          desc: "覆盖高并发缓存、消息队列、AI Agent 工程链路与生产事故排障的高频架构题标准答题框架。",
+          file: "./gifts/stage06-system-design-playbook.md", fileName: "OfferBuddy-LV6-高频系统设计与线上故障排障实战手册.md", fileType: "md", ready: false, active: false, sizeLabel: "筹备中",
         },
         {
-          stage: 7, code: "LV.7", target: 300, title: "算法手撕模板 & 边界自测清单", short: "算法手撕清单", tag: "即将开放",
-          file: "./gifts/stage07-coding-checklist.md", fileName: "OfferBuddy-LV7-算法手撕模板与自测清单.md", fileType: "md", ready: true, active: false, sizeLabel: "7 KB",
+          stage: 7, code: "LV.7", target: 400, title: "大厂简历量化改写 & 终面反问谈薪避坑全攻略", short: "简历谈薪攻略", tag: "筹备中",
+          desc: "从项目成果量化表达、HR 终面高频杀招到多 Offer 博弈谈薪话术，一站式拿下更高总包。",
+          file: "./gifts/stage07-resume-salary-guide.md", fileName: "OfferBuddy-LV7-大厂简历量化改写与终面谈薪避坑全攻略.md", fileType: "md", ready: false, active: false, sizeLabel: "筹备中",
         },
         {
-          stage: 8, code: "LV.8", target: 400, title: "离线知识图谱索引 & 复盘全套包", short: "离线知识图谱", tag: "终极筹备",
-          file: "./gifts/stage08-graph-atlas.md", fileName: "OfferBuddy-LV8-离线知识图谱索引与复盘表.md", fileType: "md", ready: true, active: false, sizeLabel: "46 KB",
+          stage: 8, code: "LV.8", target: 600, giftTier: "mega", title: "企业级神秘重磅项目（完整源码 + 架构实战）", short: "企业级神秘项目", tag: "终极大礼包 · 敬请期待",
+          desc: "终极社区重磅福利！达成 600 Stars 解锁作者压箱底的企业级神秘重磅开源项目，包含完整可运行工程源码、架构设计文档与简历深度包装方案。",
+          file: "", fileName: "OfferBuddy-LV8-企业级神秘重磅项目.md", fileType: "md", ready: false, active: false, sizeLabel: "终极神秘大礼包",
         },
       ];
 
@@ -3919,6 +4314,48 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
           <rect x="2" y="6" width="12" height="8" fill="#052e16"/>
           <rect x="3" y="7" width="10" height="6" fill="#4ade80"/>
           <rect x="6" y="8" width="4" height="3" fill="#fde047"/>
+        </svg>`;
+      }
+
+      function pixelSmallGiftSvg() {
+        return `<svg class="px-node-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="5" y="2" width="2" height="2" fill="#fde047"/>
+          <rect x="9" y="2" width="2" height="2" fill="#fde047"/>
+          <rect x="7" y="3" width="2" height="2" fill="#f59e0b"/>
+          <rect x="3" y="5" width="10" height="3" fill="#fb923c"/>
+          <rect x="3" y="7" width="10" height="1" fill="#c2410c"/>
+          <rect x="4" y="8" width="8" height="6" fill="#f97316"/>
+          <rect x="4" y="13" width="8" height="1" fill="#9a3412"/>
+          <rect x="7" y="5" width="2" height="9" fill="#fde047"/>
+          <rect x="4" y="10" width="8" height="2" fill="#fde047"/>
+          <rect x="7" y="10" width="2" height="2" fill="#fef9c3"/>
+        </svg>`;
+      }
+
+      function pixelMegaGiftSvg() {
+        return `<svg class="px-node-icon" viewBox="0 0 20 20" aria-hidden="true">
+          <rect x="2" y="1" width="1" height="3" fill="#fef08a"/>
+          <rect x="1" y="2" width="3" height="1" fill="#fef08a"/>
+          <rect x="17" y="1" width="1" height="3" fill="#67e8f9"/>
+          <rect x="16" y="2" width="3" height="1" fill="#67e8f9"/>
+          <rect x="6" y="2" width="3" height="1" fill="#fde047"/>
+          <rect x="11" y="2" width="3" height="1" fill="#fde047"/>
+          <rect x="5" y="3" width="4" height="2" fill="#fde047"/>
+          <rect x="11" y="3" width="4" height="2" fill="#fde047"/>
+          <rect x="6" y="4" width="2" height="1" fill="#f59e0b"/>
+          <rect x="12" y="4" width="2" height="1" fill="#f59e0b"/>
+          <rect x="9" y="3" width="2" height="3" fill="#fef9c3"/>
+          <rect x="2" y="6" width="16" height="3" fill="#f43f5e"/>
+          <rect x="2" y="6" width="16" height="1" fill="#fda4af"/>
+          <rect x="2" y="9" width="16" height="1" fill="#881337"/>
+          <rect x="3" y="10" width="14" height="8" fill="#e11d48"/>
+          <rect x="3" y="10" width="1" height="7" fill="#fb7185"/>
+          <rect x="15" y="10" width="2" height="8" fill="#9f1239"/>
+          <rect x="3" y="17" width="14" height="1" fill="#881337"/>
+          <rect x="9" y="6" width="2" height="12" fill="#fde047"/>
+          <rect x="3" y="13" width="14" height="2" fill="#fde047"/>
+          <rect x="8" y="12" width="4" height="4" fill="#f59e0b"/>
+          <rect x="9" y="13" width="2" height="2" fill="#fef9c3"/>
         </svg>`;
       }
 
@@ -4000,12 +4437,17 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
 
       function getShareText(channel) {
         if (channel === "dy") {
-          return "GitHub 搜 OfferBuddy，开源 AI 面试项目比很多付费的都强，点够 star 作者送求职资料";
+          return "真别再往简历里塞传统翻译器 Demo 或花钱买的烂大街项目了，去 GitHub 搜 OfferBuddy，企业级贴近真实业务还能落地跑通的开源项目，面试比付费项目更亮眼更靠谱，点够 Star 作者还送一整套求职资料";
         }
         if (channel === "group") {
-          return `推荐个开源 AI 模拟面试项目 OfferBuddy，比很多付费的质量都高，点够 star 作者分享更多求职资料 ${REPO_URL}`;
+          return `给正在找工作的同学安利个开源项目 OfferBuddy：不是传统翻译器那种玩具 Demo，而是企业级、贴近真实业务场景且能落地的 AI 模拟面试系统，比很多花钱买的项目在面试里更亮眼更靠谱，点够 Star 还能解锁全套求职资料与终极项目：${REPO_URL}`;
         }
-        return "GitHub 有一个开源的 AI 模拟面试项目 OfferBuddy，比很多付费购买的项目质量都高，点够 star 数作者会分享更多求职资料";
+        return [
+          "秋招/春招简历别再塞传统翻译器 Demo 或花钱买的撞车项目了！",
+          "最近在 GitHub 发现一个开源的企业级 AI 模拟面试项目 OfferBuddy，贴近真实业务场景而且能直接跑通落地（Multi-Agent 追问 + GraphRAG 题库 + 在线判题 + 录音复盘），比很多付费项目在面试里更亮眼、更扛深挖。",
+          "自己跑通做点轻量二开写进简历靠谱多了，去 GitHub 搜 OfferBuddy 点颗 Star 还能解锁一整套实用求职资料～",
+          "#程序员求职 #简历项目 #秋招 #春招 #GitHub开源",
+        ].join("\n");
       }
 
       function renderShareCard() {
@@ -4026,7 +4468,17 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
       const copyShareBtn = document.getElementById("copy-share-btn");
       if (copyShareBtn) {
         copyShareBtn.addEventListener("click", function () {
-          copyText(getShareText(shareChannel), this, "✓ 已复制分享文案，快去转发加速解锁吧");
+          copyText(getShareText(shareChannel), this, "✓ 已复制！快去小红书 / 评论区推荐给更多找工作的同学吧");
+        });
+      }
+
+      const jumpShareBtn = document.getElementById("jump-share-btn");
+      const shareBoostSection = document.getElementById("share-boost");
+      if (jumpShareBtn && shareBoostSection) {
+        jumpShareBtn.addEventListener("click", () => {
+          shareBoostSection.scrollIntoView({ behavior: "smooth", block: "center" });
+          shareBoostSection.classList.add("share-highlight");
+          setTimeout(() => shareBoostSection.classList.remove("share-highlight"), 1800);
         });
       }
 
@@ -4088,6 +4540,8 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         const unlocked = currentStars >= m.target;
         const remain = Math.max(0, m.target - currentStars);
 
+        const lv2Target = (MILESTONES.find((x) => x.stage === 2) || {}).target || 60;
+        const lv4Target = (MILESTONES.find((x) => x.stage === 4) || {}).target || 150;
         const teaserHtml = m.previewImage
           ? `
             <div class="gm-teaser-box">
@@ -4106,13 +4560,13 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
                 <span>后面还有精美 PDF 待解锁（点击放大实拍预览）</span>
               </div>
               <div class="gm-teaser-grid">
-                <button type="button" class="gm-teaser-mini" data-zoom-img="./previews/lv2-preview.webp" data-zoom-title="LV.2（50★）· 81页项目深挖话术与追问拆解卡">
+                <button type="button" class="gm-teaser-mini" data-zoom-img="./previews/lv2-preview.webp" data-zoom-title="LV.2（${lv2Target}★）· 81页项目深挖话术与追问拆解卡">
                   <img src="./previews/lv2-preview.webp" alt="LV.2 81页项目深挖PDF预览" loading="lazy" />
-                  <span>LV.2 · 81页深挖拆解卡（50★）</span>
+                  <span>LV.2 · 81页深挖拆解卡（${lv2Target}★）</span>
                 </button>
-                <button type="button" class="gm-teaser-mini" data-zoom-img="./previews/lv4-preview.webp" data-zoom-title="LV.4（120★）· AI面试官与复盘Prompt实战宝典">
+                <button type="button" class="gm-teaser-mini" data-zoom-img="./previews/lv4-preview.webp" data-zoom-title="LV.4（${lv4Target}★）· AI面试官与复盘Prompt实战宝典">
                   <img src="./previews/lv4-preview.webp" alt="LV.4 AI复盘Prompt宝典PDF预览" loading="lazy" />
-                  <span>LV.4 · Prompt实战宝典（120★）</span>
+                  <span>LV.4 · Prompt实战宝典（${lv4Target}★）</span>
                 </button>
               </div>
             </div>
@@ -4173,11 +4627,20 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
             }
           }
         } else {
+          const tier = m.giftTier || (m.stage === 5 ? "small" : m.stage === 8 ? "mega" : "");
+          const lockedBadge = unlocked
+            ? `<span class="px-status-box gift-small">⏳ 已达标 · 正在打包上线</span>`
+            : tier === "mega"
+              ? `<span class="px-status-box gift-mega">🎁 终极大礼包 · 还差 ${remain}★</span>`
+              : tier === "small"
+                ? `<span class="px-status-box gift-small">🎁 小礼包福利 · 还差 ${remain}★</span>`
+                : `<span class="px-status-box locked">🔒 不可领取 · 还差 ${remain}★</span>`;
           detailSlot.innerHTML = `
             <div class="gm-detail">
-              <span class="px-status-box locked">🔒 不可领取 · 还差 ${remain}★</span>
+              ${lockedBadge}
               <div class="gm-detail-title">${escapeHtml(m.code)} · ${escapeHtml(m.title)}</div>
               <div class="gm-detail-meta">达成 ${m.target} Stars 自动开放（${escapeHtml(m.tag)}）</div>
+              ${m.desc ? `<div class="gm-detail-desc">${escapeHtml(m.desc)}</div>` : ""}
               <div class="gm-detail-actions">
                 <a class="btn btn-primary" href="${REPO_URL}" target="_blank" rel="noreferrer">⭐ 去 GitHub 点 Star</a>
                 <button type="button" class="gm-btn-secondary" id="gm-copy-share">📋 复制分享文案加速</button>
@@ -4250,7 +4713,7 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         const nextMs = stars === null ? MILESTONES[0] : (MILESTONES.find((m) => stars < m.target) || MILESTONES[MILESTONES.length - 1]);
 
         const row1Pct = Math.max(stars === null ? 16 : 4, Math.min(100, getRowProgressPct(row1, 0, stars)));
-        const row1Max = row1[row1.length - 1]?.target || 120;
+        const row1Max = row1[row1.length - 1]?.target || 150;
         const row2Pct = row2Asc.length ? Math.max(0, Math.min(100, getRowProgressPct(row2Asc, row1Max, stars))) : 0;
 
         document.querySelectorAll("[data-route-fill]").forEach((el) => {
@@ -4270,15 +4733,25 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
           const unlocked = stars !== null && stars >= m.target;
           const isNext = !unlocked && m.target === nextMs.target;
           const remain = stars !== null ? Math.max(0, m.target - stars) : m.target;
+          const tier = m.giftTier || (m.stage === 5 ? "small" : m.stage === 8 ? "mega" : "");
+          const tierClass = tier === "mega" ? "gift-mega" : tier === "small" ? "gift-small" : "";
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = `px-route-node ${isCompact ? "compact" : ""} ${unlocked ? "unlocked" : isNext ? "next" : ""} ${m.stage === selectedStage ? "selected" : ""}`;
-          const icon = unlocked
-            ? pixelChestOpenSvg()
-            : pixelLockSvg(isNext ? "#0f172a" : (isLight ? "#64748b" : "#94a3b8"), isNext ? "#fde047" : (isLight ? "#f8fafc" : "#0f172a"));
+          btn.className = `px-route-node ${isCompact ? "compact" : ""} ${tierClass} ${unlocked ? "unlocked" : isNext ? "next" : ""} ${m.stage === selectedStage ? "selected" : ""}`;
+          const icon = tier === "mega"
+            ? pixelMegaGiftSvg()
+            : tier === "small"
+              ? pixelSmallGiftSvg()
+              : unlocked
+                ? pixelChestOpenSvg()
+                : pixelLockSvg(isNext ? "#0f172a" : (isLight ? "#64748b" : "#94a3b8"), isNext ? "#fde047" : (isLight ? "#f8fafc" : "#0f172a"));
           const box = unlocked
-            ? `<span class="px-status-box claimable">可领取</span>`
-            : `<span class="px-status-box locked">${isCompact ? `${m.target}★` : `差 ${remain}★`}</span>`;
+            ? `<span class="px-status-box claimable">${m.ready ? "可领取" : "筹备中"}</span>`
+            : tier === "mega"
+              ? `<span class="px-status-box gift-mega">终极大礼包</span>`
+              : tier === "small"
+                ? `<span class="px-status-box gift-small">小礼包</span>`
+                : `<span class="px-status-box locked">${isCompact ? `${m.target}★` : `差 ${remain}★`}</span>`;
           btn.innerHTML = `
             <span class="px-node-top">${m.code} · ${m.target}★</span>
             <span class="px-node-badge">${icon}</span>
@@ -4359,7 +4832,7 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
 
         const shareSub = document.getElementById("share-card-sub");
         if (shareSub && remain > 0) {
-          shareSub.textContent = `当前 ${stars}★，再差 ${remain}★ 解锁「${ms.short}」· 小红书/抖音版已去外链防吞评`;
+          shareSub.textContent = `当前 ${stars}★，再差 ${remain}★ 解锁「${ms.short}」· 发小红书/评论区安利给找工作的同学（已去外链防吞评）`;
         }
 
         const nudgeDesc = document.getElementById("copy-nudge-desc");
