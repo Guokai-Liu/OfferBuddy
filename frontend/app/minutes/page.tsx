@@ -16,7 +16,17 @@ import {
   IconWaveform,
   btnCls,
 } from "@/components/ui";
+import TranscriptToolPreview from "@/components/minutes/TranscriptToolPreview";
 import { ApiError, api, getToken } from "@/lib/api";
+import {
+  MCP_TOOL_ARGS_INVALID_MESSAGE,
+  MCP_TOOL_CALL_FAILED_MESSAGE,
+  MCP_TOOL_RESULT_MESSAGES,
+  MIN_TRANSCRIPT_CHARACTERS,
+  classifyMcpToolResult,
+  countTranscriptCharacters,
+  type McpToolResultCandidate,
+} from "@/lib/mcp-transcript";
 
 type McpTool = {
   name: string;
@@ -104,6 +114,8 @@ const SOURCE_LABELS: Record<string, string> = {
   transcript_paste: "逐字稿导入",
 };
 
+type TranscriptDraftSource = "mcp_import" | "transcript_paste";
+
 function fmtTime(sec: number): string {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
@@ -187,8 +199,9 @@ function MinutesStudio() {
   const [selectedTool, setSelectedTool] = useState("");
   const [toolArgsText, setToolArgsText] = useState("{}");
   const [toolRunning, setToolRunning] = useState(false);
-  const [toolResultText, setToolResultText] = useState("");
   const [pastedTranscript, setPastedTranscript] = useState("");
+  const [draftSource, setDraftSource] = useState<TranscriptDraftSource>("transcript_paste");
+  const [toolPreview, setToolPreview] = useState<McpToolResultCandidate | null>(null);
 
   // 历史记录 & 当前选中详情
   const [items, setItems] = useState<RecordingItem[]>([]);
@@ -197,7 +210,40 @@ function MinutesStudio() {
   const [audioBlobUrl, setAudioBlobUrl] = useState<string | null>(null);
   const [transcribing, setTranscribing] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
+  const [analysisFlowLocked, setAnalysisFlowLocked] = useState(false);
   const [savingTranscript, setSavingTranscript] = useState(false);
+
+  const draftRef = useRef<{ text: string; source: TranscriptDraftSource }>({
+    text: "",
+    source: "transcript_paste",
+  });
+  const draftRevisionRef = useRef(0);
+  const toolRequestSeqRef = useRef(0);
+  const toolInFlightRef = useRef(false);
+  const submitTranscriptInFlightRef = useRef(false);
+  const analyzeInFlightRef = useRef(false);
+
+  const invalidateToolPreview = useCallback(() => {
+    toolRequestSeqRef.current += 1;
+    toolInFlightRef.current = false;
+    setToolRunning(false);
+    setToolPreview(null);
+  }, []);
+
+  function replaceTranscriptDraft(text: string, source: TranscriptDraftSource) {
+    draftRef.current = { text, source };
+    draftRevisionRef.current += 1;
+    setPastedTranscript(text);
+    setDraftSource(source);
+  }
+
+  function handleTranscriptDraftChange(text: string) {
+    const wasAdopted = draftRef.current.source === "mcp_import";
+    replaceTranscriptDraft(text, "transcript_paste");
+    if (wasAdopted) {
+      setNotice("已手动改写，当前草稿来源已改为「逐字稿导入」。");
+    }
+  }
 
   const loadConfig = useCallback(async () => {
     try {
@@ -205,6 +251,7 @@ function MinutesStudio() {
       setCfg(c);
       setMcpUrl(c.mcp_url || "https://minutes.qwennote.cn/mcp");
       setAuthMode(c.auth_mode === "bearer" ? "bearer" : "oauth");
+      if (!c.connected) invalidateToolPreview();
       if (c.tools?.length && !selectedTool) {
         setSelectedTool(c.tools[0].name);
       }
@@ -213,7 +260,7 @@ function MinutesStudio() {
         window.location.assign("/login");
       }
     }
-  }, [selectedTool]);
+  }, [selectedTool, invalidateToolPreview]);
 
   const loadList = useCallback(async (selectId?: number) => {
     try {
@@ -313,6 +360,7 @@ function MinutesStudio() {
         }),
       });
       setCfg(updated);
+      invalidateToolPreview();
       setBearerToken("");
       setNotice(clearToken ? "已清除 MCP 授权令牌" : "MCP 配置已保存，点击「测试连接」验证并发现工具");
     } catch (e) {
@@ -325,6 +373,7 @@ function MinutesStudio() {
   async function startOAuth() {
     setError("");
     setNotice("");
+    invalidateToolPreview();
     setCfgBusy(true);
     try {
       const res = await api<{ authorize_url: string }>("/api/minutes/mcp/oauth/start", {
@@ -344,6 +393,7 @@ function MinutesStudio() {
   async function testMcp() {
     setError("");
     setNotice("");
+    invalidateToolPreview();
     setTestBusy(true);
     try {
       const res = await api<{
@@ -365,29 +415,60 @@ function MinutesStudio() {
   }
 
   async function invokeMcpTool() {
-    if (!selectedTool) return;
+    if (!selectedTool || toolInFlightRef.current) return;
     setError("");
-    setToolRunning(true);
-    setToolResultText("");
+    setNotice("");
+
+    let args: Record<string, unknown>;
     try {
-      let args: Record<string, unknown> = {};
-      if (toolArgsText.trim()) {
-        args = JSON.parse(toolArgsText);
+      const parsed: unknown = toolArgsText.trim() ? JSON.parse(toolArgsText) : {};
+      if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+        setError(MCP_TOOL_ARGS_INVALID_MESSAGE);
+        return;
       }
-      const res = await api<{ text: string; is_error: boolean }>("/api/minutes/mcp/call", {
+      args = parsed as Record<string, unknown>;
+    } catch {
+      setError(MCP_TOOL_ARGS_INVALID_MESSAGE);
+      return;
+    }
+
+    const requestSeq = ++toolRequestSeqRef.current;
+    toolInFlightRef.current = true;
+    setToolPreview(null);
+    setToolRunning(true);
+    try {
+      const res = await api<unknown>("/api/minutes/mcp/call", {
         method: "POST",
         body: JSON.stringify({ tool_name: selectedTool, arguments: args }),
       });
-      setToolResultText(res.text || "（工具返回空内容）");
-      if (res.text) {
-        setPastedTranscript(res.text);
-        setNotice(`工具 ${selectedTool} 执行完成，结果已填入下方分析框，可直接导入并 AI 复盘。`);
+      if (requestSeq !== toolRequestSeqRef.current) return;
+      const classified = classifyMcpToolResult(res);
+      if (classified.status === "candidate") {
+        setToolPreview(classified);
+      } else {
+        setError(MCP_TOOL_RESULT_MESSAGES[classified.status]);
       }
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "调用 MCP 工具失败，请检查 JSON 参数格式");
+    } catch {
+      if (requestSeq !== toolRequestSeqRef.current) return;
+      setError(MCP_TOOL_CALL_FAILED_MESSAGE);
     } finally {
-      setToolRunning(false);
+      if (requestSeq === toolRequestSeqRef.current) {
+        toolInFlightRef.current = false;
+        setToolRunning(false);
+      }
     }
+  }
+
+  function adoptToolPreview() {
+    if (!toolPreview) return;
+    replaceTranscriptDraft(toolPreview.text, "mcp_import");
+    setToolPreview(null);
+    setError("");
+    setNotice("已采用候选，尚未保存或分析。手动改写后来源将改为「逐字稿导入」。");
+  }
+
+  function dismissToolPreview() {
+    setToolPreview(null);
   }
 
   // -------- 网页麦克风录音 --------
@@ -522,36 +603,64 @@ function MinutesStudio() {
   }
 
   async function submitTranscript(autoAnalyze: boolean) {
-    if (pastedTranscript.trim().length < 10) {
+    if (submitTranscriptInFlightRef.current) return;
+    if (autoAnalyze && analyzeInFlightRef.current) {
+      setError("当前有复盘正在进行，请稍后重试；原草稿已保留。");
+      return;
+    }
+    const submittedDraft = draftRef.current;
+    if (countTranscriptCharacters(submittedDraft.text) < MIN_TRANSCRIPT_CHARACTERS) {
       setError("请先粘贴或通过钉钉闪记 MCP 拉取至少 10 个字的面试对话内容");
       return;
     }
+    const submittedRevision = draftRevisionRef.current;
+    const submittedTitle = title;
     setError("");
     setNotice("");
+    submitTranscriptInFlightRef.current = true;
     setSubmitting(true);
     try {
+      if (autoAnalyze) {
+        // Reserve the analysis slot before awaiting the save. Otherwise a history
+        // analysis can start while from-text is pending and make the new analysis
+        // disappear behind the busy guard once the save returns.
+        analyzeInFlightRef.current = true;
+        setAnalysisFlowLocked(true);
+      }
       const created = await api<RecordingItem>("/api/minutes/recordings/from-text", {
         method: "POST",
         body: JSON.stringify({
-          title: title.trim() || `${company || "实战"}${targetRole ? ` · ${targetRole}` : ""}面试复盘`,
+          title: submittedTitle.trim() || `${company || "实战"}${targetRole ? ` · ${targetRole}` : ""}面试复盘`,
           company: company.trim(),
           target_role: targetRole.trim(),
           interview_round: interviewRound.trim(),
-          transcript: pastedTranscript.trim(),
-          source: toolResultText ? "mcp_import" : "transcript_paste",
+          transcript: submittedDraft.text.trim(),
+          source: submittedDraft.source,
         }),
       });
-      setPastedTranscript("");
-      setToolResultText("");
-      setTitle("");
-      await loadList(created.id);
-      setNotice("逐字稿已导入！");
-      if (autoAnalyze) {
-        await runAnalyze(created.id);
+      const draftUnchanged = draftRevisionRef.current === submittedRevision;
+      if (draftUnchanged) {
+        replaceTranscriptDraft("", "transcript_paste");
       }
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "导入转写文本失败");
+      setTitle((currentTitle) => (currentTitle === submittedTitle ? "" : currentTitle));
+      await loadList(created.id);
+      setNotice(
+        draftUnchanged
+          ? "逐字稿已导入！"
+          : "上一份逐字稿已导入；提交期间的新草稿已保留，可再次导入或手动整理。"
+      );
+      if (autoAnalyze) {
+        await runAnalyze(created.id, true, true);
+      }
+    } catch {
+      setError("逐字稿导入失败，原草稿已保留，请重试。");
     } finally {
+      if (autoAnalyze) {
+        analyzeInFlightRef.current = false;
+        setAnalysisFlowLocked(false);
+        setAnalyzing(false);
+      }
+      submitTranscriptInFlightRef.current = false;
       setSubmitting(false);
     }
   }
@@ -605,10 +714,15 @@ function MinutesStudio() {
     }
   }
 
-  async function runAnalyze(id: number) {
+  async function runAnalyze(id: number, afterTranscriptSave = false, analysisLockAlreadyHeld = false) {
+    if (!analysisLockAlreadyHeld) {
+      if (analyzeInFlightRef.current) return;
+      analyzeInFlightRef.current = true;
+    }
     setError("");
     setNotice("");
     setAnalyzing(true);
+    let analysisStarted = false;
     try {
       // 如果编辑过当前文本先自动保存
       if (selected && selected.id === id && editTranscript !== (selected.transcript || "")) {
@@ -617,6 +731,7 @@ function MinutesStudio() {
           body: JSON.stringify({ transcript: editTranscript }),
         });
       }
+      analysisStarted = true;
       const updated = await api<RecordingItem>(`/api/minutes/recordings/${id}/analyze`, {
         method: "POST",
       });
@@ -624,10 +739,19 @@ function MinutesStudio() {
       setEditTranscript(updated.transcript || "");
       await loadList(updated.id);
       setNotice("AI 实战复盘报告已生成！");
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "AI 复盘分析失败");
+    } catch {
+      if (afterTranscriptSave) {
+        setError("逐字稿已保存，但 AI 复盘失败。请在下方的记录中重试复盘。");
+      } else if (analysisStarted) {
+        setError("AI 复盘失败，请重试。你的逐字稿修改已保存。");
+      } else {
+        setError("逐字稿修改保存失败，未发起分析。原文本未丢失，请重试。");
+      }
     } finally {
       setAnalyzing(false);
+      if (!analysisLockAlreadyHeld) {
+        analyzeInFlightRef.current = false;
+      }
     }
   }
 
@@ -708,7 +832,7 @@ function MinutesStudio() {
       </section>
 
       {notice ? (
-        <div className="animate-fade-in flex items-center justify-between rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-sm text-emerald-800">
+        <div data-testid="minutes-notice" className="animate-fade-in flex items-center justify-between rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-sm text-emerald-800">
           <span>{notice}</span>
           <button type="button" onClick={() => setNotice("")} className="ml-4 cursor-pointer rounded-lg border border-emerald-200 bg-white/85 px-2.5 py-1 text-xs font-medium text-emerald-700 transition hover:bg-emerald-100">
             关闭
@@ -717,7 +841,7 @@ function MinutesStudio() {
       ) : null}
 
       {error ? (
-        <div className="animate-fade-in flex items-center justify-between rounded-2xl border border-rose-200 bg-rose-50/95 px-4 py-3 text-sm text-rose-700">
+        <div data-testid="minutes-error" className="animate-fade-in flex items-center justify-between rounded-2xl border border-rose-200 bg-rose-50/95 px-4 py-3 text-sm text-rose-700">
           <span>{error}</span>
           <button type="button" onClick={() => setError("")} className="ml-4 cursor-pointer rounded-lg border border-rose-200 bg-white/85 px-2.5 py-1 text-xs font-medium text-rose-700 transition hover:bg-rose-100">
             关闭
@@ -848,6 +972,7 @@ function MinutesStudio() {
                     key={t.name}
                     type="button"
                     onClick={() => {
+                      invalidateToolPreview();
                       setSelectedTool(t.name);
                       setTab("mcp");
                     }}
@@ -875,7 +1000,10 @@ function MinutesStudio() {
               <button
                 key={t.id}
                 type="button"
-                onClick={() => setTab(t.id)}
+                onClick={() => {
+                  if (t.id !== tab) invalidateToolPreview();
+                  setTab(t.id);
+                }}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
                   tab === t.id
                     ? "bg-white text-blue-700 shadow-sm ring-1 ring-blue-100"
@@ -1058,7 +1186,7 @@ function MinutesStudio() {
 
         {/* TAB 3: 钉钉闪记 MCP 同步 & 逐字稿导入 */}
         {tab === "mcp" ? (
-          <div className="mt-5 flex flex-col gap-4">
+          <div data-testid="minutes-mcp-panel" className="mt-5 flex flex-col gap-4">
             {cfg?.connected && cfg.tools.length > 0 ? (
               <div className="rounded-2xl border border-blue-200/80 bg-blue-50/45 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1068,7 +1196,10 @@ function MinutesStudio() {
                 <div className="mt-3 grid gap-3 md:grid-cols-[220px_1fr_auto]">
                   <select
                     value={selectedTool}
-                    onChange={(e) => setSelectedTool(e.target.value)}
+                    onChange={(e) => {
+                      setSelectedTool(e.target.value);
+                      invalidateToolPreview();
+                    }}
                     className={INPUT_CLS}
                   >
                     {cfg.tools.map((t) => (
@@ -1079,7 +1210,10 @@ function MinutesStudio() {
                   </select>
                   <input
                     value={toolArgsText}
-                    onChange={(e) => setToolArgsText(e.target.value)}
+                    onChange={(e) => {
+                      setToolArgsText(e.target.value);
+                      invalidateToolPreview();
+                    }}
                     placeholder='JSON 参数，如 {"limit": 10} 或 {}'
                     className={`${INPUT_CLS} font-mono text-xs`}
                   />
@@ -1107,6 +1241,15 @@ function MinutesStudio() {
               </div>
             )}
 
+            {toolPreview ? (
+              <TranscriptToolPreview
+                candidate={toolPreview}
+                draftHasContent={pastedTranscript.length > 0}
+                onAdopt={adoptToolPreview}
+                onCancel={dismissToolPreview}
+              />
+            ) : null}
+
             <div>
               <label className="mb-1.5 block text-xs font-medium text-slate-700">
                 面试对话逐字稿 / 钉钉闪记导出内容
@@ -1114,10 +1257,19 @@ function MinutesStudio() {
               <textarea
                 rows={6}
                 value={pastedTranscript}
-                onChange={(e) => setPastedTranscript(e.target.value)}
-                placeholder="在此粘贴钉钉闪记转写内容，或先通过上方 MCP 工具拉取后直接一键生成实战面试复盘报告…"
+                onChange={(e) => handleTranscriptDraftChange(e.target.value)}
+                placeholder="在此粘贴钉钉闪记转写内容，或先用上方 MCP 工具拉取并核对预览后手动采用…"
                 className="w-full rounded-2xl border border-slate-200/90 bg-white/95 p-3.5 text-sm leading-6 text-slate-800 placeholder-slate-400 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
               />
+              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1.5 text-[11px] leading-5 text-slate-500">
+                <span data-testid="draft-source" data-draft-source={draftSource}>
+                  当前草稿保存来源：{SOURCE_LABELS[draftSource]}
+                  {draftSource === "mcp_import" ? "（已采用，未改写）" : "（手动输入或已修改）"}
+                </span>
+                {toolPreview ? (
+                  <span className="font-medium text-amber-700">预览尚未采用；下方保存只提交编辑框里的当前草稿。</span>
+                ) : null}
+              </div>
               <div className="mt-3 flex justify-end gap-2">
                 <button
                   type="button"
@@ -1234,7 +1386,7 @@ function MinutesStudio() {
                     ) : null}
                     <button
                       type="button"
-                      disabled={analyzing || !editTranscript.trim()}
+                      disabled={analyzing || analysisFlowLocked || !editTranscript.trim()}
                       onClick={() => void runAnalyze(selected.id)}
                       className={btnCls("primary", "sm")}
                     >
