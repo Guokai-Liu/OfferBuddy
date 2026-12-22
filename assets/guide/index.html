@@ -1648,6 +1648,817 @@
       .copy-nudge-star, .copy-nudge-copy { flex: 1 1 auto; }
     }
 
+    /* ---------- Pixel Game Achievement Map & Gift Vault ---------- */
+    .btn-pixel-gift {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border: 2.5px solid #09090b;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+      color: #052e16;
+      font-family: var(--font-mono), "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 #09090b;
+      transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+    }
+
+    .btn-pixel-gift:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #09090b;
+      filter: brightness(1.05);
+    }
+
+    .btn-pixel-gift:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #09090b;
+    }
+
+    .star-milestone-card.pixel-mode {
+      border: 3px solid #09090b;
+      border-radius: 12px;
+      box-shadow: 5px 5px 0 #09090b;
+      font-family: var(--font-mono), "Microsoft YaHei", sans-serif;
+    }
+
+    .star-milestone-card.dark.pixel-mode {
+      border-color: #facc15;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        linear-gradient(180deg, #0b1024 0%, #101730 100%);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.08),
+        0 0 0 2px #09090b,
+        5px 5px 0 #09090b;
+    }
+
+    .star-reward-grid.grid-8 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .star-reward-grid.grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .px-stage-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      width: 100%;
+      padding: 10px 10px 11px;
+      border: 2.5px solid #334155;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      color: #cbd5e1;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08), 3px 3px 0 #020617;
+      transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .px-stage-btn:hover {
+      transform: translate(-1px, -2px);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), 4px 4px 0 #020617;
+    }
+
+    .px-stage-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #020617;
+    }
+
+    .px-stage-btn.light {
+      border-color: #64748b;
+      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+      color: #334155;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 3px 3px 0 #0f172a;
+    }
+
+    .px-stage-btn.unlocked {
+      border-color: #16a34a;
+      background: linear-gradient(180deg, #14532d 0%, #052e16 100%);
+      color: #f0fdf4;
+      box-shadow: inset 0 2px 0 rgba(74, 222, 128, 0.35), 3px 3px 0 #020617;
+    }
+
+    .px-stage-btn.light.unlocked {
+      border-color: #15803d;
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      color: #14532d;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 3px 3px 0 #0f172a;
+    }
+
+    .px-stage-btn.next {
+      border-color: #facc15;
+      background: linear-gradient(180deg, #713f12 0%, #451a03 100%);
+      color: #fefce8;
+      box-shadow:
+        inset 0 2px 0 rgba(254, 240, 138, 0.35),
+        3px 3px 0 #020617,
+        0 0 18px -4px rgba(250, 204, 21, 0.65);
+    }
+
+    .px-stage-btn.light.next {
+      border-color: #d97706;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      color: #451a03;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 3px 3px 0 #0f172a;
+    }
+
+    .px-stage-btn.locked-shake {
+      animation: pxShake 320ms steps(4, end);
+    }
+
+    @keyframes pxShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-2px); }
+    }
+
+    .px-stage-head {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .px-stage-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border: 1.5px solid rgba(9, 9, 11, 0.6);
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.55);
+      color: #e2e8f0;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+
+    .px-stage-btn.light .px-stage-code {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .px-stage-btn.unlocked .px-stage-code {
+      background: #22c55e;
+      color: #052e16;
+      border-color: #052e16;
+    }
+
+    .px-stage-btn.next .px-stage-code {
+      background: #facc15;
+      color: #18181b;
+      border-color: #18181b;
+    }
+
+    .px-icon-svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      shape-rendering: crispEdges;
+    }
+
+    .px-stage-stars {
+      font-size: 14.5px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #e2e8f0;
+    }
+
+    .px-stage-btn.light .px-stage-stars { color: #0f172a; }
+    .px-stage-btn.unlocked .px-stage-stars { color: #86efac; }
+    .px-stage-btn.light.unlocked .px-stage-stars { color: #166534; }
+    .px-stage-btn.next .px-stage-stars { color: #fde047; }
+    .px-stage-btn.light.next .px-stage-stars { color: #78350f; }
+
+    .px-stage-title {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: inherit;
+    }
+
+    .px-stage-state {
+      margin-top: auto;
+      padding-top: 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      opacity: 0.92;
+    }
+
+    .px-track-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      margin-top: 13px;
+      padding-top: 11px;
+      border-top: 1.5px dashed rgba(148, 163, 184, 0.35);
+    }
+
+    .px-track-action-row .star-milestone-note {
+      margin: 0;
+      text-align: left;
+      flex: 1 1 280px;
+    }
+
+    .px-mini-map-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 9px;
+      padding: 7px 12px;
+      border: 2px solid #09090b;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+      color: #0c4a6e;
+      font-family: var(--font-mono), "Microsoft YaHei", sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 2.5px 2.5px 0 #09090b;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    .px-mini-map-link:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3.5px 3.5px 0 #09090b;
+    }
+
+    /* Bottom Quest Map Launch Section */
+    .gift-vault-section {
+      margin-top: 26px;
+    }
+
+    .gift-vault-banner {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px 26px;
+      border: 3px solid #09090b;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 2px 2px, rgba(56, 189, 248, 0.14) 1px, transparent 1.2px),
+        linear-gradient(135deg, #0b1024 0%, #172042 56%, #24103a 100%);
+      background-size: 8px 8px, 100% 100%;
+      color: #f8fafc;
+      box-shadow: 6px 6px 0 #09090b;
+      font-family: var(--font-mono), "Microsoft YaHei", sans-serif;
+    }
+
+    .gift-vault-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex: 1 1 420px;
+      min-width: 0;
+    }
+
+    .gift-vault-chest {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #09090b;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      box-shadow: 3px 3px 0 #09090b, 0 0 22px rgba(250, 204, 21, 0.45);
+      animation: starBounce 2.2s ease-in-out infinite;
+    }
+
+    .gift-vault-kicker {
+      display: inline-block;
+      padding: 2px 8px;
+      border: 1.5px solid #fde047;
+      border-radius: 4px;
+      background: rgba(250, 204, 21, 0.16);
+      color: #fde047;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+    }
+
+    .gift-vault-title {
+      margin: 6px 0 3px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 2px 2px 0 #09090b;
+    }
+
+    .gift-vault-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .gift-vault-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gift-vault-open-btn {
+      padding: 12px 22px;
+      font-size: 14.5px;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #09090b;
+    }
+
+    /* ---------- Pixel Achievement Map Modal (#gift-map-modal) ---------- */
+    .px-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 8, 20, 0.78);
+      backdrop-filter: blur(5px);
+    }
+
+    .px-modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 160ms ease-out;
+    }
+
+    .px-modal-window {
+      display: flex;
+      flex-direction: column;
+      width: min(820px, 100%);
+      max-height: min(90dvh, 800px);
+      overflow: hidden;
+      border: 3.5px solid #09090b;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 8px 8px 0 #09090b, 0 0 0 2px #facc15;
+      font-family: var(--font-mono), "Microsoft YaHei", sans-serif;
+      animation: modalPop 200ms cubic-bezier(0.21, 1.02, 0.73, 1);
+    }
+
+    .px-modal-head {
+      padding: 14px 18px;
+      border-bottom: 3px solid #09090b;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(56, 189, 248, 0.08) 0px,
+          rgba(56, 189, 248, 0.08) 1px,
+          transparent 1px,
+          transparent 16px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(56, 189, 248, 0.08) 0px,
+          rgba(56, 189, 248, 0.08) 1px,
+          transparent 1px,
+          transparent 16px
+        ),
+        linear-gradient(135deg, #090d1f 0%, #1e1b4b 100%);
+    }
+
+    .px-modal-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .px-modal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .px-modal-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #fde047;
+      text-shadow: 2px 2px 0 #09090b;
+    }
+
+    .px-modal-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #bae6fd;
+    }
+
+    .px-modal-close {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border: 2.5px solid #09090b;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #09090b;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 2.5px 2.5px 0 #09090b;
+    }
+
+    .px-modal-close:hover {
+      background: #ff2a85;
+      color: #ffffff;
+    }
+
+    .px-hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 8px 11px;
+      border: 2px solid #09090b;
+      border-radius: 8px;
+      background: rgba(2, 6, 23, 0.72);
+    }
+
+    .px-hud-pill {
+      padding: 3px 9px;
+      border: 1.5px solid #facc15;
+      border-radius: 5px;
+      background: rgba(250, 204, 21, 0.16);
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .px-hud-pill.green {
+      border-color: #4ade80;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+
+    .px-hud-meter {
+      flex: 1 1 160px;
+      height: 12px;
+      border: 2px solid #09090b;
+      border-radius: 4px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+
+    .px-hud-fill {
+      height: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #facc15 0px,
+        #facc15 10px,
+        #fb923c 10px,
+        #fb923c 14px
+      );
+      transition: width 500ms ease;
+    }
+
+    .px-modal-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 2px 2px, rgba(148, 163, 184, 0.14) 1px, transparent 1.2px),
+        linear-gradient(180deg, #0f172a 0%, #111827 100%);
+      background-size: 16px 16px, 100% 100%;
+    }
+
+    /* Winding 2-row RPG Quest Map */
+    .px-map-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px 18px;
+      padding: 6px 4px;
+    }
+
+    .px-map-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 13px 12px 12px;
+      border: 3px solid #334155;
+      border-radius: 10px;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(2, 6, 23, 0.25) 0px,
+          rgba(2, 6, 23, 0.25) 6px,
+          transparent 6px,
+          transparent 12px
+        ),
+        linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      color: #94a3b8;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.08), inset 0 -3px 0 rgba(2, 6, 23, 0.55), 4px 4px 0 #020617;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    /* Pixel quest-path arrows on desktop (1→2→3→4, 4↓5, 5→6→7→8) */
+    @media (min-width: 721px) {
+      .px-map-card:not(:nth-child(4n))::after {
+        content: "▸";
+        position: absolute;
+        right: -15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #475569;
+        font-size: 16px;
+        font-weight: 900;
+        text-shadow: 1px 1px 0 #020617;
+        pointer-events: none;
+      }
+
+      .px-map-card.unlocked:not(:nth-child(4n))::after {
+        color: #4ade80;
+      }
+
+      .px-map-card.next:not(:nth-child(4n))::after {
+        color: #facc15;
+      }
+    }
+
+    .px-map-card:hover {
+      transform: translate(-1px, -2px);
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.14), 5px 5px 0 #020617;
+    }
+
+    .px-map-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #020617;
+    }
+
+    .px-map-card.unlocked {
+      border-color: #22c55e;
+      background: linear-gradient(180deg, #14532d 0%, #052e16 100%);
+      color: #ecfdf5;
+      box-shadow:
+        inset 0 2px 0 rgba(134, 239, 172, 0.3),
+        4px 4px 0 #020617,
+        0 0 18px -6px rgba(34, 197, 94, 0.65);
+    }
+
+    .px-map-card.next {
+      border-color: #facc15;
+      background: linear-gradient(180deg, #78350f 0%, #451a03 100%);
+      color: #fefce8;
+      box-shadow:
+        inset 0 3px 0 rgba(254, 240, 138, 0.4),
+        4px 4px 0 #020617,
+        0 0 22px -6px rgba(250, 204, 21, 0.85);
+      animation: pxNextGlow 1.9s ease-in-out infinite;
+    }
+
+    @keyframes pxNextGlow {
+      0%, 100% { border-color: #facc15; }
+      50% { border-color: #fef08a; }
+    }
+
+    .px-map-card.locked-shake {
+      animation: pxShake 320ms steps(4, end);
+    }
+
+    .px-map-lock-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 2px solid #09090b;
+      border-radius: 7px;
+      background: #334155;
+      box-shadow: 2px 2px 0 #020617;
+    }
+
+    .px-map-card.unlocked .px-map-lock-stamp {
+      background: #22c55e;
+    }
+
+    .px-map-card.next .px-map-lock-stamp {
+      background: #facc15;
+    }
+
+    .px-map-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .px-map-lv {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+    }
+
+    .px-map-card.unlocked .px-map-lv { color: #86efac; }
+    .px-map-card.next .px-map-lv { color: #fde047; }
+
+    .px-map-target {
+      font-size: 16px;
+      font-weight: 900;
+      color: #e2e8f0;
+    }
+
+    .px-map-card.unlocked .px-map-target { color: #fef08a; }
+    .px-map-card.next .px-map-target { color: #fde047; }
+
+    .px-map-title {
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.38;
+      color: #f1f5f9;
+    }
+
+    .px-map-card:not(.unlocked):not(.next) .px-map-title {
+      color: #cbd5e1;
+    }
+
+    .px-map-desc {
+      margin: 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+
+    .px-map-card.unlocked .px-map-desc { color: #d1fae5; }
+    .px-map-card.next .px-map-desc { color: #fef3c7; }
+
+    .px-map-cta {
+      margin-top: auto;
+      padding: 5px 8px;
+      border: 2px solid #09090b;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .px-map-card.unlocked .px-map-cta {
+      background: #4ade80;
+      color: #052e16;
+    }
+
+    .px-map-card.unlocked.pending .px-map-cta {
+      background: #fde047;
+      color: #422006;
+    }
+
+    .px-map-card.next .px-map-cta {
+      background: #facc15;
+      color: #18181b;
+    }
+
+    .px-map-tip-bar {
+      margin-top: 14px;
+      padding: 10px 13px;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #cbd5e1;
+      font-size: 12px;
+      line-height: 1.55;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Gift Reader View */
+    .px-reader-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #334155;
+    }
+
+    .px-reader-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border: 2px solid #09090b;
+      border-radius: 7px;
+      background: #e2e8f0;
+      color: #09090b;
+      font-size: 12px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 2.5px 2.5px 0 #09090b;
+    }
+
+    .px-reader-btn.gold {
+      background: #facc15;
+      color: #09090b;
+    }
+
+    .px-reader-btn.green {
+      background: #4ade80;
+      color: #052e16;
+    }
+
+    .px-reader-content {
+      padding: 16px 18px;
+      border: 2.5px solid #09090b;
+      border-radius: 10px;
+      background: #f8fbff;
+      color: #0f172a;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.75;
+      overflow-wrap: break-word;
+    }
+
+    .px-reader-content h1 { margin: 0 0 10px; font-size: 19px; line-height: 1.35; color: #0f172a; }
+    .px-reader-content h2 { margin: 18px 0 8px; padding-bottom: 5px; border-bottom: 2px solid #dbe7fb; font-size: 16px; color: #1e3a8a; }
+    .px-reader-content h3 { margin: 14px 0 5px; font-size: 14px; color: #0f172a; }
+    .px-reader-content p { margin: 0 0 8px; }
+    .px-reader-content blockquote { margin: 8px 0 10px; padding: 8px 12px; border-left: 4px solid #2563eb; background: #eff6ff; border-radius: 0 8px 8px 0; color: #1e293b; }
+    .px-reader-content ul, .px-reader-content ol { margin: 4px 0 10px; padding-left: 20px; }
+    .px-reader-content pre { margin: 8px 0 12px; padding: 11px 13px; border-radius: 8px; background: #0f172a; color: #e2e8f0; overflow-x: auto; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; }
+    .px-reader-content code { padding: 1px 5px; border-radius: 4px; background: #e2e8f0; color: #0f172a; font-family: var(--font-mono); font-size: 12px; }
+    .px-reader-content pre code { padding: 0; background: transparent; color: inherit; }
+    .px-reader-content hr { margin: 16px 0; border: 0; border-top: 1.5px dashed #cbd5e1; }
+    .px-reader-content table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; display: block; overflow-x: auto; }
+    .px-reader-content th, .px-reader-content td { border: 1px solid #cbd5e1; padding: 6px 9px; text-align: left; }
+    .px-reader-content th { background: #eff6ff; color: #1e3a8a; }
+
+    .px-modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-top: 3px solid #09090b;
+      background: #0b1120;
+    }
+
+    .px-modal-foot-note {
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 720px) {
+      .px-map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .star-reward-grid.grid-8 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .px-modal-body { padding: 12px; }
+      .px-modal-head { padding: 11px 13px; }
+      .px-modal-title { font-size: 15.5px; }
+      .px-map-card { padding: 9px 9px 10px; gap: 5px; }
+      .px-map-target { font-size: 14px; }
+      .px-map-title { font-size: 12px; }
+      .px-map-desc { font-size: 10.5px; line-height: 1.4; }
+      .gift-vault-banner { padding: 16px; }
+      .gift-vault-title { font-size: 16.5px; }
+    }
+
     /* ---------- Bottom-Right Pixel Code Agent Floating Promo ---------- */
     .ca-float {
       position: fixed;
@@ -2125,6 +2936,9 @@
       </a>
 
       <div class="header-actions">
+        <button type="button" class="btn-pixel-gift" data-open-gift-map>
+          🎁 礼包地图
+        </button>
         <button type="button" class="btn" id="open-star-modal-btn">
           💌 开发者寄语
         </button>
@@ -2206,24 +3020,24 @@
           </div>
         </div>
 
-        <div class="star-milestone-card dark" data-star-milestone>
+        <div class="star-milestone-card dark pixel-mode" data-star-milestone data-track-mode="full">
           <div class="star-milestone-top">
-            <span class="star-count-pill" data-star-count>⭐ 正在同步 Star 数…</span>
-            <span class="star-milestone-goal" data-star-goal>下一关：25 Stars 立即解锁「高频八股精选速查手册」</span>
+            <span class="star-count-pill" data-star-count>★ --</span>
+            <span class="star-milestone-goal" data-star-goal>LV.1–LV.8 · 像素关卡</span>
           </div>
           <div class="star-track-wrap">
             <div class="star-progress-track" aria-hidden="true">
-              <div class="star-progress-fill" data-star-bar style="width: 20%;"></div>
+              <div class="star-progress-fill" data-star-bar style="width: 12.5%;"></div>
             </div>
-            <div class="star-track-nodes" data-star-nodes aria-hidden="true">
-              <span class="star-track-node next" style="left: 26%;">25</span>
-              <span class="star-track-node" style="left: 52%;">60</span>
-              <span class="star-track-node" style="left: 74%;">80</span>
-              <span class="star-track-node" style="left: 96%;">150</span>
-            </div>
+            <div class="star-track-nodes" data-star-nodes aria-hidden="true"></div>
           </div>
-          <div class="star-reward-grid" data-star-rewards></div>
-          <p class="star-milestone-note" data-star-note>🎮 达成即发<strong>现成文档</strong>，开箱即用！快/难交替解锁，顺手点颗 Star 马上领第一本 ↓</p>
+          <div class="star-reward-grid grid-8" data-star-rewards></div>
+          <div class="px-track-action-row">
+            <p class="star-milestone-note" data-star-note>🎮 满星自动摘锁 · 点击关卡查看</p>
+            <button type="button" class="btn-pixel-gift" data-open-gift-map>
+              🗺️ 礼包地图
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -2354,9 +3168,38 @@
       </article>
     </section>
 
+    <!-- Bottom Pixel Gift Map Entry -->
+    <section class="gift-vault-section" aria-label="Star 成就礼包地图">
+      <div class="gift-vault-banner">
+        <div class="gift-vault-left">
+          <div class="gift-vault-chest" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" shape-rendering="crispEdges">
+              <rect x="3" y="8" width="18" height="12" fill="#92400e" />
+              <rect x="4" y="9" width="16" height="4" fill="#d97706" />
+              <rect x="4" y="14" width="16" height="5" fill="#b45309" />
+              <rect x="3" y="12" width="18" height="2" fill="#18181b" />
+              <rect x="10" y="11" width="4" height="4" fill="#fde047" />
+              <rect x="11" y="12" width="2" height="2" fill="#78350f" />
+              <rect x="5" y="6" width="14" height="2" fill="#b45309" />
+            </svg>
+          </div>
+          <div>
+            <span class="gift-vault-kicker">LV.1 → LV.8 · LOOT MAP</span>
+            <h2 class="gift-vault-title">Star 成就礼包地图</h2>
+            <p class="gift-vault-desc" id="vault-banner-desc">满星自动摘锁 · 领取求职资料</p>
+          </div>
+        </div>
+        <div class="gift-vault-actions">
+          <button type="button" class="btn-pixel-gift gift-vault-open-btn" data-open-gift-map>
+            🎮 进入地图
+          </button>
+        </div>
+      </div>
+    </section>
+
     <footer class="site-footer">
       <span>OfferBuddy 开源项目 · 祝每一位认真准备的同学都能拿下心仪 Offer 🎉 欢迎去 <a href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">GitHub 点亮 Star ⭐</a></span>
-      <span><a href="#prompt" data-jump="prompt">Step 01 使用提示词</a> · <a href="#resume" data-jump="resume">Step 02 写简历文案</a></span>
+      <span><a href="#prompt" data-jump="prompt">Step 01 使用提示词</a> · <a href="#resume" data-jump="resume">Step 02 写简历文案</a> · <a href="#gift-map" data-open-gift-map>礼包成就地图</a></span>
     </footer>
   </main>
 
@@ -2387,32 +3230,26 @@
             你好呀，欢迎来到 <strong>OfferBuddy</strong> 👋
           </p>
 
-          <div class="star-milestone-card" data-star-milestone>
+          <div class="star-milestone-card pixel-mode" data-star-milestone data-track-mode="compact">
             <div class="star-milestone-top">
-              <span class="star-count-pill" data-star-count>⭐ 正在同步 Star 数…</span>
-              <span class="star-milestone-goal" data-star-goal>下一关：25 Stars 立即解锁「高频八股精选速查手册」</span>
+              <span class="star-count-pill" data-star-count>★ --</span>
+              <span class="star-milestone-goal" data-star-goal>8 关像素地图</span>
             </div>
             <div class="star-track-wrap">
               <div class="star-progress-track" aria-hidden="true">
-                <div class="star-progress-fill" data-star-bar style="width: 20%;"></div>
+                <div class="star-progress-fill" data-star-bar style="width: 12.5%;"></div>
               </div>
-              <div class="star-track-nodes" data-star-nodes aria-hidden="true">
-                <span class="star-track-node next" style="left: 26%;">25</span>
-                <span class="star-track-node" style="left: 52%;">60</span>
-                <span class="star-track-node" style="left: 74%;">80</span>
-                <span class="star-track-node" style="left: 96%;">150</span>
-              </div>
+              <div class="star-track-nodes" data-star-nodes aria-hidden="true"></div>
             </div>
-            <div class="star-reward-grid" data-star-rewards></div>
-            <p class="star-milestone-note" data-star-note>🎮 达成即发<strong>现成文档</strong>，开箱即用，顺手点颗 Star 马上领第一本 🚀</p>
+            <div class="star-reward-grid grid-3" data-star-rewards></div>
+            <button type="button" class="px-mini-map-link" data-open-gift-map>
+              🗺️ 完整 8 关地图 →
+            </button>
           </div>
 
           <div class="heart-letter-box">
-            <p>
-              倾注<strong>数月心血</strong>打磨的开源成果，已附赠<strong>二开提示词</strong>与<strong>简历参考文案</strong>，希望能帮你顺利上岸 🚀
-            </p>
             <div class="star-plea-highlight">
-              ⭐ 如果对你有帮助，恳请花 2 秒点亮一颗 <strong>Star</strong>，这是我们持续维护的最大鼓励 ❤️
+              ⭐ 花 2 秒点亮 <strong>Star</strong>，一起解锁下一关资料包 ❤️
             </div>
           </div>
 
@@ -2432,6 +3269,60 @@
             复制仓库链接（浏览器/电脑打开点 Star）
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pixel Achievement Map & Gift Vault Modal -->
+  <div class="px-modal-backdrop" id="gift-map-modal" role="dialog" aria-modal="true" aria-labelledby="gift-map-title">
+    <div class="px-modal-window">
+      <div class="px-modal-head">
+        <div class="px-modal-head-row">
+          <div class="px-modal-title-group">
+            <span aria-hidden="true" style="font-size:24px;">🏆</span>
+            <div>
+              <h2 class="px-modal-title" id="gift-map-title">LOOT MAP · 成就关卡</h2>
+              <p class="px-modal-sub">LV.1–LV.8 · 满星自动摘锁</p>
+            </div>
+          </div>
+          <button type="button" class="px-modal-close" id="gift-map-close" aria-label="关闭礼包地图">×</button>
+        </div>
+        <div class="px-hud-bar">
+          <span class="px-hud-pill" id="px-hud-stars">★ --</span>
+          <span class="px-hud-pill green" id="px-hud-unlocked">0 / 8</span>
+          <div class="px-hud-meter" aria-hidden="true">
+            <div class="px-hud-fill" id="px-hud-fill" style="width: 12.5%;"></div>
+          </div>
+          <span style="font-size:11.5px;color:#fde047;font-weight:900;" id="px-hud-next">SYNC…</span>
+        </div>
+      </div>
+
+      <div class="px-modal-body" id="px-modal-body">
+        <div id="px-map-view">
+          <div class="px-map-grid" id="px-map-grid"></div>
+          <div class="px-map-tip-bar">
+            <span id="px-map-status-tip">🟢 点亮即领 · 🔒 差星解锁</span>
+            <a class="px-reader-btn gold" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
+              ⭐ 点亮 Star
+            </a>
+          </div>
+        </div>
+
+        <div id="px-reader-view" style="display:none;">
+          <div class="px-reader-bar">
+            <button type="button" class="px-reader-btn" id="px-back-to-map">← 地图</button>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button type="button" class="px-reader-btn" id="px-copy-gift">📋 复制</button>
+              <a class="px-reader-btn green" id="px-download-gift" href="#" download>⬇ 下载 .md</a>
+            </div>
+          </div>
+          <div class="px-reader-content" id="px-reader-content"></div>
+        </div>
+      </div>
+
+      <div class="px-modal-foot">
+        <span class="px-modal-foot-note">GITHUB LIVE · 5MIN CACHE</span>
+        <button type="button" class="px-reader-btn" id="gift-map-copy-link">复制链接</button>
       </div>
     </div>
   </div>
@@ -2784,105 +3675,419 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
       const REPO_URL = "https://github.com/nickhuuu/OfferBuddy";
       const STAR_CACHE_KEY = "offerbuddy_star_count_cache_v1";
       const NUDGE_DISMISS_KEY = "offerbuddy_copy_nudge_dismissed_v1";
-      const MILESTONES = [
-        { target: 25, short: "25", reward: "高频八股精选速查手册", tag: "⚡ 轻松拿", pos: 26 },
-        { target: 60, short: "60", reward: "23,000+ 真题分类题库包", tag: "📦 大合集", pos: 52 },
-        { target: 80, short: "80", reward: "56 大高频场景追问速通表", tag: "⚡ 再 +20", pos: 74 },
-        { target: 150, short: "150", reward: "离线知识图谱 + 复盘模板", tag: "👑 终极版", pos: 96 },
+      const DEFAULT_MILESTONES = [
+        {
+          stage: 1, code: "LV.1", target: 25, title: "高频八股精选速查手册", short: "八股速查", tag: "破冰礼", icon: "book",
+          desc: "从图谱 23,013 道真题中精选 7 大技术方向 84 道带参考答案的高频八股题。",
+          file: "./gifts/stage01-bagu-cheatsheet.md", fileName: "OfferBuddy-LV1-高频八股精选速查手册.md", ready: true, sizeLabel: "41 KB · 84 题",
+        },
+        {
+          stage: 2, code: "LV.2", target: 50, title: "项目深挖话术 & 追问拆解卡", short: "深挖话术", tag: "小冲刺", icon: "sword",
+          desc: "用 STAR + 取舍/边界/故障兜底框架拆解项目追问，达标后同步开放。",
+          file: "./gifts/stage02-project-deepdive.md", fileName: "OfferBuddy-LV2-项目深挖话术拆解卡.md", ready: false, sizeLabel: "达标后发放",
+        },
+        {
+          stage: 3, code: "LV.3", target: 90, title: "23,013+ 真题分类题库精选包", short: "真题精选", tag: "大礼包", icon: "chest",
+          desc: "内含全量题库岗位分布统计 + 8 大岗位 160 道项目与八股精选问答。",
+          file: "./gifts/stage03-question-pack.md", fileName: "OfferBuddy-LV3-真题分类题库精选包.md", ready: true, sizeLabel: "77 KB · 160 题",
+        },
+        {
+          stage: 4, code: "LV.4", target: 120, title: "AI 面试官复盘 Prompt 合集", short: "Prompt包", tag: "快档 +30", icon: "scroll",
+          desc: "复制即用的 AI 模拟追问、逐字稿复盘与表达压缩提示词合集。",
+          file: "./gifts/stage04-ai-prompts.md", fileName: "OfferBuddy-LV4-AI面试官复盘Prompt合集.md", ready: false, sizeLabel: "达标后发放",
+        },
+        {
+          stage: 5, code: "LV.5", target: 170, title: "56 大高频业务场景追问速通表", short: "56场景", tag: "进阶礼", icon: "map",
+          desc: "完整导出 Scene Graph 56 个业务场景的简历线索、考察焦点与典型链路。",
+          file: "./gifts/stage05-56-scenes.md", fileName: "OfferBuddy-LV5-56大业务场景追问速通表.md", ready: true, sizeLabel: "56 KB · 56 场景",
+        },
+        {
+          stage: 6, code: "LV.6", target: 220, title: "分方向简历二开与量化改写模板", short: "简历模板", tag: "稳步档", icon: "gem",
+          desc: "覆盖后端 / AI Agent / 全栈方向的简历重写句式与面试讲法。",
+          file: "./gifts/stage06-resume-templates.md", fileName: "OfferBuddy-LV6-分方向简历二开改写模板.md", ready: false, sizeLabel: "达标后发放",
+        },
+        {
+          stage: 7, code: "LV.7", target: 300, title: "算法手撕模板 & 边界自测清单", short: "手撕清单", tag: "大里程碑", icon: "shield",
+          desc: "四语言 ACM 快读模板 + 内置 6 道高频判题题目、示例与 Python 参考解。",
+          file: "./gifts/stage07-coding-checklist.md", fileName: "OfferBuddy-LV7-算法手撕模板与自测清单.md", ready: true, sizeLabel: "7 KB · 6 题+模板",
+        },
+        {
+          stage: 8, code: "LV.8", target: 400, title: "离线知识图谱索引 & 复盘全套包", short: "终极图谱", tag: "终极包", icon: "crown",
+          desc: "全部 263 个知识点定义、核心拷打问、前置依赖边与通用复盘记录表。",
+          file: "./gifts/stage08-graph-atlas.md", fileName: "OfferBuddy-LV8-离线知识图谱索引与复盘表.md", ready: true, sizeLabel: "46 KB · 263 考点",
+        },
       ];
+
+      let MILESTONES = DEFAULT_MILESTONES.slice();
+      let currentStars = null;
+      let currentGiftText = "";
+
+      function pixelLockSvg(color, hole) {
+        const c = color || "#94a3b8";
+        const h = hole || "#0f172a";
+        return `<svg class="px-icon-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="5" y="2" width="6" height="2" fill="${c}"/>
+          <rect x="4" y="4" width="2" height="3" fill="${c}"/>
+          <rect x="10" y="4" width="2" height="3" fill="${c}"/>
+          <rect x="3" y="7" width="10" height="7" fill="${c}"/>
+          <rect x="4" y="8" width="8" height="5" fill="${c}" opacity="0.88"/>
+          <rect x="7" y="9" width="2" height="3" fill="${h}"/>
+        </svg>`;
+      }
+
+      function pixelUnlockSvg(color) {
+        const c = color || "#4ade80";
+        return `<svg class="px-icon-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="5" y="1" width="6" height="2" fill="${c}"/>
+          <rect x="4" y="3" width="2" height="2" fill="${c}"/>
+          <rect x="10" y="3" width="2" height="4" fill="${c}"/>
+          <rect x="3" y="7" width="10" height="7" fill="${c}"/>
+          <rect x="6" y="10" width="2" height="2" fill="#052e16"/>
+          <rect x="8" y="9" width="2" height="2" fill="#052e16"/>
+          <rect x="10" y="8" width="1" height="2" fill="#052e16"/>
+        </svg>`;
+      }
+
+      function pixelChestSvg() {
+        return `<svg class="px-icon-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="3" y="4" width="10" height="2" fill="#fde047"/>
+          <rect x="2" y="6" width="12" height="7" fill="#f59e0b"/>
+          <rect x="2" y="8" width="12" height="2" fill="#18181b"/>
+          <rect x="7" y="7" width="2" height="3" fill="#fef08a"/>
+        </svg>`;
+      }
 
       function getNextMilestone(stars) {
         for (const m of MILESTONES) {
           if (stars < m.target) return m;
         }
-        const next = Math.ceil((stars + 1) / 50) * 50;
-        return { target: next, short: String(next), reward: "新一期现成求职资料包", tag: "🎁 加餐", pos: 100 };
+        const next = Math.ceil((stars + 1) / 100) * 100;
+        return {
+          stage: MILESTONES.length + 1,
+          code: "MAX+",
+          target: next,
+          title: "新一期定制求职资料包",
+          short: "加餐包",
+          tag: "加餐",
+          ready: false,
+          desc: "全 8 关已通关，继续解锁新一期加餐包！",
+        };
       }
 
-      // Piece-wise visual fill for alternating easy-hard-easy-hard game pass pacing (25/60/80/150)
       function getVisualProgressPct(stars) {
-        if (stars === null || stars === undefined) return 20;
+        if (stars === null || stars === undefined) return 12.5;
         if (stars <= 0) return 0;
-        const stops = [
-          { val: 0, pct: 0 },
-          { val: 25, pct: 26 },
-          { val: 60, pct: 52 },
-          { val: 80, pct: 74 },
-          { val: 150, pct: 96 },
-        ];
-        for (let i = 1; i < stops.length; i++) {
-          if (stars <= stops[i].val) {
-            const prev = stops[i - 1];
-            const cur = stops[i];
-            return Math.round(prev.pct + ((stars - prev.val) / (cur.val - prev.val)) * (cur.pct - prev.pct));
+        const count = MILESTONES.length;
+        for (let i = 0; i < count; i++) {
+          const prevVal = i === 0 ? 0 : MILESTONES[i - 1].target;
+          const curVal = MILESTONES[i].target;
+          if (stars <= curVal) {
+            const prevPct = (i / count) * 100;
+            const curPct = ((i + 1) / count) * 100;
+            return Math.round(prevPct + ((stars - prevVal) / (curVal - prevVal)) * (curPct - prevPct));
           }
         }
         return 100;
       }
 
+      function getStageWindowForCompact(stars) {
+        if (MILESTONES.length <= 3) return MILESTONES;
+        const s = stars === null ? 0 : stars;
+        let nextIdx = MILESTONES.findIndex((m) => s < m.target);
+        if (nextIdx === -1) nextIdx = MILESTONES.length - 1;
+        let start = Math.max(0, nextIdx - 1);
+        if (start + 3 > MILESTONES.length) start = MILESTONES.length - 3;
+        return MILESTONES.slice(start, start + 3);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderSimpleMarkdown(md) {
+        const lines = String(md || "").replace(/\r\n?/g, "\n").split("\n");
+        let html = "";
+        let inCode = false;
+        let inList = false;
+        let inTable = false;
+        const inlineFmt = (s) =>
+          escapeHtml(s)
+            .replace(/`([^`]+)`/g, "<code>$1</code>")
+            .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+            .replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noreferrer" style="color:#2563eb;text-decoration:underline;">$1</a>');
+
+        const closeList = () => { if (inList) { html += "</ul>"; inList = false; } };
+        const closeTable = () => { if (inTable) { html += "</tbody></table>"; inTable = false; } };
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          if (line.startsWith("```")) {
+            closeList(); closeTable();
+            if (!inCode) { html += "<pre><code>"; inCode = true; }
+            else { html += "</code></pre>"; inCode = false; }
+            continue;
+          }
+          if (inCode) { html += escapeHtml(line) + "\n"; continue; }
+          const trimmed = line.trim();
+          if (!trimmed) { closeList(); closeTable(); continue; }
+          if (/^---+$/.test(trimmed)) { closeList(); closeTable(); html += "<hr>"; continue; }
+          if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
+            closeList();
+            const cells = trimmed.slice(1, -1).split("|").map((c) => c.trim());
+            if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
+            if (!inTable) {
+              inTable = true;
+              html += "<table><thead><tr>" + cells.map((c) => `<th>${inlineFmt(c)}</th>`).join("") + "</tr></thead><tbody>";
+            } else {
+              html += "<tr>" + cells.map((c) => `<td>${inlineFmt(c)}</td>`).join("") + "</tr>";
+            }
+            continue;
+          } else {
+            closeTable();
+          }
+          if (trimmed.startsWith("### ")) { closeList(); html += `<h3>${inlineFmt(trimmed.slice(4))}</h3>`; continue; }
+          if (trimmed.startsWith("## ")) { closeList(); html += `<h2>${inlineFmt(trimmed.slice(3))}</h2>`; continue; }
+          if (trimmed.startsWith("# ")) { closeList(); html += `<h1>${inlineFmt(trimmed.slice(2))}</h1>`; continue; }
+          if (trimmed.startsWith("> ")) { closeList(); html += `<blockquote>${inlineFmt(trimmed.slice(2))}</blockquote>`; continue; }
+          if (/^[-*]\s+/.test(trimmed) || /^\d+\.\s+/.test(trimmed)) {
+            if (!inList) { html += "<ul>"; inList = true; }
+            html += `<li>${inlineFmt(trimmed.replace(/^([-*]|\d+\.)\s+/, ""))}</li>`;
+            continue;
+          }
+          closeList();
+          html += `<p>${inlineFmt(trimmed)}</p>`;
+        }
+        if (inCode) html += "</code></pre>";
+        closeList();
+        closeTable();
+        return html;
+      }
+
+      const giftModal = document.getElementById("gift-map-modal");
+      const mapView = document.getElementById("px-map-view");
+      const readerView = document.getElementById("px-reader-view");
+      const readerContent = document.getElementById("px-reader-content");
+      const downloadGiftBtn = document.getElementById("px-download-gift");
+      const mapStatusTip = document.getElementById("px-map-status-tip");
+
+      function showMapView() {
+        if (mapView) mapView.style.display = "";
+        if (readerView) readerView.style.display = "none";
+      }
+
+      function openGiftModal() {
+        showMapView();
+        renderGiftMap(currentStars);
+        giftModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeGiftModal() {
+        giftModal.classList.remove("open");
+        if (!document.getElementById("star-appeal-modal").classList.contains("open")) {
+          document.body.style.overflow = "";
+        }
+      }
+
+      async function openGiftReader(m) {
+        if (!m.ready) {
+          showToast(`🎉 ${m.code} 已达标！这份资料作者正在整理上传中，稍后再来看看~`);
+          if (mapStatusTip) {
+            mapStatusTip.textContent = `🎉 「${m.title}」已达到 ${m.target}★ 目标，作者正在用 AI 整理上架，敬请期待！`;
+          }
+          return;
+        }
+        mapView.style.display = "none";
+        readerView.style.display = "";
+        readerContent.innerHTML = `<p style="text-align:center;padding:24px;color:#475569;">⏳ 正在打开「${escapeHtml(m.title)}」…</p>`;
+        downloadGiftBtn.href = m.file;
+        downloadGiftBtn.setAttribute("download", m.fileName || "offerbuddy-gift.md");
+        currentGiftText = "";
+        try {
+          const res = await fetch(m.file);
+          if (!res.ok) throw new Error("load failed");
+          const md = await res.text();
+          currentGiftText = md;
+          readerContent.innerHTML = renderSimpleMarkdown(md);
+          document.getElementById("px-modal-body").scrollTop = 0;
+        } catch (_) {
+          readerContent.innerHTML = `<p style="color:#b91c1c;">在线预览暂未加载成功（若在本地双击 file:// 打开，请直接点上方「⬇ 下载 .md」或访问 GitHub Pages 线上版阅读）。</p>`;
+        }
+      }
+
+      function handleStageClick(m, btnEl) {
+        const stars = currentStars === null ? -1 : currentStars;
+        const unlocked = stars >= m.target;
+        if (unlocked) {
+          if (!giftModal.classList.contains("open")) openGiftModal();
+          openGiftReader(m);
+        } else {
+          if (btnEl) {
+            btnEl.classList.remove("locked-shake");
+            void btnEl.offsetWidth;
+            btnEl.classList.add("locked-shake");
+          }
+          const remain = currentStars === null ? m.target : Math.max(1, m.target - currentStars);
+          const msg = `🔒 ${m.code} 还差 ${remain} 颗 Star 摘锁，点亮 Star 帮大家一起解锁「${m.title}」`;
+          showToast(msg);
+          if (mapStatusTip) mapStatusTip.textContent = msg;
+        }
+      }
+
       function renderRewardTrack(stars) {
         const nextMs = stars === null ? MILESTONES[0] : getNextMilestone(stars);
-        const nodesHtml = MILESTONES.map((m) => {
-          const unlocked = stars !== null && stars >= m.target;
-          const isNext = !unlocked && m.target === nextMs.target;
-          const cls = unlocked ? "unlocked" : isNext ? "next" : "";
-          const label = unlocked ? "✓" : m.short;
-          return `<span class="star-track-node ${cls}" style="left:${m.pos}%;">${label}</span>`;
-        }).join("");
-
-        const rewardsHtml = MILESTONES.map((m) => {
-          const unlocked = stars !== null && stars >= m.target;
-          const isNext = !unlocked && m.target === nextMs.target;
-          const cls = unlocked ? "unlocked" : isNext ? "next" : "";
-          const badge = unlocked
-            ? "✓ 已解锁"
-            : isNext
-              ? (stars !== null ? `🔥 还差 ${Math.max(0, m.target - stars)} 颗` : m.tag)
-              : `🔒 ${m.tag}`;
-          return `
-            <div class="star-reward-item ${cls}">
-              <span class="star-reward-badge">${badge}</span>
-              <span class="star-reward-target">${m.target} Stars</span>
-              <span class="star-reward-title">${m.reward}</span>
-            </div>
-          `;
-        }).join("");
+        const count = MILESTONES.length;
 
         document.querySelectorAll("[data-star-milestone]").forEach((card) => {
+          const isCompact = card.dataset.trackMode === "compact";
           const nodesEl = card.querySelector("[data-star-nodes]");
           const rewardsEl = card.querySelector("[data-star-rewards]");
-          if (nodesEl) nodesEl.innerHTML = nodesHtml;
-          if (rewardsEl) rewardsEl.innerHTML = rewardsHtml;
+
+          if (nodesEl) {
+            nodesEl.innerHTML = MILESTONES.map((m, i) => {
+              const unlocked = stars !== null && stars >= m.target;
+              const isNext = !unlocked && m.target === nextMs.target;
+              const cls = unlocked ? "unlocked" : isNext ? "next" : "";
+              const left = Math.round(((i + 0.5) / count) * 100);
+              return `<span class="star-track-node ${cls}" style="left:${left}%;min-width:26px;height:20px;font-size:9.5px;padding:0 4px;">${unlocked ? "✓" : m.target}</span>`;
+            }).join("");
+          }
+
+          if (rewardsEl) {
+            const list = isCompact ? getStageWindowForCompact(stars) : MILESTONES;
+            rewardsEl.innerHTML = "";
+            list.forEach((m) => {
+              const unlocked = stars !== null && stars >= m.target;
+              const isNext = !unlocked && m.target === nextMs.target;
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = `px-stage-btn ${isCompact ? "light" : ""} ${unlocked ? "unlocked" : isNext ? "next" : ""}`;
+              const icon = unlocked
+                ? (m.ready ? pixelUnlockSvg(isCompact ? "#15803d" : "#4ade80") : pixelChestSvg())
+                : pixelLockSvg(isNext ? (isCompact ? "#b45309" : "#facc15") : (isCompact ? "#475569" : "#94a3b8"));
+              const stateText = unlocked
+                ? (m.ready ? "🎁 领取" : "整理中")
+                : isNext
+                  ? (stars !== null ? `-${Math.max(0, m.target - stars)}★` : `NEXT`)
+                  : `🔒 LOCK`;
+              btn.innerHTML = `
+                <div class="px-stage-head">
+                  <span class="px-stage-code">${m.code}</span>
+                  ${icon}
+                </div>
+                <span class="px-stage-stars">${m.target}★</span>
+                <span class="px-stage-title">${m.short}</span>
+                <span class="px-stage-state">${stateText}</span>
+              `;
+              btn.addEventListener("click", () => handleStageClick(m, btn));
+              rewardsEl.appendChild(btn);
+            });
+          }
         });
       }
 
-      // Render static checkpoint structure immediately before live API returns
-      renderRewardTrack(null);
+      function renderGiftMap(stars) {
+        const grid = document.getElementById("px-map-grid");
+        const hudStars = document.getElementById("px-hud-stars");
+        const hudUnlocked = document.getElementById("px-hud-unlocked");
+        const hudFill = document.getElementById("px-hud-fill");
+        const hudNext = document.getElementById("px-hud-next");
+        if (!grid) return;
 
-      let currentMilestoneText = "现成求职资料包";
+        const unlockedCount = stars === null ? 0 : MILESTONES.filter((m) => stars >= m.target).length;
+        const nextMs = stars === null ? MILESTONES[0] : getNextMilestone(stars);
+        const pct = Math.max(4, Math.min(100, getVisualProgressPct(stars)));
+
+        if (hudStars) hudStars.textContent = stars === null ? "★ 同步中…" : `★ ${stars} Stars`;
+        if (hudUnlocked) hudUnlocked.textContent = `已解锁 ${unlockedCount} / ${MILESTONES.length} 关`;
+        if (hudFill) hudFill.style.width = `${pct}%`;
+        if (hudNext) {
+          hudNext.textContent = stars === null
+            ? "等待实时数据…"
+            : `距下一关 ${nextMs.target}★ 还差 ${Math.max(0, nextMs.target - stars)} 颗`;
+        }
+
+        grid.innerHTML = "";
+        MILESTONES.forEach((m) => {
+          const unlocked = stars !== null && stars >= m.target;
+          const isNext = !unlocked && m.target === nextMs.target;
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = `px-map-card ${unlocked ? "unlocked" : isNext ? "next" : ""} ${unlocked && !m.ready ? "pending" : ""}`;
+          const stampIcon = unlocked
+            ? (m.ready ? pixelUnlockSvg("#052e16") : pixelChestSvg())
+            : pixelLockSvg(isNext ? "#18181b" : "#94a3b8", isNext ? "#fde047" : "#0f172a");
+          const ctaText = unlocked
+            ? (m.ready ? `🎁 领取` : "✓ 整理中")
+            : isNext
+              ? (stars !== null ? `-${Math.max(0, m.target - stars)}★` : `🎯 NEXT`)
+              : `🔒 ${m.target}★`;
+          card.innerHTML = `
+            <div class="px-map-top">
+              <span class="px-map-lv">${m.code}</span>
+              <span class="px-map-lock-stamp">${stampIcon}</span>
+            </div>
+            <div class="px-map-target">${m.target}★</div>
+            <div class="px-map-title">${m.short}</div>
+            <div class="px-map-cta">${ctaText}</div>
+          `;
+          card.addEventListener("click", () => handleStageClick(m, card));
+          grid.appendChild(card);
+        });
+      }
+
+      renderRewardTrack(null);
+      renderGiftMap(null);
+
+      let currentMilestoneText = "解锁更多求职礼包";
       function renderStarProgress(stars) {
+        currentStars = stars;
         const ms = getNextMilestone(stars);
         const remain = Math.max(0, ms.target - stars);
         const pct = Math.max(6, Math.min(100, getVisualProgressPct(stars)));
-        currentMilestoneText = `还差 ${remain} 颗 Star 解锁「${ms.reward}」`;
+        const unlockedCount = MILESTONES.filter((m) => stars >= m.target).length;
+        currentMilestoneText = `再差 ${remain} 颗解锁「${ms.title}」`;
 
         renderRewardTrack(stars);
+        renderGiftMap(stars);
 
         document.querySelectorAll("[data-star-milestone]").forEach((card) => {
           const countEl = card.querySelector("[data-star-count]");
           const goalEl = card.querySelector("[data-star-goal]");
           const barEl = card.querySelector("[data-star-bar]");
           const noteEl = card.querySelector("[data-star-note]");
-          if (countEl) countEl.textContent = `🏆 当前 ${stars} Stars`;
-          if (goalEl) goalEl.textContent = `🔥 再差 ${remain} 颗，直接发「${ms.reward}」`;
+          if (countEl) countEl.textContent = `★ ${stars}`;
+          if (goalEl) goalEl.textContent = `${unlockedCount}/${MILESTONES.length} 已解锁 · 下一关 -${remain}★`;
           if (barEl) barEl.style.width = `${pct}%`;
-          if (noteEl) noteEl.textContent = `🎮 达成即发现成文档/题库，开箱即用，顺手点亮一颗马上解锁！`;
+          if (noteEl) noteEl.textContent = `🎮 点亮关卡直接领取 · 差 ${remain}★ 解锁 ${ms.short}`;
         });
+
+        const vaultDesc = document.getElementById("vault-banner-desc");
+        if (vaultDesc) {
+          vaultDesc.textContent = `★ ${stars} · 已解锁 ${unlockedCount}/${MILESTONES.length} · 下一关 ${ms.short} -${remain}★`;
+        }
 
         const nudgeDesc = document.getElementById("copy-nudge-desc");
         if (nudgeDesc) {
-          nudgeDesc.textContent = `当前 ${stars}/${ms.target} Stars，顺手点颗 Star，${currentMilestoneText} ✨`;
+          nudgeDesc.textContent = `当前 ${stars}/${ms.target} Stars（已解锁 ${unlockedCount} 关），顺手点颗 Star，${currentMilestoneText} ✨`;
         }
+      }
+
+      async function loadMilestonesConfig() {
+        try {
+          const res = await fetch("./milestones.json");
+          if (!res.ok) return;
+          const data = await res.json();
+          if (Array.isArray(data.milestones) && data.milestones.length) {
+            MILESTONES = data.milestones;
+            if (currentStars !== null) renderStarProgress(currentStars);
+            else { renderRewardTrack(null); renderGiftMap(null); }
+          }
+        } catch (_) { /* keep inline fallback */ }
       }
 
       async function loadLiveStars() {
@@ -2908,13 +4113,14 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
             return;
           }
         } catch (_) {
-          // Keep graceful static milestone fallback when API is rate-limited/unavailable
+          // Graceful fallback when GitHub API is rate-limited
           document.querySelectorAll("[data-star-count]").forEach((el) => {
-            el.textContent = "⭐ GitHub 开源项目";
+            el.textContent = "⭐ 实时 Star 暂不可用";
           });
         }
       }
-      loadLiveStars();
+
+      loadMilestonesConfig().then(loadLiveStars);
 
       // Detect mobile / in-app browsers (WeChat, Xiaohongshu, Douyin, QQ, Weibo)
       const ua = navigator.userAgent || "";
@@ -3005,12 +4211,41 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
 
       document.getElementById("open-star-modal-btn").addEventListener("click", openModal);
       document.getElementById("star-modal-close").addEventListener("click", closeModal);
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+
+      // Gift Achievement Map modal bindings
+      document.querySelectorAll("[data-open-gift-map]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (modal.classList.contains("open")) closeModal();
+          openGiftModal();
+        });
+      });
+      document.getElementById("gift-map-close").addEventListener("click", closeGiftModal);
+      giftModal.addEventListener("click", (e) => {
+        if (e.target === giftModal) closeGiftModal();
+      });
+      document.getElementById("px-back-to-map").addEventListener("click", showMapView);
+      document.getElementById("px-copy-gift").addEventListener("click", function () {
+        if (!currentGiftText) { showToast("请先等待内容加载完成或点击下载"); return; }
+        copyText(currentGiftText, this, "✓ 已复制礼包全文 Markdown");
+      });
+      document.getElementById("gift-map-copy-link").addEventListener("click", function () {
+        handleCopyRepoLink(this);
       });
 
-      // Always open the developer note / Star appeal modal on every page load
-      openModal();
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (giftModal.classList.contains("open")) closeGiftModal();
+          else if (modal.classList.contains("open")) closeModal();
+        }
+      });
+
+      // Open gift map directly if URL hash requests it; otherwise open Star appeal modal on load
+      if (window.location.hash === "#gift-map") {
+        openGiftModal();
+      } else {
+        openModal();
+      }
 
       // Pixel Code Agent Floating Widget Interactions (collapse + tactile click burst)
       const caFloat = document.getElementById("ca-float");

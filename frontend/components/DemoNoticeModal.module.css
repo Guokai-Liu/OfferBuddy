@@ -5,57 +5,49 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  background: rgba(15, 23, 42, 0.56);
-  backdrop-filter: blur(4px);
+  padding: 16px;
+  background: rgba(5, 8, 20, 0.68);
+  backdrop-filter: blur(5px);
 }
 
 .modal {
   position: relative;
-  width: min(464px, 100%);
+  width: min(490px, 100%);
   overflow: hidden;
-  border: 2px solid #18181b;
-  border-radius: 18px;
-  background: #ffffff;
-  box-shadow:
-    0 28px 64px -18px rgba(15, 23, 42, 0.55),
-    0 0 0 3px rgba(250, 204, 21, 0.35);
+  border: 3px solid #09090b;
+  border-radius: 14px;
+  background: #0f172a;
+  color: #f8fafc;
+  box-shadow: 7px 7px 0 #09090b, 0 0 0 2px #facc15;
+  font-family: var(--offer-mono), "Microsoft YaHei", sans-serif;
 }
 
 .hazardStripe {
-  height: 11px;
+  height: 9px;
   background: repeating-linear-gradient(
     -45deg,
     #facc15 0px,
-    #facc15 11px,
-    #18181b 11px,
-    #18181b 22px
+    #facc15 10px,
+    #09090b 10px,
+    #09090b 20px
   );
 }
 
 .header {
-  position: relative;
-  padding: 20px 22px 18px;
-  border-bottom: 2px solid #18181b;
+  padding: 14px 16px 14px;
+  border-bottom: 3px solid #09090b;
   background:
-    radial-gradient(circle at 2px 2px, rgba(24, 24, 27, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 2px 2px, rgba(9, 9, 11, 0.1) 1px, transparent 1px),
     linear-gradient(180deg, #fde047 0%, #facc15 100%);
-  background-size: 8px 8px, 100% 100%;
+  background-size: 7px 7px, 100% 100%;
 }
 
 .rivetRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.rivet {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: #a16207;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 1px 1px rgba(0, 0, 0, 0.45);
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .wipTag {
@@ -63,14 +55,13 @@
   align-items: center;
   gap: 6px;
   padding: 2px 9px;
-  border: 1.5px solid #18181b;
-  border-radius: 4px;
-  background: #18181b;
+  border: 2px solid #09090b;
+  border-radius: 5px;
+  background: #09090b;
   color: #fde047;
-  font-family: var(--offer-mono);
   font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
 }
 
 .wipDot {
@@ -79,7 +70,26 @@
   border-radius: 999px;
   background: #facc15;
   box-shadow: 0 0 6px #facc15;
-  animation: ledBlink 1.3s steps(2, start) infinite;
+  animation: ledBlink 1.2s steps(2, start) infinite;
+}
+
+.closeIcon {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #09090b;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #09090b;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #09090b;
+}
+
+.closeIcon:hover {
+  background: #ff2a85;
+  color: #ffffff;
 }
 
 @keyframes ledBlink {
@@ -90,29 +100,30 @@
 .ledBoard {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 13px 16px;
-  border: 2px solid #18181b;
-  border-radius: 12px;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 2.5px solid #09090b;
+  border-radius: 10px;
   background:
-    radial-gradient(circle at center, rgba(250, 204, 21, 0.09) 1px, transparent 1.2px),
+    radial-gradient(circle at center, rgba(250, 204, 21, 0.1) 1px, transparent 1.2px),
     linear-gradient(180deg, #1c1917 0%, #09090b 100%);
   background-size: 4px 4px, 100% 100%;
-  box-shadow:
-    inset 0 2px 10px rgba(0, 0, 0, 0.75),
-    0 2px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 
 .warnBadge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
-  border-radius: 10px;
-  background: #facc15;
-  color: #18181b;
+  border: 2px solid #09090b;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
+  color: #09090b;
+  font-size: 22px;
+  font-weight: 900;
   box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
 }
 
@@ -120,121 +131,232 @@
   min-width: 0;
 }
 
-/* 像素灯珠感标题：用微点阵遮罩 + 暖黄 LED 发光模拟一颗颗灯珠拼出的施工警示字 */
 .ledTitle {
   margin: 0;
-  font-family: var(--offer-mono), "Microsoft YaHei", sans-serif;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 900;
   line-height: 1.2;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   color: #fde047;
-  text-shadow:
-    0 0 8px rgba(250, 204, 21, 0.7),
-    0 0 18px rgba(245, 158, 11, 0.38);
-  -webkit-mask-image: radial-gradient(circle, #000000 62%, rgba(0, 0, 0, 0.16) 76%);
-  mask-image: radial-gradient(circle, #000000 62%, rgba(0, 0, 0, 0.16) 76%);
-  -webkit-mask-size: 3px 3px;
-  mask-size: 3px 3px;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.65);
 }
 
 .ledSub {
   margin-top: 3px;
-  font-family: var(--offer-mono);
   font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: rgba(253, 224, 71, 0.72);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #7dd3fc;
 }
 
 .body {
-  padding: 20px 22px 22px;
-  background: #ffffff;
+  padding: 15px 16px 16px;
+  background:
+    radial-gradient(circle at 2px 2px, rgba(148, 163, 184, 0.14) 1px, transparent 1.2px),
+    linear-gradient(180deg, #0f172a 0%, #111827 100%);
+  background-size: 14px 14px, 100% 100%;
 }
 
-.message {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.75;
-  color: #334155;
-}
-
-.message + .message {
-  margin-top: 6px;
-}
-
-.messageWarn {
-  margin: 8px 0 0;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.6;
-  color: #dc2626;
-}
-
-.starHint {
-  margin: 16px 0 0;
-  padding: 10px 12px;
-  border: 1px solid #e2e8f0;
+.lootPanel {
+  padding: 12px;
+  border: 2.5px solid #334155;
   border-radius: 10px;
-  background: #f8fafc;
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.5;
-  text-align: center;
-  color: #475569;
+  background: rgba(2, 6, 23, 0.72);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.06);
 }
 
-.actions {
+.lootHud {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 8px;
 }
 
-.btnPrimary {
-  display: inline-flex;
+.lootPill {
+  padding: 2px 9px;
+  border: 1.5px solid #facc15;
+  border-radius: 5px;
+  background: rgba(250, 204, 21, 0.18);
+  color: #fde047;
+  font-size: 12.5px;
+  font-weight: 900;
+}
+
+.lootCount {
+  padding: 2px 8px;
+  border: 1.5px solid #4ade80;
+  border-radius: 5px;
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.lootNext {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #bae6fd;
+}
+
+.lootBar {
+  height: 11px;
+  margin: 10px 0 11px;
+  border: 2px solid #09090b;
+  border-radius: 4px;
+  background: #1e293b;
+  overflow: hidden;
+}
+
+.lootFill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #facc15 0px,
+    #facc15 9px,
+    #fb923c 9px,
+    #fb923c 13px
+  );
+  transition: width 450ms ease;
+}
+
+.lootGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stageChip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 8px;
+  border: 2.5px solid #334155;
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 #020617;
+}
+
+.stageUnlocked {
+  border-color: #22c55e;
+  background: linear-gradient(180deg, #14532d 0%, #052e16 100%);
+  color: #ecfdf5;
+}
+
+.stageNext {
+  border-color: #facc15;
+  background: linear-gradient(180deg, #713f12 0%, #451a03 100%);
+  color: #fefce8;
+}
+
+.stageLocked {
+  border-color: #475569;
+  background:
+    repeating-linear-gradient(-45deg, rgba(2, 6, 23, 0.25) 0 5px, transparent 5px 10px),
+    linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #94a3b8;
+}
+
+.stageTop {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  min-width: 132px;
-  min-height: 40px;
-  padding: 8px 22px;
-  border: 1.5px solid #18181b;
-  border-radius: 10px;
+  justify-content: space-between;
+}
+
+.stageCode {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(9, 9, 11, 0.55);
+  font-size: 9.5px;
+  font-weight: 900;
+}
+
+.stageUnlocked .stageCode {
+  background: #22c55e;
+  color: #052e16;
+}
+
+.stageNext .stageCode {
   background: #facc15;
-  color: #18181b;
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 140ms ease, background-color 140ms ease;
+  color: #09090b;
 }
 
-.btnPrimary:hover {
-  background: #fde047;
-  transform: translateY(-1px);
+.pxIcon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
 }
 
-.btnGithub {
+.stageStar {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.stageUnlocked .stageStar { color: #86efac; }
+.stageNext .stageStar { color: #fde047; }
+
+.stageName {
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.btnStar,
+.btnGuide,
+.btnEnter {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-width: 164px;
   min-height: 40px;
-  padding: 8px 18px;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #1e293b;
-  font-size: 13.5px;
-  font-weight: 600;
+  padding: 8px 12px;
+  border: 2.5px solid #09090b;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 900;
   text-decoration: none;
-  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #020617;
+  transition: transform 120ms ease, box-shadow 120ms ease;
 }
 
-.btnGithub:hover {
-  border-color: #2563eb;
-  background: #eff6ff;
-  color: #1d4ed8;
+.btnStar:hover,
+.btnGuide:hover,
+.btnEnter:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #020617;
+}
+
+.btnStar {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  color: #09090b;
+}
+
+.btnGuide {
+  background: linear-gradient(180deg, #818cf8 0%, #4f46e5 100%);
+  color: #ffffff;
+}
+
+.btnEnter {
+  grid-column: 1 / -1;
+  min-height: 36px;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 12.5px;
+}
+
+@media (max-width: 480px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+  .ledTitle {
+    font-size: 17px;
+  }
 }
