@@ -2772,7 +2772,21 @@
       .star-reward-grid.grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .px-map-grid.grid-4 { grid-template-columns: 1fr; gap: 10px; }
       .px-future-list { grid-template-columns: 1fr; }
-      .loot-badge { min-height: 33px; font-size: 12.5px; }
+      .loot-badge { min-height: 36px; padding: 6px 6px; font-size: 11.5px; white-space: normal; }
+      .px-modal-backdrop { padding: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+      .px-modal-window { max-height: calc(100dvh - 16px); border-radius: 12px; }
+      .px-reward-hero { flex-direction: column; align-items: stretch; padding: 13px 14px; }
+      .px-reward-hero-actions { width: 100%; flex-direction: column; align-items: stretch; }
+      .px-btn-claim-big, .px-reward-hero-actions .px-reader-btn { width: 100%; min-height: 42px; justify-content: center; }
+      .px-share-head { flex-direction: column; align-items: flex-start; }
+      .px-share-tabs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .px-share-tab { padding: 6px 4px; text-align: center; }
+      .px-share-actions .px-reader-btn { width: 100%; min-height: 40px; justify-content: center; }
+      .px-claim-burst { min-height: 220px; padding: 24px 14px; }
+      .cyber-star-actions { width: 100%; }
+      .cyber-star-actions .btn-neon-star, .cyber-star-actions .btn-pixel-gift { width: 100%; min-height: 44px; justify-content: center; }
+      .modal-title { font-size: 15.5px; line-height: 1.35; }
+      .modal-footer .btn-pixel-gift { max-width: none !important; min-height: 42px; }
     }
 
     @media (max-width: 720px) {
@@ -3267,7 +3281,7 @@
 
       <div class="header-actions">
         <button type="button" class="btn-pixel-gift" data-open-gift-map>
-          🎁 领礼包
+          领取资料
         </button>
         <a class="btn btn-star-header" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
           ⭐ 点亮 Star
@@ -3326,21 +3340,21 @@
             <div class="cyber-star-emblem" aria-hidden="true">★</div>
             <div>
               <h2 class="cyber-led-headline">
-                组队点亮 Star<br>
-                每满一关，全员解锁资料
+                点亮 Star<br>
+                领取更多实用就业资料
               </h2>
               <p class="cyber-led-sub">
-                前 4 关已全部备齐 · <strong>满星自动变绿可领取</strong>
+                达成目标自动开放 · <strong>绿框可直接下载</strong>
               </p>
             </div>
           </div>
 
           <div class="cyber-star-actions">
             <a class="btn-neon-star" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
-              ⭐ 点亮 Star
+              ⭐ 点亮 Star 解锁资料
             </a>
             <button type="button" class="btn-pixel-gift" style="padding:13px 18px;font-size:14.5px;" data-open-gift-map>
-              🎁 打开礼包地图
+              查看并领取资料
             </button>
           </div>
         </div>
@@ -3348,7 +3362,7 @@
         <div class="star-milestone-card dark pixel-mode" data-star-milestone data-track-mode="full">
           <div class="star-milestone-top">
             <span class="star-count-pill" data-star-count>★ --</span>
-            <span class="star-milestone-goal" data-star-goal>LV.1–LV.4 · 4 份精选礼已备齐</span>
+            <span class="star-milestone-goal" data-star-goal>4 份实用就业资料 · 满星自动开放</span>
           </div>
           <div class="star-track-wrap">
             <div class="star-progress-track" aria-hidden="true">
@@ -3358,9 +3372,9 @@
           </div>
           <div class="star-reward-grid grid-4" data-star-rewards></div>
           <div class="px-track-action-row">
-            <p class="star-milestone-note" data-star-note>🟢 绿框可直接领取 · 🔴 红框差星解锁</p>
+            <p class="star-milestone-note" data-star-note>绿色可领取 · 红色待解锁</p>
             <button type="button" class="btn-pixel-gift" data-open-gift-map>
-              📣 领礼包 / 召唤队友加速
+              分享加速解锁 · 查看全部
             </button>
           </div>
         </div>
@@ -3509,14 +3523,14 @@
             </svg>
           </div>
           <div>
-            <span class="gift-vault-kicker">LV.1 → LV.4 · 拼团解锁</span>
-            <h2 class="gift-vault-title">礼包成就地图</h2>
-            <p class="gift-vault-desc" id="vault-banner-desc">4 份精选资料已备好 · 达标直接变绿可领</p>
+            <span class="gift-vault-kicker">免费就业资料库 · 满星解锁</span>
+            <h2 class="gift-vault-title">实用求职资料领取</h2>
+            <p class="gift-vault-desc" id="vault-banner-desc">4 份资料已备好 · 达标自动开放下载</p>
           </div>
         </div>
         <div class="gift-vault-actions">
           <button type="button" class="btn-pixel-gift gift-vault-open-btn" data-open-gift-map>
-            🎁 打开领取
+            查看并领取
           </button>
         </div>
       </div>
@@ -3536,15 +3550,15 @@
           <div class="modal-head-top">
             <span class="modal-led-pill">
               <span class="led-bulb yellow"></span>
-              LV.1–LV.4 · 组队解锁中
+              4 份实用就业资料 · 满星开放
             </span>
             <button type="button" class="modal-close" id="star-modal-close" aria-label="关闭弹窗">×</button>
           </div>
 
           <div class="modal-title-row">
-            <div class="modal-star-icon" aria-hidden="true">🎁</div>
+            <div class="modal-star-icon" aria-hidden="true">★</div>
             <div>
-              <h2 class="modal-title" id="star-modal-title">LV.1 已解锁，快来领资料</h2>
+              <h2 class="modal-title" id="star-modal-title">点亮 Star，领取更多实用就业资料</h2>
             </div>
           </div>
         </div>
@@ -3553,7 +3567,7 @@
           <div class="star-milestone-card pixel-mode" data-star-milestone data-track-mode="compact">
             <div class="star-milestone-top">
               <span class="star-count-pill" data-star-count>★ --</span>
-              <span class="star-milestone-goal" data-star-goal>前 4 关已备齐</span>
+              <span class="star-milestone-goal" data-star-goal>达成目标自动开放</span>
             </div>
             <div class="star-track-wrap">
               <div class="star-progress-track" aria-hidden="true">
@@ -3567,13 +3581,13 @@
 
         <div class="modal-footer">
           <a class="btn-neon-star modal-btn-star" href="https://github.com/nickhuuu/OfferBuddy" target="_blank" rel="noreferrer">
-            ⭐ 点亮 Star 加速下一关
+            ⭐ 点亮 Star 解锁更多资料
           </a>
           <button type="button" class="btn-pixel-gift" style="width:100%;max-width:280px;" data-open-gift-map>
-            🎁 打开礼包地图 / 去领 LV.1
+            查看并领取已解锁资料
           </button>
           <button type="button" class="modal-btn-copy-link" id="modal-copy-repo-btn">
-            复制仓库链接
+            复制仓库链接（手机/浏览器打开）
           </button>
         </div>
       </div>
@@ -3588,11 +3602,11 @@
           <div class="px-modal-title-group">
             <span aria-hidden="true" style="font-size:24px;">🏆</span>
             <div>
-              <h2 class="px-modal-title" id="gift-map-title">OfferBuddy 礼包成就地图</h2>
-              <p class="px-modal-sub">绿框直接领 · 红框差星开</p>
+              <h2 class="px-modal-title" id="gift-map-title">实用就业资料解锁进度</h2>
+              <p class="px-modal-sub">绿色可领取 · 红色待解锁</p>
             </div>
           </div>
-          <button type="button" class="px-modal-close" id="gift-map-close" aria-label="关闭礼包地图">×</button>
+          <button type="button" class="px-modal-close" id="gift-map-close" aria-label="关闭资料进度">×</button>
         </div>
         <div class="px-hud-bar">
           <span class="px-hud-pill" id="px-hud-stars">★ --</span>
@@ -3600,7 +3614,7 @@
           <div class="px-hud-meter" aria-hidden="true">
             <div class="px-hud-fill" id="px-hud-fill" style="width: 25%;"></div>
           </div>
-          <span style="font-size:11.5px;color:#fde047;font-weight:900;" id="px-hud-next">SYNC…</span>
+          <span style="font-size:11.5px;color:#fde047;font-weight:900;" id="px-hud-next">同步中…</span>
         </div>
       </div>
 
@@ -4210,12 +4224,12 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         const nextMs = active.find((m) => cur < m.target) || active[active.length - 1];
         const remain = Math.max(0, nextMs.target - cur);
         if (channel === "dy") {
-          return `刚在 OfferBuddy 免费领到了 LV.1 高频八股速查手册，下一关 ${nextMs.target}★ 是「${nextMs.short}」（还差 ${remain} 颗）！有需要的同学一起去点个 Star 帮大家把锁砸开 👉 ${REPO_URL}`;
+          return `开源 AI 面试项目 OfferBuddy：点亮 Star 就能免费领更多实用就业资料！目前 ${cur}★ 已开放 LV.1 八股速查手册，再差 ${remain}★ 就能解锁「${nextMs.short}」，需要的同学一起点一下 👉 ${REPO_URL}`;
         }
         if (channel === "group") {
-          return `分享一个开源 AI 面试练手项目 OfferBuddy，现在 ${cur}★ 已解锁 LV.1 八股手册，差 ${remain} 颗就能全员解锁「${nextMs.short}」（后面还有 160 题真题包和 AI 复盘 Prompt 宝典）。有空顺手点颗 Star 一起领：${REPO_URL}`;
+          return `分享一个实用的开源 AI 模拟面试项目 OfferBuddy。目前 ${cur}★ 已开放 LV.1 高频八股手册，再差 ${remain}★ 就能解锁「${nextMs.short}」（后面还有 160 题真题精选和 AI 复盘 Prompt 宝典）。有空顺手点颗 Star，大家一起免费领资料：${REPO_URL}`;
         }
-        return `秋招/社招自救发现的开源宝藏 OfferBuddy！\n现在 ${cur}★ 已经解锁 LV.1 高频八股手册啦，差 ${remain}★ 就能解锁「${nextMs.short}」🎁\n大家顺手去 GitHub 点颗 Star，满星自动发，一起上岸不迷路！\n🔗 ${GUIDE_URL}`;
+        return `整理了一个很实用的开源 AI 面试项目 OfferBuddy！\n现在 ${cur}★ 已开放 LV.1 高频八股手册，再差 ${remain}★ 就解锁「${nextMs.short}」。\n点亮 Star 免费领取更多实用就业资料，也帮更多正在找工作的同学看到：\n${GUIDE_URL}`;
       }
 
       function renderShareWidgets() {
@@ -4223,7 +4237,7 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         document.querySelectorAll("[data-share-widget]").forEach((box) => {
           box.innerHTML = `
             <div class="px-share-head">
-              <span class="px-share-title">📣 召唤队友 · 帮大家一起砸开下一把锁</span>
+              <span class="px-share-title">分享给求职同学，一起加速解锁下一份资料</span>
               <div class="px-share-tabs">
                 <button type="button" class="px-share-tab ${shareChannel === "xhs" ? "active" : ""}" data-ch="xhs">小红书</button>
                 <button type="button" class="px-share-tab ${shareChannel === "dy" ? "active" : ""}" data-ch="dy">抖音评论区</button>
@@ -4232,8 +4246,8 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
             </div>
             <div class="px-share-preview">${escapeHtml(text)}</div>
             <div class="px-share-actions">
-              <span class="px-share-hint">发到评论区/群里，帮更多人看到也解锁更快</span>
-              <button type="button" class="px-reader-btn gold" data-copy-share>📋 复制安利文案</button>
+              <span class="px-share-hint">发到评论区或群里，帮更多人免费领到资料</span>
+              <button type="button" class="px-reader-btn gold" data-copy-share>复制分享文案</button>
             </div>
           `;
           box.querySelectorAll("[data-ch]").forEach((t) => {
@@ -4245,7 +4259,7 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
           const cpBtn = box.querySelector("[data-copy-share]");
           if (cpBtn) {
             cpBtn.addEventListener("click", function () {
-              copyText(getShareText(shareChannel), this, "✓ 已复制安利文案，快去分享加速解锁吧！");
+              copyText(getShareText(shareChannel), this, "✓ 已复制分享文案，去帮助更多同学吧");
             });
           }
         });
@@ -4378,7 +4392,7 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
             btnEl.classList.add("locked-shake");
           }
           const remain = currentStars === null ? m.target : Math.max(1, m.target - currentStars);
-          showToast(`🔴 不可领取 · ${m.code} 还差 ${remain}★，分享到小红书/群里加速解锁！`);
+          showToast(`不可领取：${m.code} 还差 ${remain}★，点亮 Star 或分享即可加速解锁`);
         }
       }
 
@@ -4415,8 +4429,8 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
                 : pixelLockSvg(isNext ? (isCompact ? "#b45309" : "#facc15") : (isCompact ? "#475569" : "#94a3b8"));
               const remain = stars !== null ? Math.max(0, m.target - stars) : m.target;
               const badgeHtml = unlocked
-                ? `<span class="loot-badge claimable">🎁 可领取</span>`
-                : `<span class="loot-badge locked">🔒 不可领取 · -${remain}★</span>`;
+                ? `<span class="loot-badge claimable">可领取</span>`
+                : `<span class="loot-badge locked">不可领取 · -${remain}★</span>`;
               btn.innerHTML = `
                 <div class="px-stage-head">
                   <span class="px-stage-code">${m.code}</span>
@@ -4454,9 +4468,9 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
         if (hudFill) hudFill.style.width = `${pct}%`;
         if (hudNext) {
           hudNext.textContent = remain === null
-            ? "SYNC…"
+            ? "同步中…"
             : remain === 0
-              ? "前 4 关已全通关！"
+              ? "前 4 关已全部开放"
               : `距 ${nextMs.code} 还差 ${remain}★`;
         }
 
@@ -4472,8 +4486,8 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
             ? pixelUnlockSvg("#052e16")
             : pixelLockSvg(isNext ? "#18181b" : "#94a3b8", isNext ? "#fde047" : "#0f172a");
           const badgeHtml = unlocked
-            ? `<span class="loot-badge claimable">🎁 可领取（点我拆礼）</span>`
-            : `<span class="loot-badge locked">🔒 不可领取 · 还差 ${rem}★</span>`;
+            ? `<span class="loot-badge claimable">可领取 · 点击下载</span>`
+            : `<span class="loot-badge locked">不可领取 · 还差 ${rem}★</span>`;
           card.innerHTML = `
             <div class="px-map-top">
               <span class="px-map-lv">${m.code} · ${m.tag}</span>
@@ -4519,7 +4533,7 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
           if (countEl) countEl.textContent = `★ ${stars}`;
           if (goalEl) goalEl.textContent = `已解锁 ${unlockedCount}/${active.length} · 下一关 -${remain}★`;
           if (barEl) barEl.style.width = `${pct}%`;
-          if (noteEl) noteEl.textContent = `🟢 绿框可直接领取 · 🔴 红框还差 ${remain}★`;
+          if (noteEl) noteEl.textContent = `绿色可领取 · 红色还差 ${remain}★`;
         });
 
         const vaultDesc = document.getElementById("vault-banner-desc");

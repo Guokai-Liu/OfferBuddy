@@ -173,7 +173,7 @@ export default function DemoNoticeModal({
           <div className={s.rivetRow}>
             <span className={s.wipTag}>
               <span className={s.wipDot} />
-              预览版 · 前 4 关已备齐
+              在线预览 · 4 份求职资料已就绪
             </span>
             <button type="button" onClick={close} className={s.closeIcon} aria-label="关闭弹窗">
               ×
@@ -181,12 +181,12 @@ export default function DemoNoticeModal({
           </div>
 
           <div className={s.ledBoard}>
-            <span className={s.warnBadge} aria-hidden="true">🎁</span>
+            <span className={s.warnBadge} aria-hidden="true">★</span>
             <div className={s.ledTitleWrap}>
               <h2 id="demo-notice-title" className={s.ledTitle}>
-                LV.1 已解锁，边逛边领
+                点亮 Star，领取更多实用就业资料
               </h2>
-              <div className={s.ledSub}>满星自动变绿可领取 · 点开即下</div>
+              <div className={s.ledSub}>达成目标自动开放 · 免费下载</div>
             </div>
           </div>
         </div>
@@ -226,7 +226,7 @@ export default function DemoNoticeModal({
                     </div>
                     <div className={s.stageName}>{m.short}</div>
                     <div className={unlocked ? s.badgeClaimable : s.badgeLocked}>
-                      {unlocked ? "🎁 可领取" : `不可领取 -${rem}★`}
+                      {unlocked ? "可领取" : `不可领取 -${rem}★`}
                     </div>
                   </div>
                 );
@@ -236,7 +236,7 @@ export default function DemoNoticeModal({
 
           <div className={s.actions}>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={s.btnStar}>
-              ⭐ 点亮 Star 加速
+              ⭐ 点亮 Star 解锁资料
             </a>
             <a
               href={withBase("/guide/#gift-map")}
@@ -244,7 +244,7 @@ export default function DemoNoticeModal({
               rel="noreferrer"
               className={s.btnGuide}
             >
-              🎁 领资料 &amp; 写简历
+              领取已解锁资料 →
             </a>
             <button type="button" onClick={close} className={s.btnEnter}>
               先体验 Demo
