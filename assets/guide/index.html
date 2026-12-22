@@ -2947,12 +2947,38 @@
           </div>
 
           <div class="px-banner-foot">
-            <span class="px-banner-tip">共 8 关丰厚求职资料，满星自动解锁 · 点击任意关卡查看</span>
-            <button type="button" class="px-open-map-btn" data-open-gift-map>
-              🗺️ 资料进度地图
+            <span class="px-banner-tip" id="banner-claim-tip">共 8 关求职资料，已解锁可直接点右侧按钮领取</span>
+            <button type="button" class="px-open-map-btn" id="banner-claim-btn" data-claim-now>
+              🎁 点击领取已解锁资料
             </button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Standalone Share Card right below the Star Banner -->
+    <section class="share-card-section" id="share-boost" aria-label="分享加速解锁就业资料">
+      <div class="share-card-head">
+        <div>
+          <h2 class="share-card-title">分享给求职同学，一起加速解锁资料</h2>
+          <p class="share-card-sub" id="share-card-sub">小红书/抖音版已去掉外链防限流吞评，复制后可按自己习惯微调</p>
+        </div>
+        <div class="share-tabs" role="tablist" aria-label="分享平台">
+          <button type="button" class="share-tab active" data-share-ch="xhs">小红书</button>
+          <button type="button" class="share-tab" data-share-ch="dy">抖音评论区</button>
+          <button type="button" class="share-tab" data-share-ch="group">技术交流群</button>
+        </div>
+      </div>
+
+      <div class="share-preview-box" id="share-preview-text"></div>
+
+      <div class="share-card-actions">
+        <button type="button" class="btn btn-primary" id="copy-share-btn">
+          📋 一键复制分享文案
+        </button>
+        <button type="button" class="px-open-map-btn" data-claim-now>
+          🎁 点击领取已解锁资料
+        </button>
       </div>
     </section>
 
@@ -3080,32 +3106,6 @@
           </button>
         </div>
       </article>
-    </section>
-
-    <!-- Standalone Share Card on /guide/ page (always visible, plus Gift Map modal button) -->
-    <section class="share-card-section" id="share-boost" aria-label="分享加速解锁就业资料">
-      <div class="share-card-head">
-        <div>
-          <h2 class="share-card-title">分享给求职同学，一起加速解锁资料</h2>
-          <p class="share-card-sub" id="share-card-sub">小红书/抖音版已去掉外链防限流吞评，复制后可按自己习惯微调</p>
-        </div>
-        <div class="share-tabs" role="tablist" aria-label="分享平台">
-          <button type="button" class="share-tab active" data-share-ch="xhs">小红书</button>
-          <button type="button" class="share-tab" data-share-ch="dy">抖音评论区</button>
-          <button type="button" class="share-tab" data-share-ch="group">技术交流群</button>
-        </div>
-      </div>
-
-      <div class="share-preview-box" id="share-preview-text"></div>
-
-      <div class="share-card-actions">
-        <button type="button" class="btn btn-primary" id="copy-share-btn">
-          📋 一键复制分享文案
-        </button>
-        <button type="button" class="px-open-map-btn" data-open-gift-map>
-          🎁 打开资料进度地图
-        </button>
-      </div>
     </section>
 
     <footer class="site-footer">
@@ -4191,6 +4191,13 @@ Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思�
           e.preventDefault();
           if (modal.classList.contains("open")) closeModal();
           openGiftModal();
+        });
+      });
+      document.querySelectorAll("[data-claim-now]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (modal.classList.contains("open")) closeModal();
+          openGiftModal(undefined, true);
         });
       });
       const modalClaimBtn = document.getElementById("modal-claim-btn");

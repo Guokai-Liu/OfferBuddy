@@ -178,12 +178,7 @@ export default function DemoNoticeModal({
           </p>
           <p className={s.messageWarn}>预览效果不代表最终品质！</p>
 
-          <a
-            href={withBase(firstClaimStage ? `/guide/#gift-${firstClaimStage}` : "/guide/#gift-map")}
-            target="_blank"
-            rel="noreferrer"
-            className={s.starStrip}
-          >
+          <div className={s.starStrip}>
             <div className={s.starStripTop}>
               <span className={s.starStripTitle}>⭐ 点亮 Star，领取更多实用就业资料</span>
               <span className={s.starStripCount}>{stars === null ? "★ --" : `★ ${stars}`}</span>
@@ -205,23 +200,25 @@ export default function DemoNoticeModal({
             </div>
 
             <div className={s.starStripFoot}>
-              {unlockedList.length > 0 ? (
-                <span className={s.badgeOpen}>
-                  {unlockedList[0].code} 可领取 →
-                </span>
-              ) : (
-                <span className={s.starStripMeta}>前 4 关实用求职资料已就绪</span>
-              )}
               <span className={s.starStripMeta}>
-                {remain !== null && nextMs
-                  ? `下一关 ${nextMs.short} 还差 ${remain}★`
-                  : "进入礼品地图查看全部资料 →"}
+                {unlockedList.length > 0
+                  ? `${unlockedList[0].code}「${unlockedList[0].short}」已开放`
+                  : "实用求职资料满星自动开放"}
               </span>
+              {remain !== null && nextMs ? (
+                <span className={s.starStripMeta}>下一关还差 {remain}★</span>
+              ) : null}
             </div>
-            <div className={s.starStripSub}>
-              点击进入礼品地图：免费领取已解锁资料，也可转发分享加速解锁后续关卡 →
-            </div>
-          </a>
+
+            <a
+              href={withBase(firstClaimStage ? `/guide/#gift-${firstClaimStage}` : "/guide/#gift-map")}
+              target="_blank"
+              rel="noreferrer"
+              className={s.btnClaimNow}
+            >
+              🎁 点击领取{unlockedList.length > 0 ? ` ${unlockedList[0].code} 资料` : "求职资料"}
+            </a>
+          </div>
 
           <div className={s.actions}>
             <a
@@ -233,12 +230,12 @@ export default function DemoNoticeModal({
               ⭐ 点亮 Star
             </a>
             <a
-              href={withBase("/guide/#gift-map")}
+              href={withBase("/guide/")}
               target="_blank"
               rel="noreferrer"
               className={s.btnGuide}
             >
-              🎁 领资料 &amp; 写简历 →
+              如何写到简历 →
             </a>
             <button type="button" onClick={close} className={s.btnClose}>
               我知道了，先体验
