@@ -1,0 +1,271 @@
+{
+  "description": "B2 冻结的 12 条纯虚构项目画像。所有场景/知识点锚点由评测者预先指定，不是系统对简历的自动解析；画像文本与相关性标准在运行 GraphRetriever 前冻结。没有人工相关性标签。",
+  "K": 5,
+  "anchor_selection": "author_preset",
+  "label_status": "unlabeled_no_human_annotation",
+  "now": "2026-01-01T12:00:00Z",
+  "arms": [
+    {
+      "name": "concept_only",
+      "label": "仅知识点",
+      "use_scene": false,
+      "use_concept": true
+    },
+    {
+      "name": "scene_only",
+      "label": "仅场景",
+      "use_scene": true,
+      "use_concept": false
+    },
+    {
+      "name": "dual",
+      "label": "双路",
+      "use_scene": true,
+      "use_concept": true
+    }
+  ],
+  "tfidf": {
+    "name": "lexical_char_ngram_tfidf",
+    "label": "词项检索（字符 n-gram TF-IDF 余弦）",
+    "ngram_min": 2,
+    "ngram_max": 4,
+    "sublinear_tf": true,
+    "smooth_idf": true,
+    "l2_normalize": true,
+    "query": "profile_text",
+    "document": "eligible Question node name",
+    "candidate_pool": "all 23013 eligible Question nodes",
+    "tie_break": "question_id ascending",
+    "semantic_vector_baseline": "not_tested_no_local_model"
+  },
+  "profiles": [
+    {
+      "id": "P01",
+      "pair_id": "T1",
+      "seed": 2026122301,
+      "business_scene": "ai_interview",
+      "business_label": "AI 模拟面试系统",
+      "name": "面经镜",
+      "role": "AI 应用后端工程师",
+      "description": "输入目标岗位 JD 与虚构候选人画像，由多 Agent 分别规划追问、评分和复盘；会话状态存入 Redis，题目素材用 RAG 检索，并向前端 SSE 推送进度。",
+      "tech_stack": ["Python", "FastAPI", "Redis", "LLM", "RAG", "多 Agent", "SSE"],
+      "highlights": [
+        "追问 Agent 与评分 Agent 并行调用，结果按原顺序汇总",
+        "按会话 ID 持久化状态，支持中断恢复",
+        "以 RAG 检索知识卡片并标注引用"
+      ],
+      "scene_ids": ["scene:candidate:proposed.scene.ai_interview"],
+      "concept_ids": ["concept:agent.multi", "concept:agent.state", "concept:rag", "concept:frontend.sse"],
+      "relevance_standard": "题目须直接服务 AI 模拟面试业务（出题、追问、评分或复盘），并触及本画像声明的多 Agent、会话状态、RAG 或 SSE 之一；仅讨论相同技术栈但不涉及模拟面试业务的不算相关。"
+    },
+    {
+      "id": "P02",
+      "pair_id": "T1",
+      "seed": 2026122301,
+      "business_scene": "customer_service",
+      "business_label": "智能客服系统",
+      "name": "云柜通",
+      "role": "智能客服后端工程师",
+      "description": "为虚构零售商提供工单分流、订单查询、退货政策问答与人工坐席升级；多 Agent 协作处理工具调用，Redis 保存会话，RAG 检索 SOP，SSE 持续输出处理步骤。",
+      "tech_stack": ["Python", "FastAPI", "Redis", "LLM", "RAG", "多 Agent", "SSE"],
+      "highlights": [
+        "路由 Agent、订单 Agent 与合规 Agent 并行执行",
+        "会话记忆和工单状态保存在 Redis",
+        "按客户等级与退货场景检索客服 SOP"
+      ],
+      "scene_ids": ["scene:candidate:proposed.scene.customer_service"],
+      "concept_ids": ["concept:agent.multi", "concept:agent.state", "concept:rag", "concept:frontend.sse"],
+      "relevance_standard": "题目须直接服务智能客服业务（工单、咨询、售后退货或人工升级），并触及本画像声明的多 Agent、会话状态、RAG 或 SSE 之一；仅讨论相同技术栈但不涉及客服业务的不算相关。"
+    },
+    {
+      "id": "P03",
+      "pair_id": "T2",
+      "seed": 2026122302,
+      "business_scene": "coding_agent",
+      "business_label": "AI 编程助手与编码 Agent",
+      "name": "仓码助手",
+      "role": "编码 Agent 后端工程师",
+      "description": "读取虚构代码仓、定位缺陷并生成补丁的 AI 编程助手；先规划修改步骤，再调用检索与测试工具，写入文件前要求权限确认，并用向量检索定位相关代码片段。",
+      "tech_stack": ["Python", "Agent", "工具调用", "向量检索", "权限审批", "代码执行沙箱"],
+      "highlights": [
+        "先规划补丁步骤再调用终端与测试工具",
+        "写入文件前校验工具权限并请求确认",
+        "按报错栈检索语义相近的代码片段"
+      ],
+      "scene_ids": ["scene:template:coding_agent"],
+      "concept_ids": ["concept:agent.tools", "concept:agent.planning", "concept:vector_search", "concept:security.tool_permissions"],
+      "relevance_standard": "题目须直接服务 AI 编程助手业务（代码理解、修复、工具调用或测试），并涉及本画像的工具调用、规划、向量检索或工具权限之一；仅泛谈通用后端的不算相关。"
+    },
+    {
+      "id": "P04",
+      "pair_id": "T2",
+      "seed": 2026122302,
+      "business_scene": "data_analysis",
+      "business_label": "自然语言数据分析助手",
+      "name": "数问台",
+      "role": "数据分析 Agent 后端工程师",
+      "description": "让业务人员用自然语言查询虚构零售指标：Agent 先规划分析步骤，再检索字段向量并调用 SQL 工具；只读查询需要权限确认，失败时回退并解释口径。",
+      "tech_stack": ["Python", "Agent", "工具调用", "向量检索", "权限审批", "SQL"],
+      "highlights": [
+        "先规划指标拆解再调用 SQL 工具",
+        "字段向量检索辅助生成可执行查询",
+        "生产只读权限确认和查询范围限制"
+      ],
+      "scene_ids": ["scene:template:data_analysis_agent"],
+      "concept_ids": ["concept:agent.tools", "concept:agent.planning", "concept:vector_search", "concept:security.tool_permissions"],
+      "relevance_standard": "题目须直接服务自然语言数据分析业务（指标口径、SQL 生成、分析工作流或权限），并涉及本画像的工具调用、规划、向量检索或工具权限之一；仅泛谈通用后端的不算相关。"
+    },
+    {
+      "id": "P05",
+      "pair_id": "T3",
+      "seed": 2026122303,
+      "business_scene": "ai_interview",
+      "business_label": "AI 模拟面试系统",
+      "name": "面谈实验室",
+      "role": "LLM 应用工程师",
+      "description": "虚构的模拟面试产品，围绕岗位知识卡片做 RAG 召回，保存候选人长期记忆，管理提示词版本，并离线评估追问质量与评分一致性。",
+      "tech_stack": ["Python", "LLM", "RAG", "Agent Memory", "Prompt 版本", "离线评测"],
+      "highlights": [
+        "按岗位与历史回答混合检索题库",
+        "长期记忆记录候选人薄弱点",
+        "提示词版本化并做离线评分一致性评测"
+      ],
+      "scene_ids": ["scene:candidate:proposed.scene.ai_interview"],
+      "concept_ids": ["concept:rag.retrieval", "concept:agent.memory", "concept:llm.prompt", "concept:ai.eval"],
+      "relevance_standard": "题目须直接涉及 AI 模拟面试的题库检索、候选人记忆、提示词或评测，并属于本画像声明的 RAG/记忆/提示词/评测技术重点；其他业务不相关。"
+    },
+    {
+      "id": "P06",
+      "pair_id": "T3",
+      "seed": 2026122303,
+      "business_scene": "customer_service",
+      "business_label": "智能客服系统",
+      "name": "客服领航",
+      "role": "LLM 应用工程师",
+      "description": "虚构的客服知识助手，用 RAG 从退换货手册中召回答案，按客户会话保存短期与长期记忆，提示词版本灰度，并按周评测回答准确率与转人工率。",
+      "tech_stack": ["Python", "LLM", "RAG", "Agent Memory", "Prompt 版本", "离线评测"],
+      "highlights": [
+        "按工单主题召回客服手册段落",
+        "长期记忆保存客户偏好与未结问题",
+        "提示词版本灰度和评测集回归"
+      ],
+      "scene_ids": ["scene:candidate:proposed.scene.customer_service"],
+      "concept_ids": ["concept:rag.retrieval", "concept:agent.memory", "concept:llm.prompt", "concept:ai.eval"],
+      "relevance_standard": "题目须直接涉及智能客服的 SOP 检索、会话记忆、提示词或评测，并属于本画像声明的 RAG/记忆/提示词/评测技术重点；其他业务不相关。"
+    },
+    {
+      "id": "P07",
+      "pair_id": "T4",
+      "seed": 2026122304,
+      "business_scene": "coding_agent",
+      "business_label": "AI 编程助手与编码 Agent",
+      "name": "代码领航",
+      "role": "Agent Runtime 后端工程师",
+      "description": "面向虚构代码仓的编程助手：支持长上下文，使用上下文压缩摘要历史，工作流按步骤调用代码工具，运行时把每一步执行状态暴露给前端。",
+      "tech_stack": ["Python", "LLM", "长上下文", "上下文压缩", "Agent Runtime", "Workflow"],
+      "highlights": [
+        "长对话里压缩旧工具输出并保留关键补丁约束",
+        "按工作流执行代码检索和测试工具",
+        "运行时记录步骤状态并支持继续执行"
+      ],
+      "scene_ids": ["scene:template:coding_agent"],
+      "concept_ids": ["concept:agent.context", "concept:agent.context_compression", "concept:agent.runtime", "concept:agent.workflow"],
+      "relevance_standard": "题目须直接服务 AI 编程助手的上下文管理、执行运行时或工作流，并属于本画像声明的上下文/压缩/Runtime/Workflow 技术重点；其他业务不相关。"
+    },
+    {
+      "id": "P08",
+      "pair_id": "T4",
+      "seed": 2026122304,
+      "business_scene": "data_analysis",
+      "business_label": "自然语言数据分析助手",
+      "name": "洞察问数",
+      "role": "Agent Runtime 后端工程师",
+      "description": "虚构的自然语言问数产品：分析上下文包含指标定义和历史 SQL，长对话时压缩上下文，运行时调度查询与可视化步骤，工作流支持失败继续。",
+      "tech_stack": ["Python", "LLM", "长上下文", "上下文压缩", "Agent Runtime", "Workflow"],
+      "highlights": [
+        "压缩历史查询但保留指标口径",
+        "运行时记录 SQL 执行与可视化步骤",
+        "工作流支持超时和失败后续跑"
+      ],
+      "scene_ids": ["scene:template:data_analysis_agent"],
+      "concept_ids": ["concept:agent.context", "concept:agent.context_compression", "concept:agent.runtime", "concept:agent.workflow"],
+      "relevance_standard": "题目须直接服务自然语言数据分析助手的上下文管理、执行运行时或工作流，并属于本画像声明的上下文/压缩/Runtime/Workflow 技术重点；其他业务不相关。"
+    },
+    {
+      "id": "P09",
+      "pair_id": "T5",
+      "seed": 2026122305,
+      "business_scene": "ai_interview",
+      "business_label": "AI 模拟面试系统",
+      "name": "面试调度台",
+      "role": "AI 平台后端工程师",
+      "description": "虚构的模拟面试调度平台：调度多个评测 Agent 调用代码运行、题库检索等工具，失败可重试或降级；每个面试草稿状态落盘，支持会话级暂停恢复。",
+      "tech_stack": ["Python", "Agent 工具调用", "失败重试", "Redis", "会话状态", "暂停恢复"],
+      "highlights": [
+        "工具失败时按策略重试并记录降级原因",
+        "面试步骤支持中断后恢复",
+        "会话级状态快照落盘"
+      ],
+      "scene_ids": ["scene:candidate:proposed.scene.ai_interview"],
+      "concept_ids": ["concept:agent.tools", "concept:agent.tools.reliability", "concept:agent.state", "concept:agent.session_runtime"],
+      "relevance_standard": "题目须直接涉及 AI 模拟面试的评测工具调用、失败降级、状态持久化或会话恢复；仅泛谈 Agent 平台的不算相关。"
+    },
+    {
+      "id": "P10",
+      "pair_id": "T5",
+      "seed": 2026122305,
+      "business_scene": "customer_service",
+      "business_label": "智能客服系统",
+      "name": "服务台智核",
+      "role": "AI 平台后端工程师",
+      "description": "虚构的客服后台：坐席 Agent 调用订单查询、退款和物流工具，调用失败会重试或转人工；每个工单状态落盘，支持会话暂停恢复。",
+      "tech_stack": ["Python", "Agent 工具调用", "失败重试", "Redis", "会话状态", "暂停恢复"],
+      "highlights": [
+        "订单工具失败时重试并转人工",
+        "工单会话状态可恢复",
+        "工具调用结果有降级路径"
+      ],
+      "scene_ids": ["scene:candidate:proposed.scene.customer_service"],
+      "concept_ids": ["concept:agent.tools", "concept:agent.tools.reliability", "concept:agent.state", "concept:agent.session_runtime"],
+      "relevance_standard": "题目须直接涉及智能客服的坐席工具调用、失败降级、工单状态持久化或会话恢复；仅泛谈 Agent 平台的不算相关。"
+    },
+    {
+      "id": "P11",
+      "pair_id": "T6",
+      "seed": 2026122306,
+      "business_scene": "coding_agent",
+      "business_label": "AI 编程助手与编码 Agent",
+      "name": "文档代码官",
+      "role": "检索系统工程师",
+      "description": "虚构的 AI 编程助手知识检索模块：对框架文档与代码片段做 RAG，使用重排序、Embedding 检索和本地推理服务，在有限时延内返回代码引用。",
+      "tech_stack": ["Python", "RAG", "Rerank", "Embedding", "向量检索", "模型服务"],
+      "highlights": [
+        "先向量召回代码片段再重排序",
+        "文档分块与引用来源保存",
+        "在本地推理服务上控制时延"
+      ],
+      "scene_ids": ["scene:template:coding_agent"],
+      "concept_ids": ["concept:rag", "concept:rag.rerank", "concept:embedding", "concept:llm.serving"],
+      "relevance_standard": "题目须直接服务 AI 编程助手的文档/代码 RAG、重排序、Embedding 或模型服务；仅泛谈向量检索但没有编程助手业务语境的不算相关。"
+    },
+    {
+      "id": "P12",
+      "pair_id": "T6",
+      "seed": 2026122306,
+      "business_scene": "data_analysis",
+      "business_label": "自然语言数据分析助手",
+      "name": "指标问答台",
+      "role": "检索系统工程师",
+      "description": "虚构的自然语言数据分析助手：针对指标定义、数据字典和 SQL 示例做 RAG，向量召回后重排序，Embedding 索引随口径版本重建，并在本地模型服务上运行。",
+      "tech_stack": ["Python", "RAG", "Rerank", "Embedding", "向量检索", "模型服务"],
+      "highlights": [
+        "按指标口径检索定义与 SQL 示例",
+        "向量召回后用重排序保留权威口径",
+        "Embedding 随数据字典版本更新"
+      ],
+      "scene_ids": ["scene:template:data_analysis_agent"],
+      "concept_ids": ["concept:rag", "concept:rag.rerank", "concept:embedding", "concept:llm.serving"],
+      "relevance_standard": "题目须直接服务自然语言数据分析的指标/文档 RAG、重排序、Embedding 或模型服务；仅泛谈向量检索但没有数据分析业务语境的不算相关。"
+    }
+  ]
+}

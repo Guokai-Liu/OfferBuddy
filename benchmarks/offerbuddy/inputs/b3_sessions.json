@@ -1,0 +1,163 @@
+{
+  "description": "B3 的合成 Trace Graph 回放。会话按列出顺序执行；答案/节点/采用动作都是虚构，仅验证 TraceGraphStore 机制，不代表真实用户复用率。",
+  "note": "history_ingest 只在历史会话中写入候选节点；测试会话不预导入未来节点。action=adopt_history/repeat_history 通过 slot 指向历史节点，由回放脚本调用 record_trigger。",
+  "action_semantics": {
+    "new": "实际采用一条新生成的追问，不是 TG 历史节点；计一次有效采用，不调用 record_trigger。",
+    "none": "本次机会没有采用任何追问。",
+    "adopt_history": "当前 retrieve 必须返回该 slot；调用 record_trigger，并把本场最后采用节点更新为它。",
+    "repeat_history": "当前 retrieve 必须返回该 slot；同一节点本场重复触发，调用 record_trigger 但按生产语义只计一次。"
+  },
+  "contexts": {
+    "A": {
+      "name": "智能客服退款与补偿",
+      "scene_anchor_ids": ["scene:candidate:proposed.scene.customer_service"],
+      "concept_anchor_ids": ["concept:agent.tools", "concept:rag.retrieval", "concept:agent.state"]
+    },
+    "B": {
+      "name": "AI 编程助手代码修复",
+      "scene_anchor_ids": ["scene:template:coding_agent"],
+      "concept_anchor_ids": ["concept:agent.context_compression", "concept:agent.planning", "concept:llm.router"]
+    },
+    "C": {
+      "name": "数据分析助手指标归因",
+      "scene_anchor_ids": ["scene:template:data_analysis_agent"],
+      "concept_anchor_ids": ["concept:data.sql_generation", "concept:data.workflow", "concept:security.tool_permissions"]
+    },
+    "K": {
+      "name": "智能客服工具降级冷节点（独立预设锚点）",
+      "scene_anchor_ids": [],
+      "concept_anchor_ids": ["concept:agent.tools.reliability"]
+    }
+  },
+  "sessions": [
+    {
+      "order": 1, "session_id": 101, "label": "A-COLDSTART", "context": "A",
+      "history_ingest": [],
+      "opportunities": [
+        {"id": "O-001", "kind": "no_history", "action": "new"}
+      ]
+    },
+    {
+      "order": 2, "session_id": 102, "label": "A-H1", "context": "A",
+      "history_ingest": [
+        {"slot": "A1", "intent": "核对退款资格与订单状态", "problem": "退款前你会核对哪些订单字段和资格规则，如何避免对已关闭订单重复退款？", "when": "候选人介绍退货流程但没有说明资格校验时", "source_question_ids": ["syn-cs-001"]},
+        {"slot": "A2", "intent": "退款受理幂等", "problem": "同一笔退款申请被重复提交或消息重试时，你如何设计幂等键和状态机？", "when": "候选人提到重试、重复提交或幂等时", "source_question_ids": ["syn-cs-002"]},
+        {"slot": "A3", "intent": "退款审核人工升级", "problem": "当自动退款规则命中不了或金额超过阈值时，你如何升级人工审核并保留审批记录？", "when": "候选人回答涉及异常退款或人工审批时", "source_question_ids": ["syn-cs-003"]}
+      ],
+      "opportunities": []
+    },
+    {
+      "order": 3, "session_id": 103, "label": "A-H2", "context": "A",
+      "history_ingest": [
+        {"slot": "A4", "intent": "退款消息通知一致性", "problem": "退款成功后的短信和积分回滚如何保证最终一致？", "when": "候选人提到退款后的消息通知或补偿时", "source_question_ids": ["syn-cs-004"]},
+        {"slot": "A5", "intent": "退款补偿优惠券风控", "problem": "客服为大额退款补发优惠券时，如何限制额度并识别重复补偿？", "when": "候选人提到客服优惠券补偿或滥用防控时", "source_question_ids": ["syn-cs-005"]}
+      ],
+      "opportunities": []
+    },
+    {
+      "order": 4, "session_id": 104, "label": "B-H1", "context": "B",
+      "history_ingest": [
+        {"slot": "B1", "intent": "理解仓库并制定补丁计划", "problem": "面对陌生代码仓库，你会如何定位缺陷并拆分补丁修改步骤？", "when": "候选人说编程助手会先规划再修改时", "source_question_ids": ["syn-code-001"]},
+        {"slot": "B2", "intent": "上下文压缩保留补丁约束", "problem": "长对话压缩时，如何保留测试失败信息和不可改文件约束？", "when": "候选人提到上下文压缩或长上下文时", "source_question_ids": ["syn-code-002"]}
+      ],
+      "opportunities": []
+    },
+    {
+      "order": 5, "session_id": 105, "label": "B-H2", "context": "B",
+      "history_ingest": [
+        {"slot": "B3", "intent": "工具调用失败后代码回滚", "problem": "测试工具超时或补丁应用失败时，编程助手如何回滚并重试？", "when": "候选人提到代码工具失败或回滚时", "source_question_ids": ["syn-code-003"]},
+        {"slot": "B4", "intent": "修改权限与人审", "problem": "编程助手准备写入生产分支前如何做权限确认和审计？", "when": "候选人提到代码修改权限或人工审批时", "source_question_ids": ["syn-code-004"]}
+      ],
+      "opportunities": []
+    },
+    {
+      "order": 6, "session_id": 106, "label": "C-H1", "context": "C",
+      "history_ingest": [
+        {"slot": "C1", "intent": "指标口径拆解与追问", "problem": "业务问‘转化率下降’时，数据分析助手如何确认指标口径并给出拆解步骤？", "when": "候选人提到自然语言问数或指标口径时", "source_question_ids": ["syn-data-001"]},
+        {"slot": "C2", "intent": "SQL生成后的校验", "problem": "生成 SQL 后如何做执行前校验并处理方言差异？", "when": "候选人提到Text2SQL、SQL生成或执行失败时", "source_question_ids": ["syn-data-002"]},
+        {"slot": "C3", "intent": "数据权限与敏感字段", "problem": "分析师问数时如何限制其可见字段并审计查询？", "when": "候选人提到数据分析权限或敏感字段时", "source_question_ids": ["syn-data-003"]}
+      ],
+      "opportunities": []
+    },
+    {
+      "order": 7, "session_id": 107, "label": "K-H1", "context": "K",
+      "history_ingest": [
+        {"slot": "K1", "intent": "客服工具降级话术", "problem": "客服查询物流接口超时后，如何降级并用可核验话术回复客户？", "when": "候选人提到客服工具调用失败或降级时", "source_question_ids": ["syn-cold-001"]}
+      ],
+      "opportunities": []
+    },
+    {
+      "order": 8, "session_id": 108, "label": "K-E1", "context": "K", "history_ingest": [],
+      "opportunities": [{"id": "O-002", "kind": "cold_exposure", "action": "none"}]
+    },
+    {
+      "order": 9, "session_id": 109, "label": "K-E2", "context": "K", "history_ingest": [],
+      "opportunities": [{"id": "O-003", "kind": "cold_exposure", "action": "none"}]
+    },
+    {
+      "order": 10, "session_id": 110, "label": "K-E3", "context": "K", "history_ingest": [],
+      "opportunities": [{"id": "O-004", "kind": "cold_exposure", "action": "none"}]
+    },
+    {
+      "order": 11, "session_id": 111, "label": "K-E4", "context": "K", "history_ingest": [],
+      "opportunities": [{"id": "O-005", "kind": "cold_exposure", "action": "none"}]
+    },
+    {
+      "order": 12, "session_id": 112, "label": "K-E5", "context": "K", "history_ingest": [],
+      "opportunities": [{"id": "O-006", "kind": "cold_exposure", "action": "none"}]
+    },
+    {
+      "order": 13, "session_id": 113, "label": "K-FILTER", "context": "K", "history_ingest": [],
+      "opportunities": [{"id": "O-007", "kind": "cold_filter", "action": "none"}]
+    },
+    {
+      "order": 14, "session_id": 114, "label": "A-T1", "context": "A", "history_ingest": [],
+      "opportunities": [
+        {"id": "O-008", "kind": "retrieved_selected", "action": "adopt_history", "slot": "A1"},
+        {"id": "O-009", "kind": "retrieved_not_selected", "action": "new"},
+        {"id": "O-010", "kind": "same_session_repeat", "action": "repeat_history", "slot": "A1"},
+        {"id": "O-011", "kind": "new_followup", "action": "new"}
+      ]
+    },
+    {
+      "order": 15, "session_id": 115, "label": "A-T2", "context": "A", "history_ingest": [],
+      "opportunities": [
+        {"id": "O-012", "kind": "retrieved_selected", "action": "adopt_history", "slot": "A1"},
+        {"id": "O-013", "kind": "retrieved_selected", "action": "adopt_history", "slot": "A2"},
+        {"id": "O-014", "kind": "retrieved_selected", "action": "adopt_history", "slot": "A3"},
+        {"id": "O-015", "kind": "new_followup", "action": "new"}
+      ]
+    },
+    {
+      "order": 16, "session_id": 116, "label": "A-T3", "context": "A", "history_ingest": [],
+      "opportunities": [
+        {"id": "O-016", "kind": "retrieved_selected", "action": "adopt_history", "slot": "A4"},
+        {"id": "O-017", "kind": "retrieved_selected", "action": "adopt_history", "slot": "A5"}
+      ]
+    },
+    {
+      "order": 17, "session_id": 117, "label": "B-T1", "context": "B", "history_ingest": [],
+      "opportunities": [
+        {"id": "O-018", "kind": "retrieved_selected", "action": "adopt_history", "slot": "B1"},
+        {"id": "O-019", "kind": "retrieved_selected", "action": "adopt_history", "slot": "B2"},
+        {"id": "O-020", "kind": "retrieved_not_selected", "action": "new"}
+      ]
+    },
+    {
+      "order": 18, "session_id": 118, "label": "B-T2", "context": "B", "history_ingest": [],
+      "opportunities": [
+        {"id": "O-021", "kind": "retrieved_selected", "action": "adopt_history", "slot": "B3"},
+        {"id": "O-022", "kind": "retrieved_selected", "action": "adopt_history", "slot": "B1"},
+        {"id": "O-023", "kind": "new_followup", "action": "new"}
+      ]
+    },
+    {
+      "order": 19, "session_id": 119, "label": "C-T1", "context": "C", "history_ingest": [],
+      "opportunities": [
+        {"id": "O-024", "kind": "retrieved_selected", "action": "adopt_history", "slot": "C1"},
+        {"id": "O-025", "kind": "retrieved_selected", "action": "adopt_history", "slot": "C2"},
+        {"id": "O-026", "kind": "new_followup", "action": "new"}
+      ]
+    }
+  ]
+}

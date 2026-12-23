@@ -2,6 +2,8 @@
 
 基于 [nickhuuu/OfferBuddy](https://github.com/nickhuuu/OfferBuddy/tree/472fbbdd6b50d9eb086ffe282f17b57d1bfaa76e) 的前端二次开发，保留[上游 MIT 许可](LICENSE)。本分支聚焦实战复盘页。原项目已提供 MCP 客户端、面试编排、检索及分析服务。
 
+另见[离线评测与复跑说明](benchmarks/offerbuddy/README.md)，涵盖评分与追问并行、GraphRAG 选题和 Trace Graph 回放。
+
 ## 为什么要先预览
 
 在合成场景中，工具请求返回 HTTP 200，但结果带有 `is_error: true`。原页面把错误文案直接填进了用户正在编辑的逐字稿，还显示成功。另一条路径中，用户改写了工具返回的正文，保存时仍标记为 MCP 导入。

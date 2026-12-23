@@ -1,0 +1,25 @@
+{
+  "description": "B1 冻结的合成输入与负载；仅用于测量 chat_json_many 的本地模拟 I/O 阶段耗时，不代表真实模型或整轮面试。",
+  "seed": 20261223,
+  "warmup_pairs": 3,
+  "measured_pairs": 30,
+  "loads": [
+    {
+      "name": "60_60",
+      "delays_ms": {
+        "follow_up": 60,
+        "score": 60
+      }
+    },
+    {
+      "name": "30_90",
+      "delays_ms": {
+        "follow_up": 30,
+        "score": 90
+      }
+    }
+  ],
+  "follow_ctx": "合成追问素材上下文：项目「面经镜」是虚构的 AI 模拟面试系统，使用 Python、FastAPI、Redis、RAG 与多 Agent。请仅判断是否值得追问，不要把它当作真实简历。",
+  "score_ctx": "合成评分上下文：以上项目与回答均为虚构样本；请只依据候选人本次合成回答评价其能否解释幂等键和重试。",
+  "answer": "候选人答：我会先用请求标识查重，再在事务内校验状态后写入幂等记录；如果重试命中同一请求标识，就返回第一次的结果。"
+}
